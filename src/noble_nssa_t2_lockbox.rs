@@ -420,7 +420,7 @@ Algorithm:\n\
 Function signature:\n```rust\n{}\n```\n\n\
 Specification:\n{spec}\n\n\
 Public examples:\n{}\n\n\
-Emit ONLY the complete Noble Rust-subset function (including all `/// @pre`/`/// @post`/`/// @ct` contracts) inside a single ```rust block.",
+Emit ONLY the complete Noble Rust-subset function starting with the exact `/// @` contract lines listed in Specification above (do NOT add extra `@post` or `@ct` lines) inside a single ```rust block.",
         NobleNssaT2Family::CtTagSelect.signature(),
         public_checks.join("\n")
     );
@@ -591,7 +591,7 @@ Validation rules (checked strictly in order):\n\
 Function signature:\n```rust\n{}\n```\n\n\
 Specification:\n{spec}\n\n\
 Public examples:\n{}\n\n\
-Emit ONLY the complete Noble Rust-subset function (including all `/// @pre`/`/// @post`/`/// @ct` contracts) inside a single ```rust block.",
+Emit ONLY the complete Noble Rust-subset function starting with the exact `/// @` contract lines listed in Specification above (do NOT add extra `@post` or `@ct` lines) inside a single ```rust block.",
         NobleNssaT2Family::TlvStream.signature(),
         public_checks.join("\n")
     );
@@ -711,7 +711,7 @@ Algorithm:\n\
 Function signature:\n```rust\n{}\n```\n\n\
 Specification:\n{spec}\n\n\
 Public examples:\n{}\n\n\
-Emit ONLY the complete Noble Rust-subset function (including all `/// @pre`/`/// @post`/`/// @ct` contracts) inside a single ```rust block.",
+Emit ONLY the complete Noble Rust-subset function starting with the exact `/// @` contract lines listed in Specification above (do NOT add extra `@post` or `@ct` lines) inside a single ```rust block.",
         NobleNssaT2Family::Q16GemvRelu.signature(),
         public_checks.join("\n")
     );
@@ -936,7 +936,7 @@ Rules (operate on local register copies `b0..b3, fee_pool` so ANY error leaves `
 Function signature:\n```rust\n{}\n```\n\n\
 Specification:\n{spec}\n\n\
 Public examples:\n{}\n\n\
-Emit ONLY the complete Noble Rust-subset function (including all `/// @pre`/`/// @post`/`/// @ct` contracts) inside a single ```rust block.",
+Emit ONLY the complete Noble Rust-subset function starting with the exact `/// @` contract lines listed in Specification above (do NOT add extra `@post` or `@ct` lines) inside a single ```rust block.",
         NobleNssaT2Family::SlabBatch.signature(),
         public_checks.join("\n")
     );
