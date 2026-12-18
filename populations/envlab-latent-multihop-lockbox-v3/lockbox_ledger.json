@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "envlab-latent-multihop-lockbox-v3": {
+      "attempt_id": "wave-z11-hardpin-latent-lockbox-v3",
+      "candidate_sha256": "f89775a6044a9a2d784ca0d34d34397da4cd5b3b605bc3b41511b124fa210fb6",
+      "consumed_at": "2026-11-29T04:48:41Z",
+      "lockbox_id": "envlab-latent-multihop-lockbox-v3",
+      "population_id": "envlab-latent-multihop-lockbox-v3",
+      "root_sha256": "efcbfabd1117fc38006f8ab28e66a18172d46598041c0871bb55c623cf02c23f",
+      "status": "consumed",
+      "verdict_receipt_sha256": "b3a7ddd6a48ac317b7ab322ddee3b350238fc4111f91596fc2b58e6c884713e5"
+    }
+  },
+  "schema_version": "environment-lab.lockbox-ledger.v1"
+}

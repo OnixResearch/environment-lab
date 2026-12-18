@@ -1,0 +1,12 @@
+# Implementation tasks
+
+- [x] Author OpenSpec proposal, design, requirements, and task checklist under `openspec/changes/two-consumer-checked-family/` before implementation.
+- [x] Freeze bounded two-consumer corpus under `populations/two-consumer-nontrivial-v1/` pinned to `OnixResearch/rsi-lab @ 7034de13e8d8db01a24508e6336f1f3012225d6a` and `0736fdc688bba666522b8135b129aca359d468bb` (`swarm` binary `0958dffb…`) with exact SHA-256 manifest digests and zero `/home/` path leaks.
+- [x] Implement pure-Rust two-consumer adapter, independent checking, outcome conservation, boundary conformance, and shared-vs-incompatible reuse assessment module (`src/consumers.rs`), reusing `src/rsi.rs::check_rsi_episode`, `src/receipt.rs`, and `src/stats.rs` with zero external dependencies and `unsafe_code = "forbid"`.
+- [x] Extend imperative CLI shell (`src/main.rs`) with `compare-consumer-profiles [--corpus-dir DIR] [--timing-out FILE] --out NEW_DIRECTORY`, measuring live adapter preparation/checking overhead via `std::time::Instant` while keeping `--out` artifacts deterministic and 2-run byte-identical with an empty `COMPLETE` marker written last.
+- [x] Add comprehensive unit and integration tests (`tests/two_consumer_checked_family.rs`) verifying corpus integrity, Profile A (`768` VAL + `128` shared-suite receipts), Profile B (`64` `4b` det including 2 real budget-overrun claim disagreements + `64` `4c` prod including `1000 ms` timing-scale mismatch), round-trip identity and `environment-lab.receipt.v2` serialization, all non-normal outcome categories (`accepted`, `rejected`, `failed`, `timed_out`, `cancelled`, `unsupported`, `inconclusive`, `invalid`), CLI 2-run byte-identity, and zero `/home/` leaks.
+- [x] Update `README.md`, `docs/architecture.md`, `docs/source-review.md`, `docs/roadmap.md`, and `openspec/README.md` with exact observed revision pins and two-consumer findings.
+- [x] Validate `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked --all-targets`, `cargo test --locked --doc`, `nix flake check --no-update-lock-file --option builders ''`, and 2-run byte-identical checks.
+- [x] Retain compact verified evidence under `evidence/two-consumer-checked-family/` (`comparison.json`, `receipts.json`, `summary.md`, `adapter-timing.json`, `manifest.json`, `README.md`, and empty `COMPLETE` marker written last).
+
+All tasks above are backed by [retained evidence](../../../evidence/two-consumer-checked-family/README.md).

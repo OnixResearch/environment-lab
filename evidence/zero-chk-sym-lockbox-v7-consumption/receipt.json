@@ -1,0 +1,12 @@
+{
+  "aggregate_verdict_sha256": "0fb61fec3aeca37bf3e0b92d3c050d96a6cfa4446080729308c2af4abdbfa16e",
+  "attempt_id": "wave-e5-adv-egglog-bidir-lockbox-v7",
+  "consumed_at": "2026-11-29T05:11:42Z",
+  "decision": "NO_ADVANCE",
+  "lockbox_id": "envlab-zero-chk-sym-lockbox-v7",
+  "public_checks_per_prompt": 0,
+  "public_tasks_sha256": "18c6c429509eafb1459785c824f285d0a5f92ffca5a72d819c30d6610404b278",
+  "schema_version": "environment-lab.zero-chk-sym-receipt.v1",
+  "sealed_contracts_sha256": "c2b1f8012d328c6c3f54baae49459f76c33b62ad9ce8afb7f2fca2a60a954414",
+  "submission_sha256": "6e22f1b433671207696c51690295ceabf668268a767403938ad686d4a1acde46"
+}

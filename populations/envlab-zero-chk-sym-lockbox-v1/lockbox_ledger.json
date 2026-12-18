@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "envlab-zero-chk-sym-lockbox-v1": {
+      "attempt_id": "wave-x5-zero-chk-sym-lockbox-v1",
+      "candidate_sha256": "fc0ab8e2784edf51bd0644fb299c54ff138a05a496f150084986603dbbc3d346",
+      "consumed_at": "2026-11-28T17:53:38Z",
+      "lockbox_id": "envlab-zero-chk-sym-lockbox-v1",
+      "population_id": "envlab-zero-chk-sym-lockbox-v1",
+      "root_sha256": "79312c0591401a7d45c74d162f6560adc6ba92f4e5c3d46df579ca2285cf9c65",
+      "status": "consumed",
+      "verdict_receipt_sha256": "e62840980040f11674d43e21a8286ea50dca0afdeb9d6016e83432b29ad2ee45"
+    }
+  },
+  "schema_version": "environment-lab.lockbox-ledger.v1"
+}

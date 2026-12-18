@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "envlab-nontrivial-lockbox-v5": {
+      "attempt_id": "continual-multitask-r2-task-a-lockbox-v5",
+      "candidate_sha256": "f5d0ef271516043215acde0f1ef58c1ddf9691c5bd3f38cbd09e3ece3a254377",
+      "consumed_at": "2026-11-26T22:59:55Z",
+      "lockbox_id": "envlab-nontrivial-lockbox-v5",
+      "population_id": "envlab-nontrivial-lockbox-v5",
+      "root_sha256": "0ac3ab478c34e982f15099d35b96acb9f3c4838574c78944a4ff6001522d8381",
+      "status": "consumed",
+      "verdict_receipt_sha256": "c1f4022c4df062173f05f98d0dae69336c73546bbd022273551bad695a6b88d4"
+    }
+  },
+  "schema_version": "environment-lab.lockbox-ledger.v1"
+}

@@ -1,0 +1,234 @@
+{
+  "cohort_count": 4,
+  "episodes_per_cohort": 8,
+  "lockbox_id": "envlab-zero-chk-sym-lockbox-v1",
+  "public_checks_per_prompt": 0,
+  "schema_version": "environment-lab.zero-chk-sym-public-tasks.v1",
+  "tasks": [
+    {
+      "cohort_index": 0,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer packet token-shaper score using exact integer division.\nGiven integer inputs: tokens0, backlog0, steps, burst_cap, refill, min_tok, drop_lim, weight_q, bonus.\nRule:\nStart with tok = tokens0, q = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 7 + q) % 25 + 10\n- tok = min(burst_cap, tok + refill)\n- q = q + arr\n- If tok >= min_tok and not (q < min_tok):\n- tx = min(tok, min(q, burst_cap / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\n- Else if q > drop_lim or tok == 0:\n- drop_amt = q / 4 + 5\n- q = max(0, q - drop_amt)\n- Else:\n- tx = min(tok, min(q, refill / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\nAfter all steps finish:\n- If q <= drop_lim and sent >= burst_cap: return sent + tok + bonus.\n- Else if q > drop_lim or sent == 0: return sent + (q * weight_q) / 10 + tok / 3.\n- Else: return sent + tok / 2.\nTarget query: tokens0 = 167, backlog0 = 209, steps = 9, burst_cap = 425, refill = 77, min_tok = 57, drop_lim = 254, weight_q = 10, bonus = 72.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c0_e00"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer orbital relay telemetry score using exact integer division.\nGiven integer inputs: fuel0, data0, steps, min_fuel, tx_rate, harvest, link_mod, shield_cap.\nRule:\nStart with fuel = fuel0, buf = data0, downlinked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- buf = min(shield_cap * 3, buf + harvest + (i % 5) * 4)\n- window_open = (i + fuel) % link_mod\n- If (window_open == 0 or streak >= 2) and fuel >= min_fuel:\n- tx = min(buf, tx_rate + streak * 6)\n- buf = buf - tx\n- downlinked = downlinked + tx\n- fuel = max(0, fuel - min_fuel / 2 - 4)\n- streak = streak + 1\n- Else if fuel < min_fuel and not (buf == 0):\n- fuel = min(shield_cap, fuel + min_fuel + 8)\n- trickle = min(buf, tx_rate / 4)\n- buf = buf - trickle\n- downlinked = downlinked + trickle\n- streak = 0\n- Else:\n- fuel = min(shield_cap, fuel + min_fuel / 3 + 5)\n- streak = 0\nAfter all steps finish:\n- If fuel >= min_fuel and buf <= tx_rate: return downlinked * 2 + fuel.\n- Else if downlinked >= shield_cap or streak >= 2: return downlinked + fuel / 2 + buf / 5.\n- Else: return downlinked + fuel + buf / 4.\nTarget query: fuel0 = 83, data0 = 166, steps = 11, min_fuel = 149, tx_rate = 170, harvest = 44, link_mod = 7, shield_cap = 282.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c0_e01"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid battery dispatch score using exact integer division.\nGiven integer inputs: charge0, load0, steps, low_soc, high_soc, solar, tariff, penalty, max_cap.\nRule:\nStart with soc = charge0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gen = solar + (i % 3) * 15\n- If soc >= high_soc and gen >= ld:\n- surplus = gen - ld\n- soc = min(max_cap, soc + surplus / 4)\n- cost = max(0, cost - surplus / 2)\n- Else if soc < low_soc or ld > gen + soc:\n- need = max(0, ld - gen)\n- cost = cost + (need * tariff) / 10 + penalty\n- soc = min(max_cap, soc + low_soc / 2)\n- Else:\n- If gen >= ld:\n- soc = min(max_cap, soc + gen - ld)\n- Else:\n- draw = min(soc, ld - gen)\n- soc = soc - draw\n- cost = cost + ((ld - gen - draw) * tariff) / 10\n- ld = max(10, ld + (soc % 13) - 6)\nAfter all steps finish:\n- If soc >= low_soc and cost <= penalty * 3: return soc * 2 + penalty * 2 - cost / 2.\n- Else: return soc + max_cap / 4 + cost / 3.\nTarget query: charge0 = 258, load0 = 311, steps = 9, low_soc = 154, high_soc = 314, solar = 195, tariff = 27, penalty = 57, max_cap = 600.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c0_e02"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer orbital relay telemetry score using exact integer division.\nGiven integer inputs: fuel0, data0, steps, min_fuel, tx_rate, harvest, link_mod, shield_cap.\nRule:\nStart with fuel = fuel0, buf = data0, downlinked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- buf = min(shield_cap * 3, buf + harvest + (i % 5) * 4)\n- window_open = (i + fuel) % link_mod\n- If (window_open == 0 or streak >= 2) and fuel >= min_fuel:\n- tx = min(buf, tx_rate + streak * 6)\n- buf = buf - tx\n- downlinked = downlinked + tx\n- fuel = max(0, fuel - min_fuel / 2 - 4)\n- streak = streak + 1\n- Else if fuel < min_fuel and not (buf == 0):\n- fuel = min(shield_cap, fuel + min_fuel + 8)\n- trickle = min(buf, tx_rate / 4)\n- buf = buf - trickle\n- downlinked = downlinked + trickle\n- streak = 0\n- Else:\n- fuel = min(shield_cap, fuel + min_fuel / 3 + 5)\n- streak = 0\nAfter all steps finish:\n- If fuel >= min_fuel and buf <= tx_rate: return downlinked * 2 + fuel.\n- Else if downlinked >= shield_cap or streak >= 2: return downlinked + fuel / 2 + buf / 5.\n- Else: return downlinked + fuel + buf / 4.\nTarget query: fuel0 = 225, data0 = 209, steps = 10, min_fuel = 73, tx_rate = 122, harvest = 102, link_mod = 5, shield_cap = 539.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c0_e03"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer packet token-shaper score using exact integer division.\nGiven integer inputs: tokens0, backlog0, steps, burst_cap, refill, min_tok, drop_lim, weight_q, bonus.\nRule:\nStart with tok = tokens0, q = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 7 + q) % 25 + 10\n- tok = min(burst_cap, tok + refill)\n- q = q + arr\n- If tok >= min_tok and not (q < min_tok):\n- tx = min(tok, min(q, burst_cap / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\n- Else if q > drop_lim or tok == 0:\n- drop_amt = q / 4 + 5\n- q = max(0, q - drop_amt)\n- Else:\n- tx = min(tok, min(q, refill / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\nAfter all steps finish:\n- If q <= drop_lim and sent >= burst_cap: return sent + tok + bonus.\n- Else if q > drop_lim or sent == 0: return sent + (q * weight_q) / 10 + tok / 3.\n- Else: return sent + tok / 2.\nTarget query: tokens0 = 161, backlog0 = 361, steps = 10, burst_cap = 476, refill = 55, min_tok = 105, drop_lim = 296, weight_q = 9, bonus = 60.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c0_e04"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer thermal reactor governor score using exact integer division.\nGiven integer inputs: temp0, coolant0, steps, hi_temp, lo_cool, boost, drain, cap.\nRule:\nStart with t = temp0 and c = coolant0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If t >= hi_temp and c >= lo_cool:\n- cool = min(c, lo_cool + (t - hi_temp) / 3)\n- t = max(0, t - cool - drain)\n- c = c - cool\n- Else if t >= hi_temp or c < lo_cool:\n- t = min(cap, t + boost / 2)\n- c = min(cap, c + lo_cool + (i % 4) * 5)\n- Else:\n- t = min(cap, t + boost + (c % 9))\n- c = max(0, c - drain / 2)\nAfter all steps finish:\n- If t < hi_temp and c >= lo_cool: return t + c * 2.\n- Else if t >= hi_temp and c < lo_cool: return max(0, t - c).\n- Else: return t + c.\nTarget query: temp0 = 415, coolant0 = 360, steps = 11, hi_temp = 410, lo_cool = 180, boost = 111, drain = 47, cap = 875.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c0_e05"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer thermal reactor governor score using exact integer division.\nGiven integer inputs: temp0, coolant0, steps, hi_temp, lo_cool, boost, drain, cap.\nRule:\nStart with t = temp0 and c = coolant0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If t >= hi_temp and c >= lo_cool:\n- cool = min(c, lo_cool + (t - hi_temp) / 3)\n- t = max(0, t - cool - drain)\n- c = c - cool\n- Else if t >= hi_temp or c < lo_cool:\n- t = min(cap, t + boost / 2)\n- c = min(cap, c + lo_cool + (i % 4) * 5)\n- Else:\n- t = min(cap, t + boost + (c % 9))\n- c = max(0, c - drain / 2)\nAfter all steps finish:\n- If t < hi_temp and c >= lo_cool: return t + c * 2.\n- Else if t >= hi_temp and c < lo_cool: return max(0, t - c).\n- Else: return t + c.\nTarget query: temp0 = 155, coolant0 = 332, steps = 11, hi_temp = 384, lo_cool = 141, boost = 57, drain = 38, cap = 659.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c0_e06"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid battery dispatch score using exact integer division.\nGiven integer inputs: charge0, load0, steps, low_soc, high_soc, solar, tariff, penalty, max_cap.\nRule:\nStart with soc = charge0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gen = solar + (i % 3) * 15\n- If soc >= high_soc and gen >= ld:\n- surplus = gen - ld\n- soc = min(max_cap, soc + surplus / 4)\n- cost = max(0, cost - surplus / 2)\n- Else if soc < low_soc or ld > gen + soc:\n- need = max(0, ld - gen)\n- cost = cost + (need * tariff) / 10 + penalty\n- soc = min(max_cap, soc + low_soc / 2)\n- Else:\n- If gen >= ld:\n- soc = min(max_cap, soc + gen - ld)\n- Else:\n- draw = min(soc, ld - gen)\n- soc = soc - draw\n- cost = cost + ((ld - gen - draw) * tariff) / 10\n- ld = max(10, ld + (soc % 13) - 6)\nAfter all steps finish:\n- If soc >= low_soc and cost <= penalty * 3: return soc * 2 + penalty * 2 - cost / 2.\n- Else: return soc + max_cap / 4 + cost / 3.\nTarget query: charge0 = 215, load0 = 251, steps = 9, low_soc = 145, high_soc = 343, solar = 166, tariff = 33, penalty = 72, max_cap = 749.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c0_e07"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer thermal reactor governor score using exact integer division.\nGiven integer inputs: temp0, coolant0, steps, hi_temp, lo_cool, boost, drain, cap.\nRule:\nStart with t = temp0 and c = coolant0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If t >= hi_temp and c >= lo_cool:\n- cool = min(c, lo_cool + (t - hi_temp) / 3)\n- t = max(0, t - cool - drain)\n- c = c - cool\n- Else if t >= hi_temp or c < lo_cool:\n- t = min(cap, t + boost / 2)\n- c = min(cap, c + lo_cool + (i % 4) * 5)\n- Else:\n- t = min(cap, t + boost + (c % 9))\n- c = max(0, c - drain / 2)\nAfter all steps finish:\n- If t < hi_temp and c >= lo_cool: return t + c * 2.\n- Else if t >= hi_temp and c < lo_cool: return max(0, t - c).\n- Else: return t + c.\nTarget query: temp0 = 317, coolant0 = 142, steps = 8, hi_temp = 273, lo_cool = 163, boost = 75, drain = 62, cap = 968.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c1_e00"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer orbital relay telemetry score using exact integer division.\nGiven integer inputs: fuel0, data0, steps, min_fuel, tx_rate, harvest, link_mod, shield_cap.\nRule:\nStart with fuel = fuel0, buf = data0, downlinked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- buf = min(shield_cap * 3, buf + harvest + (i % 5) * 4)\n- window_open = (i + fuel) % link_mod\n- If (window_open == 0 or streak >= 2) and fuel >= min_fuel:\n- tx = min(buf, tx_rate + streak * 6)\n- buf = buf - tx\n- downlinked = downlinked + tx\n- fuel = max(0, fuel - min_fuel / 2 - 4)\n- streak = streak + 1\n- Else if fuel < min_fuel and not (buf == 0):\n- fuel = min(shield_cap, fuel + min_fuel + 8)\n- trickle = min(buf, tx_rate / 4)\n- buf = buf - trickle\n- downlinked = downlinked + trickle\n- streak = 0\n- Else:\n- fuel = min(shield_cap, fuel + min_fuel / 3 + 5)\n- streak = 0\nAfter all steps finish:\n- If fuel >= min_fuel and buf <= tx_rate: return downlinked * 2 + fuel.\n- Else if downlinked >= shield_cap or streak >= 2: return downlinked + fuel / 2 + buf / 5.\n- Else: return downlinked + fuel + buf / 4.\nTarget query: fuel0 = 259, data0 = 346, steps = 11, min_fuel = 148, tx_rate = 166, harvest = 54, link_mod = 6, shield_cap = 456.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c1_e01"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid battery dispatch score using exact integer division.\nGiven integer inputs: charge0, load0, steps, low_soc, high_soc, solar, tariff, penalty, max_cap.\nRule:\nStart with soc = charge0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gen = solar + (i % 3) * 15\n- If soc >= high_soc and gen >= ld:\n- surplus = gen - ld\n- soc = min(max_cap, soc + surplus / 4)\n- cost = max(0, cost - surplus / 2)\n- Else if soc < low_soc or ld > gen + soc:\n- need = max(0, ld - gen)\n- cost = cost + (need * tariff) / 10 + penalty\n- soc = min(max_cap, soc + low_soc / 2)\n- Else:\n- If gen >= ld:\n- soc = min(max_cap, soc + gen - ld)\n- Else:\n- draw = min(soc, ld - gen)\n- soc = soc - draw\n- cost = cost + ((ld - gen - draw) * tariff) / 10\n- ld = max(10, ld + (soc % 13) - 6)\nAfter all steps finish:\n- If soc >= low_soc and cost <= penalty * 3: return soc * 2 + penalty * 2 - cost / 2.\n- Else: return soc + max_cap / 4 + cost / 3.\nTarget query: charge0 = 224, load0 = 250, steps = 10, low_soc = 84, high_soc = 421, solar = 196, tariff = 20, penalty = 52, max_cap = 716.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c1_e02"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid battery dispatch score using exact integer division.\nGiven integer inputs: charge0, load0, steps, low_soc, high_soc, solar, tariff, penalty, max_cap.\nRule:\nStart with soc = charge0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gen = solar + (i % 3) * 15\n- If soc >= high_soc and gen >= ld:\n- surplus = gen - ld\n- soc = min(max_cap, soc + surplus / 4)\n- cost = max(0, cost - surplus / 2)\n- Else if soc < low_soc or ld > gen + soc:\n- need = max(0, ld - gen)\n- cost = cost + (need * tariff) / 10 + penalty\n- soc = min(max_cap, soc + low_soc / 2)\n- Else:\n- If gen >= ld:\n- soc = min(max_cap, soc + gen - ld)\n- Else:\n- draw = min(soc, ld - gen)\n- soc = soc - draw\n- cost = cost + ((ld - gen - draw) * tariff) / 10\n- ld = max(10, ld + (soc % 13) - 6)\nAfter all steps finish:\n- If soc >= low_soc and cost <= penalty * 3: return soc * 2 + penalty * 2 - cost / 2.\n- Else: return soc + max_cap / 4 + cost / 3.\nTarget query: charge0 = 381, load0 = 193, steps = 9, low_soc = 155, high_soc = 493, solar = 182, tariff = 27, penalty = 52, max_cap = 732.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c1_e03"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer thermal reactor governor score using exact integer division.\nGiven integer inputs: temp0, coolant0, steps, hi_temp, lo_cool, boost, drain, cap.\nRule:\nStart with t = temp0 and c = coolant0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If t >= hi_temp and c >= lo_cool:\n- cool = min(c, lo_cool + (t - hi_temp) / 3)\n- t = max(0, t - cool - drain)\n- c = c - cool\n- Else if t >= hi_temp or c < lo_cool:\n- t = min(cap, t + boost / 2)\n- c = min(cap, c + lo_cool + (i % 4) * 5)\n- Else:\n- t = min(cap, t + boost + (c % 9))\n- c = max(0, c - drain / 2)\nAfter all steps finish:\n- If t < hi_temp and c >= lo_cool: return t + c * 2.\n- Else if t >= hi_temp and c < lo_cool: return max(0, t - c).\n- Else: return t + c.\nTarget query: temp0 = 390, coolant0 = 98, steps = 10, hi_temp = 436, lo_cool = 74, boost = 76, drain = 43, cap = 826.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c1_e04"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer orbital relay telemetry score using exact integer division.\nGiven integer inputs: fuel0, data0, steps, min_fuel, tx_rate, harvest, link_mod, shield_cap.\nRule:\nStart with fuel = fuel0, buf = data0, downlinked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- buf = min(shield_cap * 3, buf + harvest + (i % 5) * 4)\n- window_open = (i + fuel) % link_mod\n- If (window_open == 0 or streak >= 2) and fuel >= min_fuel:\n- tx = min(buf, tx_rate + streak * 6)\n- buf = buf - tx\n- downlinked = downlinked + tx\n- fuel = max(0, fuel - min_fuel / 2 - 4)\n- streak = streak + 1\n- Else if fuel < min_fuel and not (buf == 0):\n- fuel = min(shield_cap, fuel + min_fuel + 8)\n- trickle = min(buf, tx_rate / 4)\n- buf = buf - trickle\n- downlinked = downlinked + trickle\n- streak = 0\n- Else:\n- fuel = min(shield_cap, fuel + min_fuel / 3 + 5)\n- streak = 0\nAfter all steps finish:\n- If fuel >= min_fuel and buf <= tx_rate: return downlinked * 2 + fuel.\n- Else if downlinked >= shield_cap or streak >= 2: return downlinked + fuel / 2 + buf / 5.\n- Else: return downlinked + fuel + buf / 4.\nTarget query: fuel0 = 173, data0 = 406, steps = 9, min_fuel = 66, tx_rate = 165, harvest = 104, link_mod = 7, shield_cap = 576.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c1_e05"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer packet token-shaper score using exact integer division.\nGiven integer inputs: tokens0, backlog0, steps, burst_cap, refill, min_tok, drop_lim, weight_q, bonus.\nRule:\nStart with tok = tokens0, q = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 7 + q) % 25 + 10\n- tok = min(burst_cap, tok + refill)\n- q = q + arr\n- If tok >= min_tok and not (q < min_tok):\n- tx = min(tok, min(q, burst_cap / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\n- Else if q > drop_lim or tok == 0:\n- drop_amt = q / 4 + 5\n- q = max(0, q - drop_amt)\n- Else:\n- tx = min(tok, min(q, refill / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\nAfter all steps finish:\n- If q <= drop_lim and sent >= burst_cap: return sent + tok + bonus.\n- Else if q > drop_lim or sent == 0: return sent + (q * weight_q) / 10 + tok / 3.\n- Else: return sent + tok / 2.\nTarget query: tokens0 = 260, backlog0 = 196, steps = 13, burst_cap = 281, refill = 88, min_tok = 45, drop_lim = 443, weight_q = 12, bonus = 108.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c1_e06"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer packet token-shaper score using exact integer division.\nGiven integer inputs: tokens0, backlog0, steps, burst_cap, refill, min_tok, drop_lim, weight_q, bonus.\nRule:\nStart with tok = tokens0, q = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 7 + q) % 25 + 10\n- tok = min(burst_cap, tok + refill)\n- q = q + arr\n- If tok >= min_tok and not (q < min_tok):\n- tx = min(tok, min(q, burst_cap / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\n- Else if q > drop_lim or tok == 0:\n- drop_amt = q / 4 + 5\n- q = max(0, q - drop_amt)\n- Else:\n- tx = min(tok, min(q, refill / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\nAfter all steps finish:\n- If q <= drop_lim and sent >= burst_cap: return sent + tok + bonus.\n- Else if q > drop_lim or sent == 0: return sent + (q * weight_q) / 10 + tok / 3.\n- Else: return sent + tok / 2.\nTarget query: tokens0 = 183, backlog0 = 209, steps = 9, burst_cap = 453, refill = 93, min_tok = 51, drop_lim = 451, weight_q = 13, bonus = 84.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c1_e07"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer thermal reactor governor score using exact integer division.\nGiven integer inputs: temp0, coolant0, steps, hi_temp, lo_cool, boost, drain, cap.\nRule:\nStart with t = temp0 and c = coolant0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If t >= hi_temp and c >= lo_cool:\n- cool = min(c, lo_cool + (t - hi_temp) / 3)\n- t = max(0, t - cool - drain)\n- c = c - cool\n- Else if t >= hi_temp or c < lo_cool:\n- t = min(cap, t + boost / 2)\n- c = min(cap, c + lo_cool + (i % 4) * 5)\n- Else:\n- t = min(cap, t + boost + (c % 9))\n- c = max(0, c - drain / 2)\nAfter all steps finish:\n- If t < hi_temp and c >= lo_cool: return t + c * 2.\n- Else if t >= hi_temp and c < lo_cool: return max(0, t - c).\n- Else: return t + c.\nTarget query: temp0 = 286, coolant0 = 102, steps = 11, hi_temp = 453, lo_cool = 179, boost = 48, drain = 72, cap = 681.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c2_e00"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer packet token-shaper score using exact integer division.\nGiven integer inputs: tokens0, backlog0, steps, burst_cap, refill, min_tok, drop_lim, weight_q, bonus.\nRule:\nStart with tok = tokens0, q = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 7 + q) % 25 + 10\n- tok = min(burst_cap, tok + refill)\n- q = q + arr\n- If tok >= min_tok and not (q < min_tok):\n- tx = min(tok, min(q, burst_cap / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\n- Else if q > drop_lim or tok == 0:\n- drop_amt = q / 4 + 5\n- q = max(0, q - drop_amt)\n- Else:\n- tx = min(tok, min(q, refill / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\nAfter all steps finish:\n- If q <= drop_lim and sent >= burst_cap: return sent + tok + bonus.\n- Else if q > drop_lim or sent == 0: return sent + (q * weight_q) / 10 + tok / 3.\n- Else: return sent + tok / 2.\nTarget query: tokens0 = 122, backlog0 = 114, steps = 9, burst_cap = 348, refill = 101, min_tok = 126, drop_lim = 538, weight_q = 10, bonus = 107.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c2_e01"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer orbital relay telemetry score using exact integer division.\nGiven integer inputs: fuel0, data0, steps, min_fuel, tx_rate, harvest, link_mod, shield_cap.\nRule:\nStart with fuel = fuel0, buf = data0, downlinked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- buf = min(shield_cap * 3, buf + harvest + (i % 5) * 4)\n- window_open = (i + fuel) % link_mod\n- If (window_open == 0 or streak >= 2) and fuel >= min_fuel:\n- tx = min(buf, tx_rate + streak * 6)\n- buf = buf - tx\n- downlinked = downlinked + tx\n- fuel = max(0, fuel - min_fuel / 2 - 4)\n- streak = streak + 1\n- Else if fuel < min_fuel and not (buf == 0):\n- fuel = min(shield_cap, fuel + min_fuel + 8)\n- trickle = min(buf, tx_rate / 4)\n- buf = buf - trickle\n- downlinked = downlinked + trickle\n- streak = 0\n- Else:\n- fuel = min(shield_cap, fuel + min_fuel / 3 + 5)\n- streak = 0\nAfter all steps finish:\n- If fuel >= min_fuel and buf <= tx_rate: return downlinked * 2 + fuel.\n- Else if downlinked >= shield_cap or streak >= 2: return downlinked + fuel / 2 + buf / 5.\n- Else: return downlinked + fuel + buf / 4.\nTarget query: fuel0 = 94, data0 = 319, steps = 11, min_fuel = 74, tx_rate = 96, harvest = 89, link_mod = 7, shield_cap = 415.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c2_e02"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer thermal reactor governor score using exact integer division.\nGiven integer inputs: temp0, coolant0, steps, hi_temp, lo_cool, boost, drain, cap.\nRule:\nStart with t = temp0 and c = coolant0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If t >= hi_temp and c >= lo_cool:\n- cool = min(c, lo_cool + (t - hi_temp) / 3)\n- t = max(0, t - cool - drain)\n- c = c - cool\n- Else if t >= hi_temp or c < lo_cool:\n- t = min(cap, t + boost / 2)\n- c = min(cap, c + lo_cool + (i % 4) * 5)\n- Else:\n- t = min(cap, t + boost + (c % 9))\n- c = max(0, c - drain / 2)\nAfter all steps finish:\n- If t < hi_temp and c >= lo_cool: return t + c * 2.\n- Else if t >= hi_temp and c < lo_cool: return max(0, t - c).\n- Else: return t + c.\nTarget query: temp0 = 452, coolant0 = 219, steps = 8, hi_temp = 513, lo_cool = 78, boost = 70, drain = 83, cap = 961.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c2_e03"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid battery dispatch score using exact integer division.\nGiven integer inputs: charge0, load0, steps, low_soc, high_soc, solar, tariff, penalty, max_cap.\nRule:\nStart with soc = charge0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gen = solar + (i % 3) * 15\n- If soc >= high_soc and gen >= ld:\n- surplus = gen - ld\n- soc = min(max_cap, soc + surplus / 4)\n- cost = max(0, cost - surplus / 2)\n- Else if soc < low_soc or ld > gen + soc:\n- need = max(0, ld - gen)\n- cost = cost + (need * tariff) / 10 + penalty\n- soc = min(max_cap, soc + low_soc / 2)\n- Else:\n- If gen >= ld:\n- soc = min(max_cap, soc + gen - ld)\n- Else:\n- draw = min(soc, ld - gen)\n- soc = soc - draw\n- cost = cost + ((ld - gen - draw) * tariff) / 10\n- ld = max(10, ld + (soc % 13) - 6)\nAfter all steps finish:\n- If soc >= low_soc and cost <= penalty * 3: return soc * 2 + penalty * 2 - cost / 2.\n- Else: return soc + max_cap / 4 + cost / 3.\nTarget query: charge0 = 322, load0 = 191, steps = 9, low_soc = 179, high_soc = 450, solar = 178, tariff = 33, penalty = 76, max_cap = 764.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c2_e04"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid battery dispatch score using exact integer division.\nGiven integer inputs: charge0, load0, steps, low_soc, high_soc, solar, tariff, penalty, max_cap.\nRule:\nStart with soc = charge0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gen = solar + (i % 3) * 15\n- If soc >= high_soc and gen >= ld:\n- surplus = gen - ld\n- soc = min(max_cap, soc + surplus / 4)\n- cost = max(0, cost - surplus / 2)\n- Else if soc < low_soc or ld > gen + soc:\n- need = max(0, ld - gen)\n- cost = cost + (need * tariff) / 10 + penalty\n- soc = min(max_cap, soc + low_soc / 2)\n- Else:\n- If gen >= ld:\n- soc = min(max_cap, soc + gen - ld)\n- Else:\n- draw = min(soc, ld - gen)\n- soc = soc - draw\n- cost = cost + ((ld - gen - draw) * tariff) / 10\n- ld = max(10, ld + (soc % 13) - 6)\nAfter all steps finish:\n- If soc >= low_soc and cost <= penalty * 3: return soc * 2 + penalty * 2 - cost / 2.\n- Else: return soc + max_cap / 4 + cost / 3.\nTarget query: charge0 = 312, load0 = 303, steps = 11, low_soc = 86, high_soc = 350, solar = 272, tariff = 18, penalty = 73, max_cap = 536.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c2_e05"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer orbital relay telemetry score using exact integer division.\nGiven integer inputs: fuel0, data0, steps, min_fuel, tx_rate, harvest, link_mod, shield_cap.\nRule:\nStart with fuel = fuel0, buf = data0, downlinked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- buf = min(shield_cap * 3, buf + harvest + (i % 5) * 4)\n- window_open = (i + fuel) % link_mod\n- If (window_open == 0 or streak >= 2) and fuel >= min_fuel:\n- tx = min(buf, tx_rate + streak * 6)\n- buf = buf - tx\n- downlinked = downlinked + tx\n- fuel = max(0, fuel - min_fuel / 2 - 4)\n- streak = streak + 1\n- Else if fuel < min_fuel and not (buf == 0):\n- fuel = min(shield_cap, fuel + min_fuel + 8)\n- trickle = min(buf, tx_rate / 4)\n- buf = buf - trickle\n- downlinked = downlinked + trickle\n- streak = 0\n- Else:\n- fuel = min(shield_cap, fuel + min_fuel / 3 + 5)\n- streak = 0\nAfter all steps finish:\n- If fuel >= min_fuel and buf <= tx_rate: return downlinked * 2 + fuel.\n- Else if downlinked >= shield_cap or streak >= 2: return downlinked + fuel / 2 + buf / 5.\n- Else: return downlinked + fuel + buf / 4.\nTarget query: fuel0 = 98, data0 = 422, steps = 13, min_fuel = 126, tx_rate = 152, harvest = 105, link_mod = 6, shield_cap = 415.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c2_e06"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer packet token-shaper score using exact integer division.\nGiven integer inputs: tokens0, backlog0, steps, burst_cap, refill, min_tok, drop_lim, weight_q, bonus.\nRule:\nStart with tok = tokens0, q = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 7 + q) % 25 + 10\n- tok = min(burst_cap, tok + refill)\n- q = q + arr\n- If tok >= min_tok and not (q < min_tok):\n- tx = min(tok, min(q, burst_cap / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\n- Else if q > drop_lim or tok == 0:\n- drop_amt = q / 4 + 5\n- q = max(0, q - drop_amt)\n- Else:\n- tx = min(tok, min(q, refill / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\nAfter all steps finish:\n- If q <= drop_lim and sent >= burst_cap: return sent + tok + bonus.\n- Else if q > drop_lim or sent == 0: return sent + (q * weight_q) / 10 + tok / 3.\n- Else: return sent + tok / 2.\nTarget query: tokens0 = 165, backlog0 = 324, steps = 13, burst_cap = 348, refill = 47, min_tok = 130, drop_lim = 274, weight_q = 16, bonus = 121.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c2_e07"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer thermal reactor governor score using exact integer division.\nGiven integer inputs: temp0, coolant0, steps, hi_temp, lo_cool, boost, drain, cap.\nRule:\nStart with t = temp0 and c = coolant0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If t >= hi_temp and c >= lo_cool:\n- cool = min(c, lo_cool + (t - hi_temp) / 3)\n- t = max(0, t - cool - drain)\n- c = c - cool\n- Else if t >= hi_temp or c < lo_cool:\n- t = min(cap, t + boost / 2)\n- c = min(cap, c + lo_cool + (i % 4) * 5)\n- Else:\n- t = min(cap, t + boost + (c % 9))\n- c = max(0, c - drain / 2)\nAfter all steps finish:\n- If t < hi_temp and c >= lo_cool: return t + c * 2.\n- Else if t >= hi_temp and c < lo_cool: return max(0, t - c).\n- Else: return t + c.\nTarget query: temp0 = 206, coolant0 = 147, steps = 10, hi_temp = 364, lo_cool = 171, boost = 109, drain = 74, cap = 859.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c3_e00"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid battery dispatch score using exact integer division.\nGiven integer inputs: charge0, load0, steps, low_soc, high_soc, solar, tariff, penalty, max_cap.\nRule:\nStart with soc = charge0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gen = solar + (i % 3) * 15\n- If soc >= high_soc and gen >= ld:\n- surplus = gen - ld\n- soc = min(max_cap, soc + surplus / 4)\n- cost = max(0, cost - surplus / 2)\n- Else if soc < low_soc or ld > gen + soc:\n- need = max(0, ld - gen)\n- cost = cost + (need * tariff) / 10 + penalty\n- soc = min(max_cap, soc + low_soc / 2)\n- Else:\n- If gen >= ld:\n- soc = min(max_cap, soc + gen - ld)\n- Else:\n- draw = min(soc, ld - gen)\n- soc = soc - draw\n- cost = cost + ((ld - gen - draw) * tariff) / 10\n- ld = max(10, ld + (soc % 13) - 6)\nAfter all steps finish:\n- If soc >= low_soc and cost <= penalty * 3: return soc * 2 + penalty * 2 - cost / 2.\n- Else: return soc + max_cap / 4 + cost / 3.\nTarget query: charge0 = 389, load0 = 286, steps = 8, low_soc = 174, high_soc = 499, solar = 248, tariff = 23, penalty = 50, max_cap = 898.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c3_e01"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer orbital relay telemetry score using exact integer division.\nGiven integer inputs: fuel0, data0, steps, min_fuel, tx_rate, harvest, link_mod, shield_cap.\nRule:\nStart with fuel = fuel0, buf = data0, downlinked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- buf = min(shield_cap * 3, buf + harvest + (i % 5) * 4)\n- window_open = (i + fuel) % link_mod\n- If (window_open == 0 or streak >= 2) and fuel >= min_fuel:\n- tx = min(buf, tx_rate + streak * 6)\n- buf = buf - tx\n- downlinked = downlinked + tx\n- fuel = max(0, fuel - min_fuel / 2 - 4)\n- streak = streak + 1\n- Else if fuel < min_fuel and not (buf == 0):\n- fuel = min(shield_cap, fuel + min_fuel + 8)\n- trickle = min(buf, tx_rate / 4)\n- buf = buf - trickle\n- downlinked = downlinked + trickle\n- streak = 0\n- Else:\n- fuel = min(shield_cap, fuel + min_fuel / 3 + 5)\n- streak = 0\nAfter all steps finish:\n- If fuel >= min_fuel and buf <= tx_rate: return downlinked * 2 + fuel.\n- Else if downlinked >= shield_cap or streak >= 2: return downlinked + fuel / 2 + buf / 5.\n- Else: return downlinked + fuel + buf / 4.\nTarget query: fuel0 = 94, data0 = 313, steps = 13, min_fuel = 128, tx_rate = 80, harvest = 110, link_mod = 7, shield_cap = 532.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c3_e02"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer packet token-shaper score using exact integer division.\nGiven integer inputs: tokens0, backlog0, steps, burst_cap, refill, min_tok, drop_lim, weight_q, bonus.\nRule:\nStart with tok = tokens0, q = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 7 + q) % 25 + 10\n- tok = min(burst_cap, tok + refill)\n- q = q + arr\n- If tok >= min_tok and not (q < min_tok):\n- tx = min(tok, min(q, burst_cap / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\n- Else if q > drop_lim or tok == 0:\n- drop_amt = q / 4 + 5\n- q = max(0, q - drop_amt)\n- Else:\n- tx = min(tok, min(q, refill / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\nAfter all steps finish:\n- If q <= drop_lim and sent >= burst_cap: return sent + tok + bonus.\n- Else if q > drop_lim or sent == 0: return sent + (q * weight_q) / 10 + tok / 3.\n- Else: return sent + tok / 2.\nTarget query: tokens0 = 61, backlog0 = 344, steps = 12, burst_cap = 234, refill = 81, min_tok = 46, drop_lim = 479, weight_q = 14, bonus = 79.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c3_e03"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer thermal reactor governor score using exact integer division.\nGiven integer inputs: temp0, coolant0, steps, hi_temp, lo_cool, boost, drain, cap.\nRule:\nStart with t = temp0 and c = coolant0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If t >= hi_temp and c >= lo_cool:\n- cool = min(c, lo_cool + (t - hi_temp) / 3)\n- t = max(0, t - cool - drain)\n- c = c - cool\n- Else if t >= hi_temp or c < lo_cool:\n- t = min(cap, t + boost / 2)\n- c = min(cap, c + lo_cool + (i % 4) * 5)\n- Else:\n- t = min(cap, t + boost + (c % 9))\n- c = max(0, c - drain / 2)\nAfter all steps finish:\n- If t < hi_temp and c >= lo_cool: return t + c * 2.\n- Else if t >= hi_temp and c < lo_cool: return max(0, t - c).\n- Else: return t + c.\nTarget query: temp0 = 132, coolant0 = 252, steps = 11, hi_temp = 481, lo_cool = 118, boost = 45, drain = 39, cap = 810.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c3_e04"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer packet token-shaper score using exact integer division.\nGiven integer inputs: tokens0, backlog0, steps, burst_cap, refill, min_tok, drop_lim, weight_q, bonus.\nRule:\nStart with tok = tokens0, q = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 7 + q) % 25 + 10\n- tok = min(burst_cap, tok + refill)\n- q = q + arr\n- If tok >= min_tok and not (q < min_tok):\n- tx = min(tok, min(q, burst_cap / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\n- Else if q > drop_lim or tok == 0:\n- drop_amt = q / 4 + 5\n- q = max(0, q - drop_amt)\n- Else:\n- tx = min(tok, min(q, refill / 2))\n- tok = tok - tx\n- q = q - tx\n- sent = sent + tx\nAfter all steps finish:\n- If q <= drop_lim and sent >= burst_cap: return sent + tok + bonus.\n- Else if q > drop_lim or sent == 0: return sent + (q * weight_q) / 10 + tok / 3.\n- Else: return sent + tok / 2.\nTarget query: tokens0 = 61, backlog0 = 119, steps = 9, burst_cap = 405, refill = 93, min_tok = 48, drop_lim = 471, weight_q = 17, bonus = 49.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c3_e05"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid battery dispatch score using exact integer division.\nGiven integer inputs: charge0, load0, steps, low_soc, high_soc, solar, tariff, penalty, max_cap.\nRule:\nStart with soc = charge0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gen = solar + (i % 3) * 15\n- If soc >= high_soc and gen >= ld:\n- surplus = gen - ld\n- soc = min(max_cap, soc + surplus / 4)\n- cost = max(0, cost - surplus / 2)\n- Else if soc < low_soc or ld > gen + soc:\n- need = max(0, ld - gen)\n- cost = cost + (need * tariff) / 10 + penalty\n- soc = min(max_cap, soc + low_soc / 2)\n- Else:\n- If gen >= ld:\n- soc = min(max_cap, soc + gen - ld)\n- Else:\n- draw = min(soc, ld - gen)\n- soc = soc - draw\n- cost = cost + ((ld - gen - draw) * tariff) / 10\n- ld = max(10, ld + (soc % 13) - 6)\nAfter all steps finish:\n- If soc >= low_soc and cost <= penalty * 3: return soc * 2 + penalty * 2 - cost / 2.\n- Else: return soc + max_cap / 4 + cost / 3.\nTarget query: charge0 = 350, load0 = 311, steps = 9, low_soc = 87, high_soc = 250, solar = 172, tariff = 17, penalty = 80, max_cap = 439.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c3_e06"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer orbital relay telemetry score using exact integer division.\nGiven integer inputs: fuel0, data0, steps, min_fuel, tx_rate, harvest, link_mod, shield_cap.\nRule:\nStart with fuel = fuel0, buf = data0, downlinked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- buf = min(shield_cap * 3, buf + harvest + (i % 5) * 4)\n- window_open = (i + fuel) % link_mod\n- If (window_open == 0 or streak >= 2) and fuel >= min_fuel:\n- tx = min(buf, tx_rate + streak * 6)\n- buf = buf - tx\n- downlinked = downlinked + tx\n- fuel = max(0, fuel - min_fuel / 2 - 4)\n- streak = streak + 1\n- Else if fuel < min_fuel and not (buf == 0):\n- fuel = min(shield_cap, fuel + min_fuel + 8)\n- trickle = min(buf, tx_rate / 4)\n- buf = buf - trickle\n- downlinked = downlinked + trickle\n- streak = 0\n- Else:\n- fuel = min(shield_cap, fuel + min_fuel / 3 + 5)\n- streak = 0\nAfter all steps finish:\n- If fuel >= min_fuel and buf <= tx_rate: return downlinked * 2 + fuel.\n- Else if downlinked >= shield_cap or streak >= 2: return downlinked + fuel / 2 + buf / 5.\n- Else: return downlinked + fuel + buf / 4.\nTarget query: fuel0 = 216, data0 = 423, steps = 8, min_fuel = 123, tx_rate = 138, harvest = 57, link_mod = 3, shield_cap = 311.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v1_c3_e07"
+    }
+  ],
+  "total_episodes": 32
+}

@@ -1,0 +1,30 @@
+{
+  "boundary_controls_us": 22,
+  "clock_source": "std::time::Instant (monotonic)",
+  "contracts_parse_us": 1508,
+  "corpus_id": "two-consumer-nontrivial-v1",
+  "envlab_repo": "OnixResearch/environment-lab",
+  "generator_version": "rwkv-clm-sim/15",
+  "platform": "x86_64-linux",
+  "profiles": [
+    {
+      "adapt_and_check_us": 635,
+      "bytes_parsed": 762939,
+      "parse_us": 10068,
+      "profile_id": "rsi-python-sim",
+      "receipts_processed": 896,
+      "total_us": 10703,
+      "us_per_receipt": 11.9453125
+    },
+    {
+      "adapt_and_check_us": 84,
+      "bytes_parsed": 154375,
+      "parse_us": 1368,
+      "profile_id": "rsi-live-rust-eval",
+      "receipts_processed": 128,
+      "total_us": 1452,
+      "us_per_receipt": 11.34375
+    }
+  ],
+  "schema_version": "environment-lab.adapter-timing-provenance.v1"
+}

@@ -1,0 +1,9 @@
+# Implementation tasks (`#11`)
+
+- [x] Author OpenSpec proposal, design, requirements, and task checklist under `openspec/changes/web-observation-formats/` before implementation.
+- [x] Implement pure-Rust frozen localhost web-page corpus (`6` pages with hand-written manifests), fixed named tokenizer (`envlab-wordpunct-v1`), independent format-aware checker (`raw_html`, `cdp_full_axtree`, `flashbrowse_axtree`), 2-run byte-identity verification, `18` adversarial & boundary controls, `9/9` killed checker mutants, and `environment-lab.receipt.v2` receipt generation in `src/web_observation.rs`.
+- [x] Add `compare-web-observations --out NEW_DIRECTORY` CLI subcommand in `src/main.rs` preserving all existing subcommands and publishing deterministic `comparison.json`, `receipt.json`, `summary.md`, and an empty `COMPLETE` marker written last.
+- [x] Add integration tests in `tests/web_observation_formats.rs` verifying corpus integrity, named tokenizer vs 4-char estimate, all 3 formats with exact recall & false-inclusion denominators, 2-run byte-identity & nondeterminism detection, all adversarial controls (including dropped table cells, `aria-hidden`/`display:none`/`inert` leaks, iframe boundary, build/launch failures, and unavailable live runtime), `9/9` killed mutants, receipt round-trip, CLI 2-run byte-identity, empty `COMPLETE`, and zero `/home/` leaks.
+- [x] Update documentation (`README.md`, `docs/architecture.md`, `docs/roadmap.md`, `docs/source-review.md`, `openspec/README.md`) and validate formatting, Clippy (`-D warnings`), all tests & doctests, `nix flake check --no-update-lock-file --option builders ''`, and 2-run byte-identity, retaining verified evidence under `evidence/web-observation-formats/`.
+
+All tasks above are backed by [retained evidence](../../../evidence/web-observation-formats/README.md).

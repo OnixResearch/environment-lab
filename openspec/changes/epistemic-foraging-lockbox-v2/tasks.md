@@ -1,0 +1,9 @@
+# Implementation tasks
+
+- [x] Author OpenSpec proposal, design, requirements and task checklist for `envlab-epistemic-foraging-lockbox-v2`.
+- [x] Generalize lockbox sealing (`epistemic_lockbox_spec`, `epistemic_lockbox_exclusion_splits`, `generate_epistemic_lockbox`) and add `seal-epistemic-foraging-lockbox --lockbox-id`, keeping v1 exclusions, bytes and default CLI behaviour unchanged (re-sealing v1 is byte-identical to the committed v1 files).
+- [x] Mirror the rsi-lab TRAIN fingerprint derivation (`epistemic-foraging-train-r1` for `34500001..=34500008` and `epistemic-foraging-train-continual-r1` for `44500001..=44500008`, `16` per cohort) and cross-check it against rsi-lab's `generate_epistemic_train_pool_for_split` (`256/256` identical seed / episode / fingerprint / `scenario_hash` lines).
+- [x] Seal `envlab-epistemic-foraging-lockbox-v2` (`59821101..=59821108`, `8 x 12 = 96`) with `0` fingerprint / `scenario_hash` / cohort-seed overlap vs dev, held-out, lockbox v1 and both TRAIN splits (`432` excluded fingerprints), `blind_commit_baseline` `24/96`, controls `0/96`, oracle `96/96`, and a sealed ledger.
+- [x] Add `tests/epistemic_foraging_lockbox_v2.rs` (integrity, SHA commitments, `expected: {}`, overlap, five-policy profile, sealed ledger, CLI re-seal parity for v1 and v2, unknown-id refusal, export, oracle, anti-forgery, temporary-copy grading with replay refusal `rc = 1`, committed ledger unchanged).
+- [x] Update `openspec/README.md`, `README.md` and `docs/architecture.md`; zero home-directory (`/home`) paths; no `Cargo.lock` / `flake.lock` / prior lockbox changes.
+- [x] Pass `cargo fmt --all --check`, `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked` and `nix flake check --no-update-lock-file --option builders ''` (`aarch64-linux`, `gb10-node-2`).

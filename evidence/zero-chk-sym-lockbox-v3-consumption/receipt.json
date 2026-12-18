@@ -1,0 +1,12 @@
+{
+  "aggregate_verdict_sha256": "d8b917a241b8bf9c22afd4da03cb62f09867a1baf81015bc31062050bdf1c556",
+  "attempt_id": "wave-x7-spec-canon-zero-chk-lockbox-v3",
+  "consumed_at": "2026-11-28T22:26:04Z",
+  "decision": "NO_ADVANCE",
+  "lockbox_id": "envlab-zero-chk-sym-lockbox-v3",
+  "public_checks_per_prompt": 0,
+  "public_tasks_sha256": "8840e9efd82281e6f6f7b71d76d49a406b2f0658e67521918a9aa49ef0ab6a94",
+  "schema_version": "environment-lab.zero-chk-sym-receipt.v1",
+  "sealed_contracts_sha256": "b5152f72ad343195f64f3e3c7f2dcb9dce93c47e5a5490371b3553c18683805c",
+  "submission_sha256": "ccd1e1ef41a2f3be66116f185f5148551d91cdea93a676ebdc29c36addadd80c"
+}

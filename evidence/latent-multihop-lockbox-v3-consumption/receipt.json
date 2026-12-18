@@ -1,0 +1,15 @@
+{
+  "aggregate_verdict_sha256": "c354cb953434a73f26250a6f463116099479cd34ad69ef687030922b5a90cad3",
+  "attempt_id": "wave-z11-hardpin-latent-lockbox-v3",
+  "compounding_verdict": "SLEEP_IMPROVES_OVER_FROZEN_24L",
+  "consumed_at": "2026-11-29T04:48:41Z",
+  "decision": "ADVANCE_BLIND_LOCKBOX",
+  "eval_suite_sha256": "0ab75724c50c1da47a3505f5d82207004efd38350aab3ca309575b8e74b43be7",
+  "hardpin_lift_verdict": "HARDPIN_MATCHES_UNPINNED",
+  "lockbox_id": "envlab-latent-multihop-lockbox-v3",
+  "public_tasks_sha256": "83fb4a4317e10046d7fdf18066b6a41f574a76efbb0a18725767904ab1f9f2d5",
+  "schema_version": "environment-lab.latent-multihop-receipt.v1",
+  "sealed_contracts_sha256": "b66a3779e9f164975c13599bd3f9723272ec1550d6893bacf2c998cd1b73964a",
+  "submission_sha256": "b610a71aeb6908f1cd232827836232c5a2bfe582c377d7e6c88202245dd44294",
+  "text_fewshot_verdict": "FEWSHOT_TEXT_HIGHER_ACCURACY"
+}

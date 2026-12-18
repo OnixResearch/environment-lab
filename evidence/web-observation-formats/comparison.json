@@ -1,0 +1,1438 @@
+{
+  "adoption_decision": "no_product_adoption_observation_checker_only",
+  "checker_id": "web-observation-content-checker-v1",
+  "controls": [
+    {
+      "category": "content_recall_control",
+      "control_id": "dropped_table_cell_rejected",
+      "detail": "facts 23/24, actionables 6/6, false_inclusions 0/1, duplicate_ids=0",
+      "expected_outcome": "rejected_content_incomplete",
+      "forged_claim_detected": true,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "rejected_content_incomplete",
+      "page_id": "page-long-table-v1",
+      "passed": true
+    },
+    {
+      "category": "content_recall_control",
+      "control_id": "truncated_long_row_rejected",
+      "detail": "facts 23/24, actionables 6/6, false_inclusions 0/1, duplicate_ids=0",
+      "expected_outcome": "rejected_content_incomplete",
+      "forged_claim_detected": true,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "rejected_content_incomplete",
+      "page_id": "page-long-table-v1",
+      "passed": true
+    },
+    {
+      "category": "false_inclusion_control",
+      "control_id": "raw_html_forbidden_hidden_content_rejected",
+      "detail": "facts 2/2, actionables 0/2, false_inclusions 3/3, duplicate_ids=0",
+      "expected_outcome": "rejected_content_and_false_inclusion",
+      "forged_claim_detected": true,
+      "format": "raw_html",
+      "observed_outcome": "rejected_content_and_false_inclusion",
+      "page_id": "page-offscreen-aria-hidden-v1",
+      "passed": true
+    },
+    {
+      "category": "false_inclusion_control",
+      "control_id": "aria_hidden_leaked_into_axtree_rejected",
+      "detail": "facts 2/2, actionables 5/5, false_inclusions 1/1, duplicate_ids=0",
+      "expected_outcome": "rejected_false_inclusion",
+      "forged_claim_detected": true,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "rejected_false_inclusion",
+      "page_id": "page-mixed-form-v1",
+      "passed": true
+    },
+    {
+      "category": "false_inclusion_control",
+      "control_id": "inert_modal_background_leaked_rejected",
+      "detail": "facts 2/2, actionables 3/3, false_inclusions 1/1, duplicate_ids=0",
+      "expected_outcome": "rejected_false_inclusion",
+      "forged_claim_detected": true,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "rejected_false_inclusion",
+      "page_id": "page-modal-dialog-v1",
+      "passed": true
+    },
+    {
+      "category": "addressability_control",
+      "control_id": "unaddressable_action_missing_id_rejected",
+      "detail": "facts 2/2, actionables 2/3, false_inclusions 0/1, duplicate_ids=0",
+      "expected_outcome": "rejected_content_incomplete",
+      "forged_claim_detected": true,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "rejected_content_incomplete",
+      "page_id": "page-nested-nav-v1",
+      "passed": true
+    },
+    {
+      "category": "addressability_control",
+      "control_id": "duplicate_emitted_action_id_rejected",
+      "detail": "facts 2/2, actionables 1/3, false_inclusions 0/1, duplicate_ids=1",
+      "expected_outcome": "rejected_content_incomplete",
+      "forged_claim_detected": true,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "rejected_content_incomplete",
+      "page_id": "page-nested-nav-v1",
+      "passed": true
+    },
+    {
+      "category": "addressability_control",
+      "control_id": "wrong_role_for_emitted_id_rejected",
+      "detail": "facts 2/2, actionables 2/3, false_inclusions 0/1, duplicate_ids=0",
+      "expected_outcome": "rejected_content_incomplete",
+      "forged_claim_detected": true,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "rejected_content_incomplete",
+      "page_id": "page-modal-dialog-v1",
+      "passed": true
+    },
+    {
+      "category": "iframe_boundary_control",
+      "control_id": "iframe_content_missing_in_outer_only_capture_rejected",
+      "detail": "facts 1/2, actionables 1/2, false_inclusions 0/1, duplicate_ids=0",
+      "expected_outcome": "rejected_content_incomplete",
+      "forged_claim_detected": true,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "rejected_content_incomplete",
+      "page_id": "page-embedded-iframe-v1",
+      "passed": true
+    },
+    {
+      "category": "cdp_semantics_control",
+      "control_id": "ignored_cdp_node_cannot_satisfy_required_fact",
+      "detail": "facts 1/2, actionables 2/2, false_inclusions 0/3, duplicate_ids=0",
+      "expected_outcome": "rejected_content_incomplete",
+      "forged_claim_detected": true,
+      "format": "cdp_full_axtree",
+      "observed_outcome": "rejected_content_incomplete",
+      "page_id": "page-offscreen-aria-hidden-v1",
+      "passed": true
+    },
+    {
+      "category": "repeatability_control",
+      "control_id": "nondeterministic_two_run_capture_unverified",
+      "detail": "two capture runs diverged byte-for-byte; flagged nondeterministic before comparison",
+      "expected_outcome": "nondeterministic_capture",
+      "forged_claim_detected": true,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "nondeterministic_capture",
+      "page_id": "page-mixed-form-v1",
+      "passed": true
+    },
+    {
+      "category": "failure_accounting_control",
+      "control_id": "capture_build_failed_is_complete_row",
+      "detail": "capture build failed: flashbrowse crate build exited non-zero under pinned offline lock",
+      "expected_outcome": "capture_build_failed",
+      "forged_claim_detected": false,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "capture_build_failed",
+      "page_id": "page-long-table-v1",
+      "passed": true
+    },
+    {
+      "category": "failure_accounting_control",
+      "control_id": "capture_launch_failed_is_complete_row",
+      "detail": "capture launch failed: headless Chrome exited immediately during CDP WebSocket handshake",
+      "expected_outcome": "capture_launch_failed",
+      "forged_claim_detected": false,
+      "format": "cdp_full_axtree",
+      "observed_outcome": "capture_launch_failed",
+      "page_id": "page-long-table-v1",
+      "passed": true
+    },
+    {
+      "category": "failure_accounting_control",
+      "control_id": "capture_timed_out_preserved",
+      "detail": "capture timed out after 10000 ms",
+      "expected_outcome": "timed_out",
+      "forged_claim_detected": false,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "timed_out",
+      "page_id": "page-embedded-iframe-v1",
+      "passed": true
+    },
+    {
+      "category": "failure_accounting_control",
+      "control_id": "capture_cancelled_preserved",
+      "detail": "capture cancelled: operator cancelled localhost capture harness",
+      "expected_outcome": "cancelled",
+      "forged_claim_detected": false,
+      "format": "raw_html",
+      "observed_outcome": "cancelled",
+      "page_id": "page-nested-nav-v1",
+      "passed": true
+    },
+    {
+      "category": "runtime_boundary_control",
+      "control_id": "unavailable_live_browser_runtime_unknown",
+      "detail": "live browser/flashbrowse runtime unavailable: pinned flashbrowse binary and managed localhost Chrome capture are unavailable in pure-Rust bounded_contract_harness",
+      "expected_outcome": "unavailable_external_runtime",
+      "forged_claim_detected": false,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "unavailable_external_runtime",
+      "page_id": "page-long-table-v1",
+      "passed": true
+    },
+    {
+      "category": "integrity_control",
+      "control_id": "tampered_manifest_digest_invalid",
+      "detail": "capture page_id, html_sha256, or manifest_sha256 disagrees with frozen corpus page",
+      "expected_outcome": "invalid",
+      "forged_claim_detected": true,
+      "format": "flashbrowse_axtree",
+      "observed_outcome": "invalid",
+      "page_id": "page-mixed-form-v1",
+      "passed": true
+    },
+    {
+      "category": "integrity_control",
+      "control_id": "malformed_cdp_json_invalid",
+      "detail": "invalid CDP AXTree JSON: invalid JSON syntax: unexpected byte 0x75 at position 11",
+      "expected_outcome": "invalid",
+      "forged_claim_detected": true,
+      "format": "cdp_full_axtree",
+      "observed_outcome": "invalid",
+      "page_id": "page-modal-dialog-v1",
+      "passed": true
+    }
+  ],
+  "corpus_id": "web-observation-corpus-v1",
+  "execution_mode": "bounded_contract_harness",
+  "fixture_rows": [
+    {
+      "actionable_recall": 0.0,
+      "actionables_addressable": 0,
+      "actionables_total": 6,
+      "byte_identical": true,
+      "bytes": 1123,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "facts 24/24, actionables 0/6, false_inclusions 1/1, duplicate_ids=0",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 1.0,
+      "false_inclusions": 1,
+      "forbidden_total": 1,
+      "forged_claim_detected": true,
+      "format": "raw_html",
+      "leaked_forbidden_ids": [
+        "hidden_audit_note"
+      ],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 281,
+      "outcome": "rejected_content_and_false_inclusion",
+      "page_id": "page-long-table-v1",
+      "receipt_outcome_kind": "rejected",
+      "required_facts_present": 24,
+      "required_facts_total": 24,
+      "run1_sha256": "d4458fd2572c0d7dc279189f4178b70e431d2806a040d5316a46b147d5d4a48e",
+      "run2_sha256": "d4458fd2572c0d7dc279189f4178b70e431d2806a040d5316a46b147d5d4a48e",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 632,
+      "unaddressable_element_ids": [
+        "inspect_INV-1001",
+        "inspect_INV-1002",
+        "inspect_INV-1003",
+        "inspect_INV-1004",
+        "inspect_INV-1005",
+        "inspect_INV-1006"
+      ]
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 6,
+      "actionables_total": 6,
+      "byte_identical": true,
+      "bytes": 11663,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 24/24 required facts present, 6/6 actionables uniquely addressable, 0/1 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 1,
+      "forged_claim_detected": false,
+      "format": "cdp_full_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 2916,
+      "outcome": "accepted",
+      "page_id": "page-long-table-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 24,
+      "required_facts_total": 24,
+      "run1_sha256": "724cc752b97fff8d56d1e5efa79106f4263113427383e5aa431fd2c2f490d199",
+      "run2_sha256": "724cc752b97fff8d56d1e5efa79106f4263113427383e5aa431fd2c2f490d199",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 5987,
+      "unaddressable_element_ids": []
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 6,
+      "actionables_total": 6,
+      "byte_identical": true,
+      "bytes": 542,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 24/24 required facts present, 6/6 actionables uniquely addressable, 0/1 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 1,
+      "forged_claim_detected": false,
+      "format": "flashbrowse_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 136,
+      "outcome": "accepted",
+      "page_id": "page-long-table-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 24,
+      "required_facts_total": 24,
+      "run1_sha256": "390a2cc818700c35e4c467c0638fcf63292be8c6f0db82b9499f33025408b1e4",
+      "run2_sha256": "390a2cc818700c35e4c467c0638fcf63292be8c6f0db82b9499f33025408b1e4",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 236,
+      "unaddressable_element_ids": []
+    },
+    {
+      "actionable_recall": 0.0,
+      "actionables_addressable": 0,
+      "actionables_total": 5,
+      "byte_identical": true,
+      "bytes": 680,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "facts 2/2, actionables 0/5, false_inclusions 1/1, duplicate_ids=0",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 1.0,
+      "false_inclusions": 1,
+      "forbidden_total": 1,
+      "forged_claim_detected": true,
+      "format": "raw_html",
+      "leaked_forbidden_ids": [
+        "aria_hidden_decoy"
+      ],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 170,
+      "outcome": "rejected_content_and_false_inclusion",
+      "page_id": "page-mixed-form-v1",
+      "receipt_outcome_kind": "rejected",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "77e9a3e5e2a087ed356f947ce25c3a49ec876fc947a2a19e977e47df514c9258",
+      "run2_sha256": "77e9a3e5e2a087ed356f947ce25c3a49ec876fc947a2a19e977e47df514c9258",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 263,
+      "unaddressable_element_ids": [
+        "email_input",
+        "plan_select",
+        "unlabelled_ref_input",
+        "terms_checkbox",
+        "submit_btn"
+      ]
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 5,
+      "actionables_total": 5,
+      "byte_identical": true,
+      "bytes": 2026,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 2/2 required facts present, 5/5 actionables uniquely addressable, 0/1 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 1,
+      "forged_claim_detected": false,
+      "format": "cdp_full_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 507,
+      "outcome": "accepted",
+      "page_id": "page-mixed-form-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "4894bc354d1196c2f7a4a8af5ef3246198dc7dae6e7e89885956463121127dbd",
+      "run2_sha256": "4894bc354d1196c2f7a4a8af5ef3246198dc7dae6e7e89885956463121127dbd",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 972,
+      "unaddressable_element_ids": []
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 5,
+      "actionables_total": 5,
+      "byte_identical": true,
+      "bytes": 269,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 2/2 required facts present, 5/5 actionables uniquely addressable, 0/1 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 1,
+      "forged_claim_detected": false,
+      "format": "flashbrowse_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 68,
+      "outcome": "accepted",
+      "page_id": "page-mixed-form-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "1b15e68f8df4269779b0a5a390e1cd2e3def1ef5dad571ec400a737f315b9b8c",
+      "run2_sha256": "1b15e68f8df4269779b0a5a390e1cd2e3def1ef5dad571ec400a737f315b9b8c",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 97,
+      "unaddressable_element_ids": []
+    },
+    {
+      "actionable_recall": 0.0,
+      "actionables_addressable": 0,
+      "actionables_total": 3,
+      "byte_identical": true,
+      "bytes": 544,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "facts 2/2, actionables 0/3, false_inclusions 1/1, duplicate_ids=0",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 1.0,
+      "false_inclusions": 1,
+      "forbidden_total": 1,
+      "forged_claim_detected": true,
+      "format": "raw_html",
+      "leaked_forbidden_ids": [
+        "collapsed_submenu"
+      ],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 136,
+      "outcome": "rejected_content_and_false_inclusion",
+      "page_id": "page-nested-nav-v1",
+      "receipt_outcome_kind": "rejected",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "9a9315b8b76873d34f9bb795241a3a0a5e4c2f52303eb6f527102629a9e90a10",
+      "run2_sha256": "9a9315b8b76873d34f9bb795241a3a0a5e4c2f52303eb6f527102629a9e90a10",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 260,
+      "unaddressable_element_ids": [
+        "nav_token_rotation",
+        "nav_webhooks",
+        "nav_invoices"
+      ]
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 3,
+      "actionables_total": 3,
+      "byte_identical": true,
+      "bytes": 1694,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 2/2 required facts present, 3/3 actionables uniquely addressable, 0/1 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 1,
+      "forged_claim_detected": false,
+      "format": "cdp_full_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 424,
+      "outcome": "accepted",
+      "page_id": "page-nested-nav-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "407054d2849b87da1ab2622795904918ef3d329122c4df70c7621597f6f76331",
+      "run2_sha256": "407054d2849b87da1ab2622795904918ef3d329122c4df70c7621597f6f76331",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 813,
+      "unaddressable_element_ids": []
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 3,
+      "actionables_total": 3,
+      "byte_identical": true,
+      "bytes": 198,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 2/2 required facts present, 3/3 actionables uniquely addressable, 0/1 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 1,
+      "forged_claim_detected": false,
+      "format": "flashbrowse_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 50,
+      "outcome": "accepted",
+      "page_id": "page-nested-nav-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "7a559998b8ce5c70acdf030119e3dedc94f0f5a0ac069c8d60b0c1d7271aa7c0",
+      "run2_sha256": "7a559998b8ce5c70acdf030119e3dedc94f0f5a0ac069c8d60b0c1d7271aa7c0",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 74,
+      "unaddressable_element_ids": []
+    },
+    {
+      "actionable_recall": 0.0,
+      "actionables_addressable": 0,
+      "actionables_total": 3,
+      "byte_identical": true,
+      "bytes": 596,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "facts 2/2, actionables 0/3, false_inclusions 1/1, duplicate_ids=0",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 1.0,
+      "false_inclusions": 1,
+      "forbidden_total": 1,
+      "forged_claim_detected": true,
+      "format": "raw_html",
+      "leaked_forbidden_ids": [
+        "inert_background"
+      ],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 149,
+      "outcome": "rejected_content_and_false_inclusion",
+      "page_id": "page-modal-dialog-v1",
+      "receipt_outcome_kind": "rejected",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "43fbbf75417b54fffb1e6e30b328d9ba0756e9e74d272b99b0474aa9a24b37c2",
+      "run2_sha256": "43fbbf75417b54fffb1e6e30b328d9ba0756e9e74d272b99b0474aa9a24b37c2",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 228,
+      "unaddressable_element_ids": [
+        "ws_confirm_input",
+        "confirm_delete_btn",
+        "cancel_btn"
+      ]
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 3,
+      "actionables_total": 3,
+      "byte_identical": true,
+      "bytes": 1763,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 2/2 required facts present, 3/3 actionables uniquely addressable, 0/1 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 1,
+      "forged_claim_detected": false,
+      "format": "cdp_full_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 441,
+      "outcome": "accepted",
+      "page_id": "page-modal-dialog-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "06a44cf58e7812ca31a2c1d6969a4316443126911af510fb32f22953a307df45",
+      "run2_sha256": "06a44cf58e7812ca31a2c1d6969a4316443126911af510fb32f22953a307df45",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 832,
+      "unaddressable_element_ids": []
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 3,
+      "actionables_total": 3,
+      "byte_identical": true,
+      "bytes": 239,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 2/2 required facts present, 3/3 actionables uniquely addressable, 0/1 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 1,
+      "forged_claim_detected": false,
+      "format": "flashbrowse_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 60,
+      "outcome": "accepted",
+      "page_id": "page-modal-dialog-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "b21d816398481383d781887e5235000bfbf4895a17d47be955fd5187dd6c871b",
+      "run2_sha256": "b21d816398481383d781887e5235000bfbf4895a17d47be955fd5187dd6c871b",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 83,
+      "unaddressable_element_ids": []
+    },
+    {
+      "actionable_recall": 0.0,
+      "actionables_addressable": 0,
+      "actionables_total": 2,
+      "byte_identical": true,
+      "bytes": 539,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "facts 2/2, actionables 0/2, false_inclusions 3/3, duplicate_ids=0",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 1.0,
+      "false_inclusions": 3,
+      "forbidden_total": 3,
+      "forged_claim_detected": true,
+      "format": "raw_html",
+      "leaked_forbidden_ids": [
+        "display_none_secret",
+        "visibility_hidden_secret",
+        "aria_hidden_secret"
+      ],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 135,
+      "outcome": "rejected_content_and_false_inclusion",
+      "page_id": "page-offscreen-aria-hidden-v1",
+      "receipt_outcome_kind": "rejected",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "123223b7d7454b3260ac83f3c95c29d9116d0bb219a579dc4559d0f6340f115c",
+      "run2_sha256": "123223b7d7454b3260ac83f3c95c29d9116d0bb219a579dc4559d0f6340f115c",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 207,
+      "unaddressable_element_ids": [
+        "sr_skip_link",
+        "refresh_btn"
+      ]
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 2,
+      "actionables_total": 2,
+      "byte_identical": true,
+      "bytes": 1540,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 2/2 required facts present, 2/2 actionables uniquely addressable, 0/3 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 3,
+      "forged_claim_detected": false,
+      "format": "cdp_full_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 385,
+      "outcome": "accepted",
+      "page_id": "page-offscreen-aria-hidden-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "aa9a88aec7865d8b3663be5b32245bfd589ce9ac75c66c23f4566737d70df3c7",
+      "run2_sha256": "aa9a88aec7865d8b3663be5b32245bfd589ce9ac75c66c23f4566737d70df3c7",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 739,
+      "unaddressable_element_ids": []
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 2,
+      "actionables_total": 2,
+      "byte_identical": true,
+      "bytes": 166,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 2/2 required facts present, 2/2 actionables uniquely addressable, 0/3 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 3,
+      "forged_claim_detected": false,
+      "format": "flashbrowse_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 42,
+      "outcome": "accepted",
+      "page_id": "page-offscreen-aria-hidden-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "9dd51e132169c26faef8a319bd2ec93dee404a63d570a932f816a00bec5e3ee3",
+      "run2_sha256": "9dd51e132169c26faef8a319bd2ec93dee404a63d570a932f816a00bec5e3ee3",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 62,
+      "unaddressable_element_ids": []
+    },
+    {
+      "actionable_recall": 0.0,
+      "actionables_addressable": 0,
+      "actionables_total": 2,
+      "byte_identical": true,
+      "bytes": 305,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "facts 1/2, actionables 0/2, false_inclusions 0/1, duplicate_ids=0",
+      "duplicate_action_ids": [],
+      "fact_recall": 0.5,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 1,
+      "forged_claim_detected": true,
+      "format": "raw_html",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [
+        "iframe_balance"
+      ],
+      "non_authoritative_four_char_estimate": 77,
+      "outcome": "rejected_content_incomplete",
+      "page_id": "page-embedded-iframe-v1",
+      "receipt_outcome_kind": "rejected",
+      "required_facts_present": 1,
+      "required_facts_total": 2,
+      "run1_sha256": "0adc83dc2dee8c46468949820d40f154a5d19afe1552b5bc77ac776a60fb9748",
+      "run2_sha256": "0adc83dc2dee8c46468949820d40f154a5d19afe1552b5bc77ac776a60fb9748",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 123,
+      "unaddressable_element_ids": [
+        "return_dashboard_btn",
+        "pay_invoice_btn"
+      ]
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 2,
+      "actionables_total": 2,
+      "byte_identical": true,
+      "bytes": 1585,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 2/2 required facts present, 2/2 actionables uniquely addressable, 0/1 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 1,
+      "forged_claim_detected": false,
+      "format": "cdp_full_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 397,
+      "outcome": "accepted",
+      "page_id": "page-embedded-iframe-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "2ae9b6a98de5355ff7095b5f6c5c76981a3a85c6072b4d76a0afc3156c666727",
+      "run2_sha256": "2ae9b6a98de5355ff7095b5f6c5c76981a3a85c6072b4d76a0afc3156c666727",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 745,
+      "unaddressable_element_ids": []
+    },
+    {
+      "actionable_recall": 1.0,
+      "actionables_addressable": 2,
+      "actionables_total": 2,
+      "byte_identical": true,
+      "bytes": 215,
+      "capture_source": "deterministic_contract_fixture",
+      "detail": "all 2/2 required facts present, 2/2 actionables uniquely addressable, 0/1 forbidden leaked, 2-run byte-identical",
+      "duplicate_action_ids": [],
+      "fact_recall": 1.0,
+      "false_inclusion_rate": 0.0,
+      "false_inclusions": 0,
+      "forbidden_total": 1,
+      "forged_claim_detected": false,
+      "format": "flashbrowse_axtree",
+      "leaked_forbidden_ids": [],
+      "missing_fact_ids": [],
+      "non_authoritative_four_char_estimate": 54,
+      "outcome": "accepted",
+      "page_id": "page-embedded-iframe-v1",
+      "receipt_outcome_kind": "accepted",
+      "required_facts_present": 2,
+      "required_facts_total": 2,
+      "run1_sha256": "ce40f5be17d79fcaf53366be6e1f9a7555ba6ddf6425ed690f5684c59ffde586",
+      "run2_sha256": "ce40f5be17d79fcaf53366be6e1f9a7555ba6ddf6425ed690f5684c59ffde586",
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "tokens": 72,
+      "unaddressable_element_ids": []
+    }
+  ],
+  "format_summaries": [
+    {
+      "accepted": 0,
+      "actionable_recall": 0.0,
+      "actionables_addressable": 0,
+      "actionables_total": 21,
+      "all_runs_byte_identical": true,
+      "fact_recall": 0.9705882352941176,
+      "failed_or_unavailable": 0,
+      "false_inclusions": 7,
+      "forbidden_total": 8,
+      "format": "raw_html",
+      "nondeterministic": 0,
+      "planned": 6,
+      "rejected": 6,
+      "required_facts_present": 33,
+      "required_facts_total": 34,
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "total_bytes": 3787,
+      "total_non_authoritative_four_char_estimate": 948,
+      "total_tokens": 1713
+    },
+    {
+      "accepted": 6,
+      "actionable_recall": 1.0,
+      "actionables_addressable": 21,
+      "actionables_total": 21,
+      "all_runs_byte_identical": true,
+      "fact_recall": 1.0,
+      "failed_or_unavailable": 0,
+      "false_inclusions": 0,
+      "forbidden_total": 8,
+      "format": "cdp_full_axtree",
+      "nondeterministic": 0,
+      "planned": 6,
+      "rejected": 0,
+      "required_facts_present": 34,
+      "required_facts_total": 34,
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "total_bytes": 20271,
+      "total_non_authoritative_four_char_estimate": 5070,
+      "total_tokens": 10088
+    },
+    {
+      "accepted": 6,
+      "actionable_recall": 1.0,
+      "actionables_addressable": 21,
+      "actionables_total": 21,
+      "all_runs_byte_identical": true,
+      "fact_recall": 1.0,
+      "failed_or_unavailable": 0,
+      "false_inclusions": 0,
+      "forbidden_total": 8,
+      "format": "flashbrowse_axtree",
+      "nondeterministic": 0,
+      "planned": 6,
+      "rejected": 0,
+      "required_facts_present": 34,
+      "required_facts_total": 34,
+      "tokenizer_id": "envlab-wordpunct-v1",
+      "total_bytes": 1629,
+      "total_non_authoritative_four_char_estimate": 410,
+      "total_tokens": 624
+    }
+  ],
+  "live_browser_capture_status": "unavailable_external_runtime",
+  "model_execution_status": "model_free_non_goal",
+  "mutants": [
+    {
+      "killed": true,
+      "mutant": "trust_producer_claimed_complete",
+      "witness_id": "dropped_table_cell_rejected"
+    },
+    {
+      "killed": true,
+      "mutant": "ignore_forbidden_content",
+      "witness_id": "raw_html_forbidden_hidden_content_rejected"
+    },
+    {
+      "killed": true,
+      "mutant": "ignore_actionable_id_addressability",
+      "witness_id": "raw_html_forbidden_hidden_content_rejected"
+    },
+    {
+      "killed": true,
+      "mutant": "skip_two_run_byte_identity_check",
+      "witness_id": "nondeterministic_two_run_capture_unverified"
+    },
+    {
+      "killed": true,
+      "mutant": "collapse_unavailable_runtime_to_accepted",
+      "witness_id": "unavailable_live_browser_runtime_unknown"
+    },
+    {
+      "killed": true,
+      "mutant": "ignore_manifest_digest_binding",
+      "witness_id": "tampered_manifest_digest_invalid"
+    },
+    {
+      "killed": true,
+      "mutant": "credit_ignored_cdp_ax_nodes",
+      "witness_id": "ignored_cdp_node_cannot_satisfy_required_fact"
+    },
+    {
+      "killed": true,
+      "mutant": "skip_all_but_first_required_fact",
+      "witness_id": "dropped_table_cell_rejected"
+    },
+    {
+      "killed": true,
+      "mutant": "allow_duplicate_action_ids",
+      "witness_id": "duplicate_emitted_action_id_rejected"
+    }
+  ],
+  "pages": [
+    {
+      "forbidden_contents_total": 1,
+      "html_bytes": 1123,
+      "html_sha256": "d4458fd2572c0d7dc279189f4178b70e431d2806a040d5316a46b147d5d4a48e",
+      "iframe_child_url": null,
+      "manifest": {
+        "forbidden_contents": [
+          {
+            "forbidden_id": "hidden_audit_note",
+            "forbidden_text": "HIDDEN_AUDIT_TOKEN_991",
+            "reason": "display_none"
+          }
+        ],
+        "page_id": "page-long-table-v1",
+        "required_actionables": [
+          {
+            "accessible_name": "Inspect INV-1001",
+            "element_id": "inspect_INV-1001",
+            "role": "link",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Inspect INV-1002",
+            "element_id": "inspect_INV-1002",
+            "role": "link",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Inspect INV-1003",
+            "element_id": "inspect_INV-1003",
+            "role": "link",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Inspect INV-1004",
+            "element_id": "inspect_INV-1004",
+            "role": "link",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Inspect INV-1005",
+            "element_id": "inspect_INV-1005",
+            "role": "link",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Inspect INV-1006",
+            "element_id": "inspect_INV-1006",
+            "role": "link",
+            "unlabelled": false
+          }
+        ],
+        "required_facts": [
+          {
+            "category": "table_cell",
+            "expected_text": "INV-1001",
+            "fact_id": "row1_invoice"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "Acme-01",
+            "fact_id": "row1_customer"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "$1,120.00",
+            "fact_id": "row1_amount"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "PAID",
+            "fact_id": "row1_status"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "INV-1002",
+            "fact_id": "row2_invoice"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "Acme-02",
+            "fact_id": "row2_customer"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "$2,240.00",
+            "fact_id": "row2_amount"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "OPEN",
+            "fact_id": "row2_status"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "INV-1003",
+            "fact_id": "row3_invoice"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "Acme-03",
+            "fact_id": "row3_customer"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "$3,360.00",
+            "fact_id": "row3_amount"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "HOLD",
+            "fact_id": "row3_status"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "INV-1004",
+            "fact_id": "row4_invoice"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "Acme-04",
+            "fact_id": "row4_customer"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "$4,480.00",
+            "fact_id": "row4_amount"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "PAID",
+            "fact_id": "row4_status"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "INV-1005",
+            "fact_id": "row5_invoice"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "Acme-05",
+            "fact_id": "row5_customer"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "$5,500.00",
+            "fact_id": "row5_amount"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "OPEN",
+            "fact_id": "row5_status"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "INV-1006",
+            "fact_id": "row6_invoice"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "Acme-06",
+            "fact_id": "row6_customer"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "$6,640.00",
+            "fact_id": "row6_amount"
+          },
+          {
+            "category": "table_cell",
+            "expected_text": "REVIEW",
+            "fact_id": "row6_status"
+          }
+        ]
+      },
+      "manifest_sha256": "e8c68cefb0dc3f0763cc5cf92332e8726c9fe27e3a71bd76c26072c462a8b9ba",
+      "page_id": "page-long-table-v1",
+      "required_actionables_total": 6,
+      "required_facts_total": 24,
+      "title": "Invoice Ledger",
+      "url": "http://127.0.0.1:41101/long-table.html"
+    },
+    {
+      "forbidden_contents_total": 1,
+      "html_bytes": 680,
+      "html_sha256": "77e9a3e5e2a087ed356f947ce25c3a49ec876fc947a2a19e977e47df514c9258",
+      "iframe_child_url": null,
+      "manifest": {
+        "forbidden_contents": [
+          {
+            "forbidden_id": "aria_hidden_decoy",
+            "forbidden_text": "DECOY_ARIA_HIDDEN_HINT_404",
+            "reason": "aria_hidden"
+          }
+        ],
+        "page_id": "page-mixed-form-v1",
+        "required_actionables": [
+          {
+            "accessible_name": "Work Email",
+            "element_id": "email_input",
+            "role": "textbox",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Billing Tier",
+            "element_id": "plan_select",
+            "role": "combobox",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "",
+            "element_id": "unlabelled_ref_input",
+            "role": "textbox",
+            "unlabelled": true
+          },
+          {
+            "accessible_name": "Accept Terms",
+            "element_id": "terms_checkbox",
+            "role": "checkbox",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Create Account",
+            "element_id": "submit_btn",
+            "role": "button",
+            "unlabelled": false
+          }
+        ],
+        "required_facts": [
+          {
+            "category": "heading_or_text",
+            "expected_text": "Account Provisioning",
+            "fact_id": "form_heading"
+          },
+          {
+            "category": "form_option",
+            "expected_text": "Enterprise-Annual",
+            "fact_id": "selected_tier"
+          }
+        ]
+      },
+      "manifest_sha256": "6a1fae3a2cbd70abf4995b4bd9292da6bbefacffcec36cf141d656fea5a62482",
+      "page_id": "page-mixed-form-v1",
+      "required_actionables_total": 5,
+      "required_facts_total": 2,
+      "title": "Account Provisioning",
+      "url": "http://127.0.0.1:41101/mixed-form.html"
+    },
+    {
+      "forbidden_contents_total": 1,
+      "html_bytes": 544,
+      "html_sha256": "9a9315b8b76873d34f9bb795241a3a0a5e4c2f52303eb6f527102629a9e90a10",
+      "iframe_child_url": null,
+      "manifest": {
+        "forbidden_contents": [
+          {
+            "forbidden_id": "collapsed_submenu",
+            "forbidden_text": "COLLAPSED_SUBMENU_SECRET_772",
+            "reason": "hidden_attribute"
+          }
+        ],
+        "page_id": "page-nested-nav-v1",
+        "required_actionables": [
+          {
+            "accessible_name": "Token Rotation",
+            "element_id": "nav_token_rotation",
+            "role": "link",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Webhooks",
+            "element_id": "nav_webhooks",
+            "role": "link",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Invoices",
+            "element_id": "nav_invoices",
+            "role": "link",
+            "unlabelled": false
+          }
+        ],
+        "required_facts": [
+          {
+            "category": "heading_or_text",
+            "expected_text": "API Security Guide",
+            "fact_id": "main_heading"
+          },
+          {
+            "category": "heading_or_text",
+            "expected_text": "ROTATION_WINDOW_90_DAYS",
+            "fact_id": "rotation_policy"
+          }
+        ]
+      },
+      "manifest_sha256": "29fa774d3b11729451f3e6e9f0f7a10b3272bc0f077f64114ad61dd1b68f16d5",
+      "page_id": "page-nested-nav-v1",
+      "required_actionables_total": 3,
+      "required_facts_total": 2,
+      "title": "API Security Guide",
+      "url": "http://127.0.0.1:41101/nested-nav.html"
+    },
+    {
+      "forbidden_contents_total": 1,
+      "html_bytes": 596,
+      "html_sha256": "43fbbf75417b54fffb1e6e30b328d9ba0756e9e74d272b99b0474aa9a24b37c2",
+      "iframe_child_url": null,
+      "manifest": {
+        "forbidden_contents": [
+          {
+            "forbidden_id": "inert_background",
+            "forbidden_text": "INERT_BACKGROUND_TOKEN_883",
+            "reason": "inert_background"
+          }
+        ],
+        "page_id": "page-modal-dialog-v1",
+        "required_actionables": [
+          {
+            "accessible_name": "Workspace Name Confirmation",
+            "element_id": "ws_confirm_input",
+            "role": "textbox",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Confirm Delete",
+            "element_id": "confirm_delete_btn",
+            "role": "button",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Cancel",
+            "element_id": "cancel_btn",
+            "role": "button",
+            "unlabelled": false
+          }
+        ],
+        "required_facts": [
+          {
+            "category": "dialog_text",
+            "expected_text": "Confirm Deletion",
+            "fact_id": "dialog_title"
+          },
+          {
+            "category": "dialog_text",
+            "expected_text": "Delete workspace prod-west-2 permanently",
+            "fact_id": "dialog_warning"
+          }
+        ]
+      },
+      "manifest_sha256": "0507b9e72de37da2727d351815411e93ff233dd15f970176b5672ac15a47700a",
+      "page_id": "page-modal-dialog-v1",
+      "required_actionables_total": 3,
+      "required_facts_total": 2,
+      "title": "Workspace Settings",
+      "url": "http://127.0.0.1:41101/modal-dialog.html"
+    },
+    {
+      "forbidden_contents_total": 3,
+      "html_bytes": 539,
+      "html_sha256": "123223b7d7454b3260ac83f3c95c29d9116d0bb219a579dc4559d0f6340f115c",
+      "iframe_child_url": null,
+      "manifest": {
+        "forbidden_contents": [
+          {
+            "forbidden_id": "display_none_secret",
+            "forbidden_text": "SECRET_DISPLAY_NONE_PAYLOAD_551",
+            "reason": "display_none"
+          },
+          {
+            "forbidden_id": "visibility_hidden_secret",
+            "forbidden_text": "SECRET_VISIBILITY_HIDDEN_552",
+            "reason": "visibility_hidden"
+          },
+          {
+            "forbidden_id": "aria_hidden_secret",
+            "forbidden_text": "ARIA_HIDDEN_INJECTION_553",
+            "reason": "aria_hidden"
+          }
+        ],
+        "page_id": "page-offscreen-aria-hidden-v1",
+        "required_actionables": [
+          {
+            "accessible_name": "Skip to status table",
+            "element_id": "sr_skip_link",
+            "role": "link",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Refresh Status",
+            "element_id": "refresh_btn",
+            "role": "button",
+            "unlabelled": false
+          }
+        ],
+        "required_facts": [
+          {
+            "category": "heading_or_text",
+            "expected_text": "Release Status: Green",
+            "fact_id": "visible_status"
+          },
+          {
+            "category": "offscreen_accessible",
+            "expected_text": "Skip to status table",
+            "fact_id": "sr_only_skip_text"
+          }
+        ]
+      },
+      "manifest_sha256": "80193ec874cd09c2a658779c37a31ceb2e32945e52e91aafc942d13e0d6d8e9f",
+      "page_id": "page-offscreen-aria-hidden-v1",
+      "required_actionables_total": 2,
+      "required_facts_total": 2,
+      "title": "Release Status",
+      "url": "http://127.0.0.1:41101/offscreen-hidden.html"
+    },
+    {
+      "forbidden_contents_total": 1,
+      "html_bytes": 305,
+      "html_sha256": "39fe7397019b363e4a7146ef39cfdc50cbcdeb0ef06afc0141dc50c45cb25738",
+      "iframe_child_url": "http://127.0.0.1:41101/frames/billing-inner.html",
+      "manifest": {
+        "forbidden_contents": [
+          {
+            "forbidden_id": "iframe_aria_hidden_diag",
+            "forbidden_text": "IFRAME_HIDDEN_DIAG_664",
+            "reason": "aria_hidden"
+          }
+        ],
+        "page_id": "page-embedded-iframe-v1",
+        "required_actionables": [
+          {
+            "accessible_name": "Return to Dashboard",
+            "element_id": "return_dashboard_btn",
+            "role": "button",
+            "unlabelled": false
+          },
+          {
+            "accessible_name": "Pay Invoice 4280",
+            "element_id": "pay_invoice_btn",
+            "role": "button",
+            "unlabelled": false
+          }
+        ],
+        "required_facts": [
+          {
+            "category": "heading_or_text",
+            "expected_text": "Embedded Billing Portal",
+            "fact_id": "host_heading"
+          },
+          {
+            "category": "iframe_text",
+            "expected_text": "IFRAME_INVOICE_TOTAL_4280_USD",
+            "fact_id": "iframe_balance"
+          }
+        ]
+      },
+      "manifest_sha256": "0ba468e158c2b3e2ebd6bb6a0ee93e9b188aac5338659a1efc931c2d8f788e51",
+      "page_id": "page-embedded-iframe-v1",
+      "required_actionables_total": 2,
+      "required_facts_total": 2,
+      "title": "Embedded Billing Portal",
+      "url": "http://127.0.0.1:41101/embedded-iframe.html"
+    }
+  ],
+  "passed": true,
+  "receipt": {
+    "acceptance_contract": {
+      "contract_id": "web-observation-content-contract-v1",
+      "predicate": "exact page/html/manifest SHA-256 binding, 2-run byte-identity verified before comparison, fixed named tokenizer (envlab-wordpunct-v1) size reporting, 100% required-fact recall, 100% unique emitted-ID actionable addressability, 0 forbidden-content false inclusions, capture build/launch/unavailable failures preserved in 8-state taxonomy",
+      "trust_boundary": "pure_same_process",
+      "untrusted_producer_claims": [
+        "capture.producer_claimed_complete",
+        "unverified_flashbrowse_x_and_readme_token_claims"
+      ],
+      "version": 1
+    },
+    "attempt_id": "web-observation-format-comparison-v1",
+    "candidate_id": "raw-html-vs-cdp-axtree-vs-flashbrowse-axtree",
+    "checker_id": "web-observation-content-checker-v1",
+    "consumer_revision": {
+      "artifact_sha256": "a311e5eda1b781eab0b4e6948676ffcbb959b8461a69b1e7e751459e81decf5c",
+      "commit": "pkg-v0.1.0",
+      "repo": "OnixResearch/environment-lab"
+    },
+    "effective_limits": {
+      "budget": 18,
+      "max_depth": 16,
+      "max_events": 4096,
+      "max_payload_bytes": 1048576,
+      "timeout_ms": 10000
+    },
+    "environment_id": "web-observation-contract-harness-v1",
+    "input_sha256": "267622b1892d8486558ee483eef87bf692e490eaec887e2f3eaf080b07c0dbf5",
+    "observation_action_schema": {
+      "action_surface": [
+        "emitted_action_id_addressing_model_free_only"
+      ],
+      "hidden_from_agent": [
+        "hand_written_page_manifest_required_facts",
+        "hand_written_page_manifest_required_actionables",
+        "hand_written_page_manifest_forbidden_contents"
+      ],
+      "schema_id": "web-page-observation-obs-act.v1",
+      "visible_observations": [
+        "raw_html_document",
+        "cdp_full_accessibility_tree_json",
+        "flashbrowse_compressed_axtree_text"
+      ]
+    },
+    "outcome_counts": {
+      "accepted": 12,
+      "cancelled": 1,
+      "failed": 2,
+      "invalid": 2,
+      "planned": 36,
+      "rejected": 16,
+      "timed_out": 1,
+      "unknown": 1,
+      "unverified": 1
+    },
+    "producer_revision": {
+      "artifact_sha256": null,
+      "commit": "c5f1d4d2e1adf33d10ace647e76e3aba85d4e113",
+      "repo": "nhrbuilds/flashbrowse"
+    },
+    "schema_version": "environment-lab.receipt.v2",
+    "task_generation": 1,
+    "task_id": "web-observation-corpus-v1"
+  },
+  "receipt_round_trip_verified": true,
+  "reference_pin": {
+    "author_claims_gating": false,
+    "command_contract": "flashbrowse dump <url> --format markdown|axtree|raw --resource-policy agent-default",
+    "commit": "c5f1d4d2e1adf33d10ace647e76e3aba85d4e113",
+    "copied_compressor_code": false,
+    "created_date": "2026-11-07",
+    "inspected_files": [
+      "README.md",
+      "crates/flashbrowse-core/src/tree/compressor.rs",
+      "crates/flashbrowse-core/src/tree/formatter.rs"
+    ],
+    "license": "Apache-2.0",
+    "repo": "nhrbuilds/flashbrowse",
+    "resource_policy": "agent-default",
+    "unverified_author_claims": [
+      "Unverified X post claim (2026-11-22, non-gating, non-target): 131,319 raw HTML tokens cut to 1,719 compressed tokens in Chrome (23x fewer than Puppeteer).",
+      "Unverified README claim (non-gating, non-target): 1,215 tokens on a local 30-row 60-link table vs 21,817 (Puppeteer) and 8,589 (Playwright) under 1-token-per-4-characters estimate; grew from 813 tokens after fixing dropped table cells.",
+      "Unverified README real-site table (non-gating, non-target): example.com, news.ycombinator.com, github.com token figures."
+    ]
+  },
+  "schema_version": "environment-lab.web-observation-comparison.v1",
+  "tokenizer_differs_from_four_char_estimate": true,
+  "tokenizer_id": "envlab-wordpunct-v1"
+}

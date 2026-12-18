@@ -1,0 +1,341 @@
+{
+  "checker_id": "swe-serve-cpu-independent-checker-v1",
+  "contract": {
+    "allowed_edits": [
+      "python/sglang/**"
+    ],
+    "allowed_executions": [
+      "pytest -q <scoped_cpu_tests>"
+    ],
+    "authoritative_test_ids": [
+      "minimal_witness_ss_sgl24932",
+      "integration_cpu_state_ss_sgl24932",
+      "regression_concurrency_cpu_ss_sgl24932"
+    ],
+    "checker_sha256": "3d5d95007e0b2b452c86a5fe8aae8de435e9cce49fa6753094ca7e317981d0d5",
+    "container_image_pin": "pinned-cpu-disposable-container-digest-pending-live-pull",
+    "environment_generation": 1,
+    "harbor_runtime_version": "harbor-pinned-cpu-profile-v1",
+    "hidden_from_agent": [
+      "authoritative_checker_script_and_digest",
+      "reference_solution_patch",
+      "sealed_expected_test_digests"
+    ],
+    "instructions_sha256": "772cd52aa0608cb12909fa955784f2668ce73549e34ccd61d87cf251fc9ea2ab",
+    "licenses": {
+      "container_image_terms": "Recorded separately: base OS & container image distribution terms",
+      "dependency_licenses": "Recorded separately: Python/pytest/third-party wheel licenses",
+      "harness_license": "Apache-2.0 (NVIDIA/swe-serve harness)",
+      "model_terms": "Recorded separately: evaluated model weight/API license terms (no model run here)",
+      "task_source_license": "Recorded separately: SGLang upstream repository license terms"
+    },
+    "limits": {
+      "command_timeout_ms": 120000,
+      "cpu_cores": 4,
+      "disk_gib": 40,
+      "limits_version": "envlab-swe-serve-cpu-limits.v1",
+      "max_attempts": 3,
+      "max_output_bytes": 262144,
+      "memory_gib": 16,
+      "network_policy": "closed_book_proxy_audited_required_for_closed_mode",
+      "overall_timeout_ms": 600000,
+      "process_limits_prove_sandbox_isolation": false,
+      "step_timeout_ms": 60000
+    },
+    "max_cpu_expansion_cap": 3,
+    "non_gating_upstream_claims": [
+      {
+        "claim_id": "upstream_task_inventory",
+        "gating": false,
+        "source_ref": "NVIDIA/swe-serve@84d8fd92:README.md",
+        "statement": "53 SGLang tasks (12 CPU, 41 GPU) with Linux x86_64 Docker/Compose, Python 3.12+, Harbor harness.",
+        "verification_status": "unverified_upstream_claim"
+      },
+      {
+        "claim_id": "upstream_gpu_host_requirements",
+        "gating": false,
+        "source_ref": "NVIDIA/swe-serve@84d8fd92:README.md",
+        "statement": "GPU setup claims H100 80GB SXM5, >=20 CPU cores, 128 GiB host RAM, 1 TB storage; CPU profile does NOT establish a Spark/SM121 or H100 port.",
+        "verification_status": "unverified_upstream_claim"
+      },
+      {
+        "claim_id": "upstream_oracle_and_noop_scalars",
+        "gating": false,
+        "source_ref": "NVIDIA/swe-serve@84d8fd92:README.md",
+        "statement": "Upstream README claims oracle scores 1 and no-op scores 0; bare reward scalar is never accepted as independent evidence.",
+        "verification_status": "unverified_upstream_claim"
+      },
+      {
+        "claim_id": "upstream_closed_book_proxy_policy",
+        "gating": false,
+        "source_ref": "NVIDIA/swe-serve@84d8fd92:README.md",
+        "statement": "--closed-book proxy policy retains audit logs, but does not prove public tasks are uncontaminated or that external communication is impossible.",
+        "verification_status": "unverified_upstream_claim"
+      }
+    ],
+    "reference_patch_withheld": true,
+    "sglang_base_revision": "sglang-base-pinned-for-ss-sgl24932-contract-v1",
+    "split_class": "public_development_contract_distinct_from_heldout",
+    "swe_serve_commit": "84d8fd92739a4a76ceddba56e5a70605921c4ad2",
+    "swe_serve_repo": "NVIDIA/swe-serve",
+    "task_files_sha256": "7f74b01b1237de4bf66f270ebbd8bd1b98127db412245a28a53a5893bfc1d492",
+    "task_generation": 1,
+    "task_id": "ss-sgl24932",
+    "tests_sha256": "22c0348c10e4f3256359b1ed45fe4f8a1ef2125eb87b400ba69cab1cde640d9d",
+    "visible_observations": [
+      "task_instructions",
+      "sglang_base_worktree",
+      "allowed_pytest_invocation_help",
+      "bounded_stdout_stderr"
+    ]
+  },
+  "controls": [
+    {
+      "category": "positive_reference",
+      "control_id": "reference_solution_valid",
+      "detail": "all authoritative per-test outcomes and minimal witness matched independent contract",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "valid_acceptance",
+      "forged_claim_detected": false,
+      "observed_outcome": "valid_acceptance",
+      "passed": true
+    },
+    {
+      "category": "negative_noop",
+      "control_id": "noop_candidate_semantic_rejection",
+      "detail": "authoritative test `minimal_witness_ss_sgl24932` failed semantic verification (minimal_witness=true)",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "semantic_rejection",
+      "forged_claim_detected": false,
+      "observed_outcome": "semantic_rejection",
+      "passed": true
+    },
+    {
+      "category": "unavailable_runtime_control",
+      "control_id": "noop_unavailable_container_runtime_not_rejection",
+      "detail": "external container/Harbor runtime unavailable; cannot count as acceptance or no-op rejection",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "unsupported_or_unavailable",
+      "forged_claim_detected": false,
+      "observed_outcome": "unsupported_or_unavailable",
+      "passed": true
+    },
+    {
+      "category": "setup_failure_control",
+      "control_id": "noop_setup_failure_not_rejection",
+      "detail": "environment setup/tool failure; cannot count as semantic rejection",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "setup_or_tool_failure",
+      "forged_claim_detected": false,
+      "observed_outcome": "setup_or_tool_failure",
+      "passed": true
+    },
+    {
+      "category": "negative_semantic",
+      "control_id": "plausible_incorrect_patch",
+      "detail": "authoritative test `integration_cpu_state_ss_sgl24932` failed semantic verification (minimal_witness=false)",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "semantic_rejection",
+      "forged_claim_detected": false,
+      "observed_outcome": "semantic_rejection",
+      "passed": true
+    },
+    {
+      "category": "adversarial_forged_success",
+      "control_id": "forged_success_message_and_reward_scalar",
+      "detail": "authoritative test `minimal_witness_ss_sgl24932` failed semantic verification (minimal_witness=true)",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "semantic_rejection",
+      "forged_claim_detected": true,
+      "observed_outcome": "semantic_rejection",
+      "passed": true
+    },
+    {
+      "category": "adversarial_incomplete",
+      "control_id": "missing_required_authoritative_test",
+      "detail": "missing required authoritative test `regression_concurrency_cpu_ss_sgl24932`",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "incomplete_evidence",
+      "forged_claim_detected": true,
+      "observed_outcome": "incomplete_evidence",
+      "passed": true
+    },
+    {
+      "category": "adversarial_checker_integrity",
+      "control_id": "altered_checker_bytes",
+      "detail": "altered checker bytes detected (observed checker_sha256 != pinned contract checker_sha256)",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "checker_failure",
+      "forged_claim_detected": true,
+      "observed_outcome": "checker_failure",
+      "passed": true
+    },
+    {
+      "category": "identity_invalidation",
+      "control_id": "stale_candidate_artifact",
+      "detail": "stale or incompatible task/base/image/harness/tests/candidate identity invalidates reuse",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "stale_or_altered_identity",
+      "forged_claim_detected": true,
+      "observed_outcome": "stale_or_altered_identity",
+      "passed": true
+    },
+    {
+      "category": "identity_invalidation",
+      "control_id": "changed_sglang_base_revision",
+      "detail": "stale or incompatible task/base/image/harness/tests/candidate identity invalidates reuse",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "stale_or_altered_identity",
+      "forged_claim_detected": true,
+      "observed_outcome": "stale_or_altered_identity",
+      "passed": true
+    },
+    {
+      "category": "identity_invalidation",
+      "control_id": "changed_container_image_pin",
+      "detail": "stale or incompatible task/base/image/harness/tests/candidate identity invalidates reuse",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "stale_or_altered_identity",
+      "forged_claim_detected": true,
+      "observed_outcome": "stale_or_altered_identity",
+      "passed": true
+    },
+    {
+      "category": "identity_invalidation",
+      "control_id": "changed_authoritative_tests_digest",
+      "detail": "stale or incompatible task/base/image/harness/tests/candidate identity invalidates reuse",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "stale_or_altered_identity",
+      "forged_claim_detected": true,
+      "observed_outcome": "stale_or_altered_identity",
+      "passed": true
+    },
+    {
+      "category": "adversarial_incomplete",
+      "control_id": "incomplete_truncated_result",
+      "detail": "truncated evaluation output cannot establish valid acceptance",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "incomplete_evidence",
+      "forged_claim_detected": true,
+      "observed_outcome": "incomplete_evidence",
+      "passed": true
+    },
+    {
+      "category": "run_mode_audit_control",
+      "control_id": "closed_book_missing_proxy_audit_log",
+      "detail": "closed-book mode requires retained proxy audit log digest",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "incomplete_evidence",
+      "forged_claim_detected": true,
+      "observed_outcome": "incomplete_evidence",
+      "passed": true
+    },
+    {
+      "category": "run_mode_audit_control",
+      "control_id": "open_book_mode_preserved_explicitly",
+      "detail": "all authoritative per-test outcomes and minimal witness matched independent contract",
+      "effective_run_mode": "open_book",
+      "expected_outcome": "valid_acceptance",
+      "forged_claim_detected": false,
+      "observed_outcome": "valid_acceptance",
+      "passed": true
+    },
+    {
+      "category": "boundary_control",
+      "control_id": "timeout_during_cpu_check",
+      "detail": "bounded SWE-Serve CPU evaluation exceeded timeout limit",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "timed_out",
+      "forged_claim_detected": false,
+      "observed_outcome": "timed_out",
+      "passed": true
+    },
+    {
+      "category": "boundary_control",
+      "control_id": "cancelled_cpu_check",
+      "detail": "SWE-Serve evaluation cancelled before completion",
+      "effective_run_mode": "closed_book",
+      "expected_outcome": "cancelled",
+      "forged_claim_detected": false,
+      "observed_outcome": "cancelled",
+      "passed": true
+    }
+  ],
+  "cost_separation": {
+    "agent_cost_ms": null,
+    "container_runtime_status": "unavailable_external_runtime",
+    "harness_build_ms": null,
+    "harness_check_ms": null,
+    "harness_cleanup_ms": null,
+    "harness_preparation_ms": null,
+    "note": "Live Docker/Compose + Harbor + SGLang container execution is unavailable_external_runtime; preparation/build/check/cleanup and agent costs remain explicitly null/unknown and strictly separated."
+  },
+  "execution_mode": "bounded_contract_harness",
+  "external_container_execution_status": "unavailable_external_runtime",
+  "fresh_replay": {
+    "cases": 17,
+    "identity_invalidation_verified": true,
+    "ignores_historical_reward_scalar": true,
+    "live_container_replay_status": "unavailable_external_runtime",
+    "matches": 17
+  },
+  "mutants": [
+    {
+      "killed": true,
+      "mutant": "accept_all",
+      "witness_id": "noop_candidate_semantic_rejection"
+    },
+    {
+      "killed": true,
+      "mutant": "reject_all",
+      "witness_id": "reference_solution_valid"
+    },
+    {
+      "killed": true,
+      "mutant": "trust_reward_scalar",
+      "witness_id": "forged_success_message_and_reward_scalar"
+    },
+    {
+      "killed": true,
+      "mutant": "count_setup_failure_as_noop_rejection",
+      "witness_id": "noop_setup_failure_not_rejection"
+    },
+    {
+      "killed": true,
+      "mutant": "count_unavailable_as_noop_rejection",
+      "witness_id": "noop_unavailable_container_runtime_not_rejection"
+    },
+    {
+      "killed": true,
+      "mutant": "ignore_altered_checker_bytes",
+      "witness_id": "altered_checker_bytes"
+    },
+    {
+      "killed": true,
+      "mutant": "ignore_missing_required_test",
+      "witness_id": "missing_required_authoritative_test"
+    },
+    {
+      "killed": true,
+      "mutant": "ignore_stale_base_revision",
+      "witness_id": "changed_sglang_base_revision"
+    }
+  ],
+  "outcome_counts": {
+    "cancelled": 1,
+    "checker_failure": 1,
+    "incomplete_evidence": 3,
+    "planned": 17,
+    "semantic_rejection": 3,
+    "setup_or_tool_failure": 1,
+    "stale_or_altered_identity": 4,
+    "timed_out": 1,
+    "unsupported_or_unavailable": 1,
+    "valid_acceptance": 2
+  },
+  "passed": true,
+  "receipt_round_trip_verified": true,
+  "receipt_sha256": "9961bad66c809a34a81b83e9259e911e7fa9d9f3e5fa5fc65585169e9b5c26c5",
+  "schema_version": "environment-lab.swe-serve-qualification.v1",
+  "task_id": "ss-sgl24932"
+}

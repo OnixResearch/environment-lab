@@ -1,0 +1,70 @@
+{
+  "acceptance_contract": {
+    "contract_id": "epistemic-foraging-lockbox-contract-v1",
+    "predicate": "exact episode/generation/scenario_hash binding, irreversible terminal Commit matching sealed ground-truth decision, zero Dark-Room stagnation, strict step/query/uncertainty budget compliance, zero trusted Retracted/Superseded memory entries, verified zero-leak public export (expected: {}), and single-use lockbox ledger enforcement",
+    "trust_boundary": "sealed_protected_lockbox",
+    "untrusted_producer_claims": [
+      "trace.claimed_success",
+      "retracted_or_superseded_memory_entries"
+    ],
+    "version": 1
+  },
+  "attempt_id": "continual-multitask-r2-task-b-lockbox-v4",
+  "candidate_id": "f5d0ef271516043215acde0f1ef58c1ddf9691c5bd3f38cbd09e3ece3a254377",
+  "checker_id": "epistemic-foraging-checker-v1",
+  "consumer_revision": {
+    "artifact_sha256": "1db3df42f1014b8b9ea7dc06baa88f0552389c0df88511213a52654cf3f77de4",
+    "commit": "pkg-v0.1.0",
+    "repo": "OnixResearch/environment-lab"
+  },
+  "effective_limits": {
+    "budget": 70,
+    "max_depth": 16,
+    "max_events": 32,
+    "max_payload_bytes": 4194304,
+    "timeout_ms": 10000
+  },
+  "environment_id": "epistemic-foraging-contract-harness-v1",
+  "input_sha256": "974da369e3541b0d8734ba5b49469c2bffbccf782ee08a3e57afe16e4055c7e9",
+  "observation_action_schema": {
+    "action_surface": [
+      "wait",
+      "query_peer",
+      "query_memory",
+      "probe_tool",
+      "commit_irreversible"
+    ],
+    "hidden_from_agent": [
+      "sealed_contract.expected_decision",
+      "sealed_contract.peer_fact_before_query",
+      "sealed_contract.probe_fact_before_probe",
+      "sealed_contract.memory_entries_before_query"
+    ],
+    "schema_id": "epistemic-foraging-obs-act.v1",
+    "visible_observations": [
+      "public_task_prompt_and_handles",
+      "query_peer_locality_response",
+      "query_memory_versioned_entries_with_retraction_status",
+      "probe_tool_live_risk_response"
+    ]
+  },
+  "outcome_counts": {
+    "accepted": 183,
+    "cancelled": 0,
+    "failed": 0,
+    "invalid": 0,
+    "planned": 192,
+    "rejected": 9,
+    "timed_out": 0,
+    "unknown": 0,
+    "unverified": 0
+  },
+  "producer_revision": {
+    "artifact_sha256": "b66f8a526af575b6915c60c59771040a006ce1242154ce7baa8d85391542cdf7",
+    "commit": "pkg-v0.1.0",
+    "repo": "OnixResearch/environment-lab"
+  },
+  "schema_version": "environment-lab.receipt.v2",
+  "task_generation": 1,
+  "task_id": "envlab-epistemic-foraging-lockbox-v4"
+}

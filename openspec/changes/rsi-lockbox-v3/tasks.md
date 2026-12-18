@@ -1,0 +1,8 @@
+# Implementation tasks
+
+- [x] Author OpenSpec proposal, design, requirements and task checklist for `envlab-nontrivial-lockbox-v3`.
+- [x] Re-verify the generator reproduces all five `envlab-nontrivial-lockbox-v2` artifacts byte-for-byte (`manifest.json`, `public_tasks.json`, sealed-at-commit `lockbox_ledger.json`, `sealed_contracts.json`, `reference_traces.json`) before generating v3.
+- [x] Generate and seal `envlab-nontrivial-lockbox-v3` (`582199201..=582199208`, `8 x 24 = 192`, `rust_parity_defer = true`) with `0` `normalized_parent` overlap vs `weight_compiler_exclusions_v64.json` (`17,086`) and `0` `normalized_parent` / `scenario_id` / `scenario_hash` overlap vs lockbox v1 + v2 (`17,278` unique excluded parents), exact `rules` / `always_prefer_request` baselines, stripped `expected: {}` public tasks and a sealed ledger; regenerate a second time byte-identically.
+- [x] Add `tests/rsi_lockbox_v3.rs` (SHA commitments, `expected: {}`, audit, baselines, library + CLI `qualify-rsi-checker`, sealed ledger + tamper rejection, export determinism, anti-forgery, temporary-copy grading with replay refusal `rc = 1`, committed ledger unchanged).
+- [x] Update `openspec/README.md`, `README.md` and `docs/architecture.md`; leave `Cargo.toml`, `Cargo.lock`, `flake.nix`, `flake.lock`, prior `populations/*`, `protected/*` and `evidence/*` untouched; zero home-directory (`/home`) paths.
+- [x] Pass `cargo fmt --all --check`, `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked` and `nix flake check --no-update-lock-file --option builders ''` (`aarch64-linux`, `gb10-node-2`).

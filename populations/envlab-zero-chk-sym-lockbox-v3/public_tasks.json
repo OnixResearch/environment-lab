@@ -1,0 +1,234 @@
+{
+  "cohort_count": 4,
+  "episodes_per_cohort": 8,
+  "lockbox_id": "envlab-zero-chk-sym-lockbox-v3",
+  "public_checks_per_prompt": 0,
+  "schema_version": "environment-lab.zero-chk-sym-public-tasks.v1",
+  "tasks": [
+    {
+      "cohort_index": 0,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer subsea valve controller score using exact integer division.\nGiven integer inputs: valve0, queue0, steps, max_valve, topup, min_valve, alarm_q, pen_wt, credit.\nRule:\nStart with vl = valve0, q = queue0, and flushed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = (i * 11 + q) % 27 + 14\n- vl = min(max_valve, vl + topup)\n- q = q + inflow\n- If vl >= min_valve and not (q < min_valve):\n- out = min(vl, min(q, max_valve / 3))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\n- Else if q > alarm_q or vl == 0:\n- bleed = q / 4 + 7\n- q = max(0, q - bleed)\n- Else:\n- out = min(vl, min(q, topup / 2))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\nAfter all steps finish:\n- If q <= alarm_q and flushed >= max_valve: return flushed + vl * 2 + credit.\n- Else if q > alarm_q or flushed == 0: return flushed + (q * pen_wt) / 10 + vl / 2.\n- Else: return flushed + vl / 3 + credit / 2.\nTarget query: valve0 = 175, queue0 = 250, steps = 11, max_valve = 315, topup = 100, min_valve = 123, alarm_q = 512, pen_wt = 10, credit = 51.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c0_e00"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer thermal storage dispatch score using exact integer division.\nGiven integer inputs: heat0, draw0, steps, low_heat, peak_heat, intake, tariff, surcharge, max_heat.\nRule:\nStart with h = heat0, d = draw0, and tax = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gain = intake + (i % 4) * 14\n- If h >= peak_heat and gain >= d:\n- extra = gain - d\n- h = min(max_heat, h + extra / 4)\n- tax = max(0, tax - extra / 3)\n- Else if h < low_heat or d > gain + h:\n- gap = max(0, d - gain)\n- tax = tax + (gap * tariff) / 9 + surcharge\n- h = min(max_heat, h + low_heat / 2)\n- Else:\n- If gain >= d:\n- h = min(max_heat, h + gain - d)\n- Else:\n- pull = min(h, d - gain)\n- h = h - pull\n- tax = tax + ((d - gain - pull) * tariff) / 9\n- d = max(18, d + (h % 13) - 6)\nAfter all steps finish:\n- If h >= low_heat and tax <= surcharge * 3: return h * 2 + surcharge * 2 - min(h, tax / 2).\n- Else: return h + max_heat / 4 + tax / 3.\nTarget query: heat0 = 396, draw0 = 305, steps = 12, low_heat = 190, peak_heat = 363, intake = 124, tariff = 32, surcharge = 63, max_heat = 643.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c0_e01"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer orbital power bus dispatch score using exact integer division.\nGiven integer inputs: bus0, demand0, steps, floor_bus, rail_bus, array_gen, pen_rate, fault_fee, cap_bus.\nRule:\nStart with b = bus0, w = demand0, and shed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pv = array_gen + (i % 5) * 10\n- If b >= rail_bus and pv >= w:\n  - spill = pv - w\n  - b = min(cap_bus, b + spill / 5)\n  - shed = max(0, shed - spill / 4)\n- Else if b < floor_bus or w > pv + b:\n  - deficit = max(0, w - pv)\n  - shed = shed + (deficit * pen_rate) / 10 + fault_fee\n  - b = min(cap_bus, b + floor_bus / 2 + 4)\n- Else:\n  - If pv >= w:\n    - b = min(cap_bus, b + pv - w)\n    - shed = max(0, shed - (pv - w) / 6)\n  - Else:\n    - assist = min(b, w - pv)\n    - b = b - assist\n    - shed = shed + ((w - pv - assist) * pen_rate) / 10\n- w = max(20, w + (b % 9) - 4)\nAfter all steps finish:\n- If b >= floor_bus and shed <= fault_fee * 2: return b * 2 + fault_fee * 3 - min(b, shed / 2).\n- Else if b < floor_bus and shed > fault_fee * 2: return b + shed / 2 + floor_bus.\n- Else: return b + cap_bus / 5 + shed / 4.\nTarget query: bus0 = 418, demand0 = 318, steps = 7, floor_bus = 134, rail_bus = 425, array_gen = 121, pen_rate = 16, fault_fee = 32, cap_bus = 714.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c0_e02"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer subsea valve controller score using exact integer division.\nGiven integer inputs: valve0, queue0, steps, max_valve, topup, min_valve, alarm_q, pen_wt, credit.\nRule:\nStart with vl = valve0, q = queue0, and flushed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = (i * 11 + q) % 27 + 14\n- vl = min(max_valve, vl + topup)\n- q = q + inflow\n- If vl >= min_valve and not (q < min_valve):\n- out = min(vl, min(q, max_valve / 3))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\n- Else if q > alarm_q or vl == 0:\n- bleed = q / 4 + 7\n- q = max(0, q - bleed)\n- Else:\n- out = min(vl, min(q, topup / 2))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\nAfter all steps finish:\n- If q <= alarm_q and flushed >= max_valve: return flushed + vl * 2 + credit.\n- Else if q > alarm_q or flushed == 0: return flushed + (q * pen_wt) / 10 + vl / 2.\n- Else: return flushed + vl / 3 + credit / 2.\nTarget query: valve0 = 197, queue0 = 207, steps = 9, max_valve = 316, topup = 54, min_valve = 142, alarm_q = 452, pen_wt = 19, credit = 78.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c0_e03"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid feeder router score using exact integer division.\nGiven integer inputs: cap0, jobs0, steps, min_cap, line_rate, supply, cycle_mod, grid_max.\nRule:\nStart with cap = cap0, jobs = jobs0, routed = 0, and run = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- jobs = min(grid_max * 3, jobs + supply + (i % 5) * 6)\n- slot = (i + cap) % cycle_mod\n- If (slot == 0 or run >= 2) and cap >= min_cap:\n- tx = min(jobs, line_rate + run * 7)\n- jobs = jobs - tx\n- routed = routed + tx\n- cap = max(0, cap - min_cap / 2 - 4)\n- run = run + 1\n- Else if cap < min_cap and not (jobs == 0):\n- cap = min(grid_max, cap + min_cap + 10)\n- trickle = min(jobs, line_rate / 4)\n- jobs = jobs - trickle\n- routed = routed + trickle\n- run = 0\n- Else:\n- cap = min(grid_max, cap + min_cap / 3 + 5)\n- run = 0\nAfter all steps finish:\n- If cap >= min_cap and jobs <= line_rate: return routed * 2 + cap + run * 8.\n- Else if routed >= grid_max or run >= 2: return routed + cap / 3 + jobs / 4.\n- Else: return routed + cap + jobs / 5.\nTarget query: cap0 = 280, jobs0 = 171, steps = 8, min_cap = 64, line_rate = 121, supply = 52, cycle_mod = 6, grid_max = 343.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c0_e04"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid feeder router score using exact integer division.\nGiven integer inputs: cap0, jobs0, steps, min_cap, line_rate, supply, cycle_mod, grid_max.\nRule:\nStart with cap = cap0, jobs = jobs0, routed = 0, and run = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- jobs = min(grid_max * 3, jobs + supply + (i % 5) * 6)\n- slot = (i + cap) % cycle_mod\n- If (slot == 0 or run >= 2) and cap >= min_cap:\n- tx = min(jobs, line_rate + run * 7)\n- jobs = jobs - tx\n- routed = routed + tx\n- cap = max(0, cap - min_cap / 2 - 4)\n- run = run + 1\n- Else if cap < min_cap and not (jobs == 0):\n- cap = min(grid_max, cap + min_cap + 10)\n- trickle = min(jobs, line_rate / 4)\n- jobs = jobs - trickle\n- routed = routed + trickle\n- run = 0\n- Else:\n- cap = min(grid_max, cap + min_cap / 3 + 5)\n- run = 0\nAfter all steps finish:\n- If cap >= min_cap and jobs <= line_rate: return routed * 2 + cap + run * 8.\n- Else if routed >= grid_max or run >= 2: return routed + cap / 3 + jobs / 4.\n- Else: return routed + cap + jobs / 5.\nTarget query: cap0 = 139, jobs0 = 370, steps = 9, min_cap = 64, line_rate = 134, supply = 71, cycle_mod = 6, grid_max = 333.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c0_e05"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer thermal storage dispatch score using exact integer division.\nGiven integer inputs: heat0, draw0, steps, low_heat, peak_heat, intake, tariff, surcharge, max_heat.\nRule:\nStart with h = heat0, d = draw0, and tax = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gain = intake + (i % 4) * 14\n- If h >= peak_heat and gain >= d:\n- extra = gain - d\n- h = min(max_heat, h + extra / 4)\n- tax = max(0, tax - extra / 3)\n- Else if h < low_heat or d > gain + h:\n- gap = max(0, d - gain)\n- tax = tax + (gap * tariff) / 9 + surcharge\n- h = min(max_heat, h + low_heat / 2)\n- Else:\n- If gain >= d:\n- h = min(max_heat, h + gain - d)\n- Else:\n- pull = min(h, d - gain)\n- h = h - pull\n- tax = tax + ((d - gain - pull) * tariff) / 9\n- d = max(18, d + (h % 13) - 6)\nAfter all steps finish:\n- If h >= low_heat and tax <= surcharge * 3: return h * 2 + surcharge * 2 - min(h, tax / 2).\n- Else: return h + max_heat / 4 + tax / 3.\nTarget query: heat0 = 178, draw0 = 163, steps = 11, low_heat = 134, peak_heat = 378, intake = 130, tariff = 16, surcharge = 31, max_heat = 710.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c0_e06"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer orbital power bus dispatch score using exact integer division.\nGiven integer inputs: bus0, demand0, steps, floor_bus, rail_bus, array_gen, pen_rate, fault_fee, cap_bus.\nRule:\nStart with b = bus0, w = demand0, and shed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pv = array_gen + (i % 5) * 10\n- If b >= rail_bus and pv >= w:\n  - spill = pv - w\n  - b = min(cap_bus, b + spill / 5)\n  - shed = max(0, shed - spill / 4)\n- Else if b < floor_bus or w > pv + b:\n  - deficit = max(0, w - pv)\n  - shed = shed + (deficit * pen_rate) / 10 + fault_fee\n  - b = min(cap_bus, b + floor_bus / 2 + 4)\n- Else:\n  - If pv >= w:\n    - b = min(cap_bus, b + pv - w)\n    - shed = max(0, shed - (pv - w) / 6)\n  - Else:\n    - assist = min(b, w - pv)\n    - b = b - assist\n    - shed = shed + ((w - pv - assist) * pen_rate) / 10\n- w = max(20, w + (b % 9) - 4)\nAfter all steps finish:\n- If b >= floor_bus and shed <= fault_fee * 2: return b * 2 + fault_fee * 3 - min(b, shed / 2).\n- Else if b < floor_bus and shed > fault_fee * 2: return b + shed / 2 + floor_bus.\n- Else: return b + cap_bus / 5 + shed / 4.\nTarget query: bus0 = 238, demand0 = 227, steps = 7, floor_bus = 188, rail_bus = 370, array_gen = 103, pen_rate = 35, fault_fee = 50, cap_bus = 555.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c0_e07"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid feeder router score using exact integer division.\nGiven integer inputs: cap0, jobs0, steps, min_cap, line_rate, supply, cycle_mod, grid_max.\nRule:\nStart with cap = cap0, jobs = jobs0, routed = 0, and run = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- jobs = min(grid_max * 3, jobs + supply + (i % 5) * 6)\n- slot = (i + cap) % cycle_mod\n- If (slot == 0 or run >= 2) and cap >= min_cap:\n- tx = min(jobs, line_rate + run * 7)\n- jobs = jobs - tx\n- routed = routed + tx\n- cap = max(0, cap - min_cap / 2 - 4)\n- run = run + 1\n- Else if cap < min_cap and not (jobs == 0):\n- cap = min(grid_max, cap + min_cap + 10)\n- trickle = min(jobs, line_rate / 4)\n- jobs = jobs - trickle\n- routed = routed + trickle\n- run = 0\n- Else:\n- cap = min(grid_max, cap + min_cap / 3 + 5)\n- run = 0\nAfter all steps finish:\n- If cap >= min_cap and jobs <= line_rate: return routed * 2 + cap + run * 8.\n- Else if routed >= grid_max or run >= 2: return routed + cap / 3 + jobs / 4.\n- Else: return routed + cap + jobs / 5.\nTarget query: cap0 = 214, jobs0 = 283, steps = 8, min_cap = 80, line_rate = 86, supply = 120, cycle_mod = 8, grid_max = 564.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c1_e00"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer orbital power bus dispatch score using exact integer division.\nGiven integer inputs: bus0, demand0, steps, floor_bus, rail_bus, array_gen, pen_rate, fault_fee, cap_bus.\nRule:\nStart with b = bus0, w = demand0, and shed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pv = array_gen + (i % 5) * 10\n- If b >= rail_bus and pv >= w:\n  - spill = pv - w\n  - b = min(cap_bus, b + spill / 5)\n  - shed = max(0, shed - spill / 4)\n- Else if b < floor_bus or w > pv + b:\n  - deficit = max(0, w - pv)\n  - shed = shed + (deficit * pen_rate) / 10 + fault_fee\n  - b = min(cap_bus, b + floor_bus / 2 + 4)\n- Else:\n  - If pv >= w:\n    - b = min(cap_bus, b + pv - w)\n    - shed = max(0, shed - (pv - w) / 6)\n  - Else:\n    - assist = min(b, w - pv)\n    - b = b - assist\n    - shed = shed + ((w - pv - assist) * pen_rate) / 10\n- w = max(20, w + (b % 9) - 4)\nAfter all steps finish:\n- If b >= floor_bus and shed <= fault_fee * 2: return b * 2 + fault_fee * 3 - min(b, shed / 2).\n- Else if b < floor_bus and shed > fault_fee * 2: return b + shed / 2 + floor_bus.\n- Else: return b + cap_bus / 5 + shed / 4.\nTarget query: bus0 = 232, demand0 = 146, steps = 8, floor_bus = 148, rail_bus = 350, array_gen = 256, pen_rate = 13, fault_fee = 81, cap_bus = 672.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c1_e01"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer subsea valve controller score using exact integer division.\nGiven integer inputs: valve0, queue0, steps, max_valve, topup, min_valve, alarm_q, pen_wt, credit.\nRule:\nStart with vl = valve0, q = queue0, and flushed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = (i * 11 + q) % 27 + 14\n- vl = min(max_valve, vl + topup)\n- q = q + inflow\n- If vl >= min_valve and not (q < min_valve):\n- out = min(vl, min(q, max_valve / 3))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\n- Else if q > alarm_q or vl == 0:\n- bleed = q / 4 + 7\n- q = max(0, q - bleed)\n- Else:\n- out = min(vl, min(q, topup / 2))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\nAfter all steps finish:\n- If q <= alarm_q and flushed >= max_valve: return flushed + vl * 2 + credit.\n- Else if q > alarm_q or flushed == 0: return flushed + (q * pen_wt) / 10 + vl / 2.\n- Else: return flushed + vl / 3 + credit / 2.\nTarget query: valve0 = 208, queue0 = 140, steps = 10, max_valve = 480, topup = 80, min_valve = 115, alarm_q = 411, pen_wt = 15, credit = 90.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c1_e02"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid feeder router score using exact integer division.\nGiven integer inputs: cap0, jobs0, steps, min_cap, line_rate, supply, cycle_mod, grid_max.\nRule:\nStart with cap = cap0, jobs = jobs0, routed = 0, and run = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- jobs = min(grid_max * 3, jobs + supply + (i % 5) * 6)\n- slot = (i + cap) % cycle_mod\n- If (slot == 0 or run >= 2) and cap >= min_cap:\n- tx = min(jobs, line_rate + run * 7)\n- jobs = jobs - tx\n- routed = routed + tx\n- cap = max(0, cap - min_cap / 2 - 4)\n- run = run + 1\n- Else if cap < min_cap and not (jobs == 0):\n- cap = min(grid_max, cap + min_cap + 10)\n- trickle = min(jobs, line_rate / 4)\n- jobs = jobs - trickle\n- routed = routed + trickle\n- run = 0\n- Else:\n- cap = min(grid_max, cap + min_cap / 3 + 5)\n- run = 0\nAfter all steps finish:\n- If cap >= min_cap and jobs <= line_rate: return routed * 2 + cap + run * 8.\n- Else if routed >= grid_max or run >= 2: return routed + cap / 3 + jobs / 4.\n- Else: return routed + cap + jobs / 5.\nTarget query: cap0 = 152, jobs0 = 221, steps = 13, min_cap = 75, line_rate = 107, supply = 86, cycle_mod = 3, grid_max = 346.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c1_e03"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer subsea valve controller score using exact integer division.\nGiven integer inputs: valve0, queue0, steps, max_valve, topup, min_valve, alarm_q, pen_wt, credit.\nRule:\nStart with vl = valve0, q = queue0, and flushed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = (i * 11 + q) % 27 + 14\n- vl = min(max_valve, vl + topup)\n- q = q + inflow\n- If vl >= min_valve and not (q < min_valve):\n- out = min(vl, min(q, max_valve / 3))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\n- Else if q > alarm_q or vl == 0:\n- bleed = q / 4 + 7\n- q = max(0, q - bleed)\n- Else:\n- out = min(vl, min(q, topup / 2))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\nAfter all steps finish:\n- If q <= alarm_q and flushed >= max_valve: return flushed + vl * 2 + credit.\n- Else if q > alarm_q or flushed == 0: return flushed + (q * pen_wt) / 10 + vl / 2.\n- Else: return flushed + vl / 3 + credit / 2.\nTarget query: valve0 = 85, queue0 = 264, steps = 12, max_valve = 443, topup = 53, min_valve = 65, alarm_q = 282, pen_wt = 17, credit = 59.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c1_e04"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer orbital power bus dispatch score using exact integer division.\nGiven integer inputs: bus0, demand0, steps, floor_bus, rail_bus, array_gen, pen_rate, fault_fee, cap_bus.\nRule:\nStart with b = bus0, w = demand0, and shed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pv = array_gen + (i % 5) * 10\n- If b >= rail_bus and pv >= w:\n  - spill = pv - w\n  - b = min(cap_bus, b + spill / 5)\n  - shed = max(0, shed - spill / 4)\n- Else if b < floor_bus or w > pv + b:\n  - deficit = max(0, w - pv)\n  - shed = shed + (deficit * pen_rate) / 10 + fault_fee\n  - b = min(cap_bus, b + floor_bus / 2 + 4)\n- Else:\n  - If pv >= w:\n    - b = min(cap_bus, b + pv - w)\n    - shed = max(0, shed - (pv - w) / 6)\n  - Else:\n    - assist = min(b, w - pv)\n    - b = b - assist\n    - shed = shed + ((w - pv - assist) * pen_rate) / 10\n- w = max(20, w + (b % 9) - 4)\nAfter all steps finish:\n- If b >= floor_bus and shed <= fault_fee * 2: return b * 2 + fault_fee * 3 - min(b, shed / 2).\n- Else if b < floor_bus and shed > fault_fee * 2: return b + shed / 2 + floor_bus.\n- Else: return b + cap_bus / 5 + shed / 4.\nTarget query: bus0 = 390, demand0 = 306, steps = 7, floor_bus = 100, rail_bus = 283, array_gen = 120, pen_rate = 14, fault_fee = 45, cap_bus = 725.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c1_e05"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer thermal storage dispatch score using exact integer division.\nGiven integer inputs: heat0, draw0, steps, low_heat, peak_heat, intake, tariff, surcharge, max_heat.\nRule:\nStart with h = heat0, d = draw0, and tax = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gain = intake + (i % 4) * 14\n- If h >= peak_heat and gain >= d:\n- extra = gain - d\n- h = min(max_heat, h + extra / 4)\n- tax = max(0, tax - extra / 3)\n- Else if h < low_heat or d > gain + h:\n- gap = max(0, d - gain)\n- tax = tax + (gap * tariff) / 9 + surcharge\n- h = min(max_heat, h + low_heat / 2)\n- Else:\n- If gain >= d:\n- h = min(max_heat, h + gain - d)\n- Else:\n- pull = min(h, d - gain)\n- h = h - pull\n- tax = tax + ((d - gain - pull) * tariff) / 9\n- d = max(18, d + (h % 13) - 6)\nAfter all steps finish:\n- If h >= low_heat and tax <= surcharge * 3: return h * 2 + surcharge * 2 - min(h, tax / 2).\n- Else: return h + max_heat / 4 + tax / 3.\nTarget query: heat0 = 329, draw0 = 119, steps = 10, low_heat = 115, peak_heat = 449, intake = 155, tariff = 12, surcharge = 61, max_heat = 685.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c1_e06"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer thermal storage dispatch score using exact integer division.\nGiven integer inputs: heat0, draw0, steps, low_heat, peak_heat, intake, tariff, surcharge, max_heat.\nRule:\nStart with h = heat0, d = draw0, and tax = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gain = intake + (i % 4) * 14\n- If h >= peak_heat and gain >= d:\n- extra = gain - d\n- h = min(max_heat, h + extra / 4)\n- tax = max(0, tax - extra / 3)\n- Else if h < low_heat or d > gain + h:\n- gap = max(0, d - gain)\n- tax = tax + (gap * tariff) / 9 + surcharge\n- h = min(max_heat, h + low_heat / 2)\n- Else:\n- If gain >= d:\n- h = min(max_heat, h + gain - d)\n- Else:\n- pull = min(h, d - gain)\n- h = h - pull\n- tax = tax + ((d - gain - pull) * tariff) / 9\n- d = max(18, d + (h % 13) - 6)\nAfter all steps finish:\n- If h >= low_heat and tax <= surcharge * 3: return h * 2 + surcharge * 2 - min(h, tax / 2).\n- Else: return h + max_heat / 4 + tax / 3.\nTarget query: heat0 = 264, draw0 = 238, steps = 9, low_heat = 142, peak_heat = 410, intake = 250, tariff = 26, surcharge = 87, max_heat = 667.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c1_e07"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer thermal storage dispatch score using exact integer division.\nGiven integer inputs: heat0, draw0, steps, low_heat, peak_heat, intake, tariff, surcharge, max_heat.\nRule:\nStart with h = heat0, d = draw0, and tax = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gain = intake + (i % 4) * 14\n- If h >= peak_heat and gain >= d:\n- extra = gain - d\n- h = min(max_heat, h + extra / 4)\n- tax = max(0, tax - extra / 3)\n- Else if h < low_heat or d > gain + h:\n- gap = max(0, d - gain)\n- tax = tax + (gap * tariff) / 9 + surcharge\n- h = min(max_heat, h + low_heat / 2)\n- Else:\n- If gain >= d:\n- h = min(max_heat, h + gain - d)\n- Else:\n- pull = min(h, d - gain)\n- h = h - pull\n- tax = tax + ((d - gain - pull) * tariff) / 9\n- d = max(18, d + (h % 13) - 6)\nAfter all steps finish:\n- If h >= low_heat and tax <= surcharge * 3: return h * 2 + surcharge * 2 - min(h, tax / 2).\n- Else: return h + max_heat / 4 + tax / 3.\nTarget query: heat0 = 259, draw0 = 162, steps = 12, low_heat = 159, peak_heat = 422, intake = 228, tariff = 28, surcharge = 35, max_heat = 656.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c2_e00"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer orbital power bus dispatch score using exact integer division.\nGiven integer inputs: bus0, demand0, steps, floor_bus, rail_bus, array_gen, pen_rate, fault_fee, cap_bus.\nRule:\nStart with b = bus0, w = demand0, and shed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pv = array_gen + (i % 5) * 10\n- If b >= rail_bus and pv >= w:\n  - spill = pv - w\n  - b = min(cap_bus, b + spill / 5)\n  - shed = max(0, shed - spill / 4)\n- Else if b < floor_bus or w > pv + b:\n  - deficit = max(0, w - pv)\n  - shed = shed + (deficit * pen_rate) / 10 + fault_fee\n  - b = min(cap_bus, b + floor_bus / 2 + 4)\n- Else:\n  - If pv >= w:\n    - b = min(cap_bus, b + pv - w)\n    - shed = max(0, shed - (pv - w) / 6)\n  - Else:\n    - assist = min(b, w - pv)\n    - b = b - assist\n    - shed = shed + ((w - pv - assist) * pen_rate) / 10\n- w = max(20, w + (b % 9) - 4)\nAfter all steps finish:\n- If b >= floor_bus and shed <= fault_fee * 2: return b * 2 + fault_fee * 3 - min(b, shed / 2).\n- Else if b < floor_bus and shed > fault_fee * 2: return b + shed / 2 + floor_bus.\n- Else: return b + cap_bus / 5 + shed / 4.\nTarget query: bus0 = 279, demand0 = 145, steps = 7, floor_bus = 114, rail_bus = 390, array_gen = 271, pen_rate = 20, fault_fee = 67, cap_bus = 707.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c2_e01"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer subsea valve controller score using exact integer division.\nGiven integer inputs: valve0, queue0, steps, max_valve, topup, min_valve, alarm_q, pen_wt, credit.\nRule:\nStart with vl = valve0, q = queue0, and flushed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = (i * 11 + q) % 27 + 14\n- vl = min(max_valve, vl + topup)\n- q = q + inflow\n- If vl >= min_valve and not (q < min_valve):\n- out = min(vl, min(q, max_valve / 3))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\n- Else if q > alarm_q or vl == 0:\n- bleed = q / 4 + 7\n- q = max(0, q - bleed)\n- Else:\n- out = min(vl, min(q, topup / 2))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\nAfter all steps finish:\n- If q <= alarm_q and flushed >= max_valve: return flushed + vl * 2 + credit.\n- Else if q > alarm_q or flushed == 0: return flushed + (q * pen_wt) / 10 + vl / 2.\n- Else: return flushed + vl / 3 + credit / 2.\nTarget query: valve0 = 221, queue0 = 263, steps = 13, max_valve = 419, topup = 122, min_valve = 74, alarm_q = 507, pen_wt = 15, credit = 156.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c2_e02"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid feeder router score using exact integer division.\nGiven integer inputs: cap0, jobs0, steps, min_cap, line_rate, supply, cycle_mod, grid_max.\nRule:\nStart with cap = cap0, jobs = jobs0, routed = 0, and run = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- jobs = min(grid_max * 3, jobs + supply + (i % 5) * 6)\n- slot = (i + cap) % cycle_mod\n- If (slot == 0 or run >= 2) and cap >= min_cap:\n- tx = min(jobs, line_rate + run * 7)\n- jobs = jobs - tx\n- routed = routed + tx\n- cap = max(0, cap - min_cap / 2 - 4)\n- run = run + 1\n- Else if cap < min_cap and not (jobs == 0):\n- cap = min(grid_max, cap + min_cap + 10)\n- trickle = min(jobs, line_rate / 4)\n- jobs = jobs - trickle\n- routed = routed + trickle\n- run = 0\n- Else:\n- cap = min(grid_max, cap + min_cap / 3 + 5)\n- run = 0\nAfter all steps finish:\n- If cap >= min_cap and jobs <= line_rate: return routed * 2 + cap + run * 8.\n- Else if routed >= grid_max or run >= 2: return routed + cap / 3 + jobs / 4.\n- Else: return routed + cap + jobs / 5.\nTarget query: cap0 = 271, jobs0 = 430, steps = 9, min_cap = 117, line_rate = 165, supply = 110, cycle_mod = 8, grid_max = 399.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c2_e03"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid feeder router score using exact integer division.\nGiven integer inputs: cap0, jobs0, steps, min_cap, line_rate, supply, cycle_mod, grid_max.\nRule:\nStart with cap = cap0, jobs = jobs0, routed = 0, and run = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- jobs = min(grid_max * 3, jobs + supply + (i % 5) * 6)\n- slot = (i + cap) % cycle_mod\n- If (slot == 0 or run >= 2) and cap >= min_cap:\n- tx = min(jobs, line_rate + run * 7)\n- jobs = jobs - tx\n- routed = routed + tx\n- cap = max(0, cap - min_cap / 2 - 4)\n- run = run + 1\n- Else if cap < min_cap and not (jobs == 0):\n- cap = min(grid_max, cap + min_cap + 10)\n- trickle = min(jobs, line_rate / 4)\n- jobs = jobs - trickle\n- routed = routed + trickle\n- run = 0\n- Else:\n- cap = min(grid_max, cap + min_cap / 3 + 5)\n- run = 0\nAfter all steps finish:\n- If cap >= min_cap and jobs <= line_rate: return routed * 2 + cap + run * 8.\n- Else if routed >= grid_max or run >= 2: return routed + cap / 3 + jobs / 4.\n- Else: return routed + cap + jobs / 5.\nTarget query: cap0 = 268, jobs0 = 241, steps = 10, min_cap = 134, line_rate = 136, supply = 50, cycle_mod = 6, grid_max = 586.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c2_e04"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer thermal storage dispatch score using exact integer division.\nGiven integer inputs: heat0, draw0, steps, low_heat, peak_heat, intake, tariff, surcharge, max_heat.\nRule:\nStart with h = heat0, d = draw0, and tax = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gain = intake + (i % 4) * 14\n- If h >= peak_heat and gain >= d:\n- extra = gain - d\n- h = min(max_heat, h + extra / 4)\n- tax = max(0, tax - extra / 3)\n- Else if h < low_heat or d > gain + h:\n- gap = max(0, d - gain)\n- tax = tax + (gap * tariff) / 9 + surcharge\n- h = min(max_heat, h + low_heat / 2)\n- Else:\n- If gain >= d:\n- h = min(max_heat, h + gain - d)\n- Else:\n- pull = min(h, d - gain)\n- h = h - pull\n- tax = tax + ((d - gain - pull) * tariff) / 9\n- d = max(18, d + (h % 13) - 6)\nAfter all steps finish:\n- If h >= low_heat and tax <= surcharge * 3: return h * 2 + surcharge * 2 - min(h, tax / 2).\n- Else: return h + max_heat / 4 + tax / 3.\nTarget query: heat0 = 205, draw0 = 137, steps = 8, low_heat = 127, peak_heat = 429, intake = 280, tariff = 31, surcharge = 85, max_heat = 685.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c2_e05"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer subsea valve controller score using exact integer division.\nGiven integer inputs: valve0, queue0, steps, max_valve, topup, min_valve, alarm_q, pen_wt, credit.\nRule:\nStart with vl = valve0, q = queue0, and flushed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = (i * 11 + q) % 27 + 14\n- vl = min(max_valve, vl + topup)\n- q = q + inflow\n- If vl >= min_valve and not (q < min_valve):\n- out = min(vl, min(q, max_valve / 3))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\n- Else if q > alarm_q or vl == 0:\n- bleed = q / 4 + 7\n- q = max(0, q - bleed)\n- Else:\n- out = min(vl, min(q, topup / 2))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\nAfter all steps finish:\n- If q <= alarm_q and flushed >= max_valve: return flushed + vl * 2 + credit.\n- Else if q > alarm_q or flushed == 0: return flushed + (q * pen_wt) / 10 + vl / 2.\n- Else: return flushed + vl / 3 + credit / 2.\nTarget query: valve0 = 111, queue0 = 369, steps = 13, max_valve = 519, topup = 123, min_valve = 105, alarm_q = 555, pen_wt = 19, credit = 62.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c2_e06"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer orbital power bus dispatch score using exact integer division.\nGiven integer inputs: bus0, demand0, steps, floor_bus, rail_bus, array_gen, pen_rate, fault_fee, cap_bus.\nRule:\nStart with b = bus0, w = demand0, and shed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pv = array_gen + (i % 5) * 10\n- If b >= rail_bus and pv >= w:\n  - spill = pv - w\n  - b = min(cap_bus, b + spill / 5)\n  - shed = max(0, shed - spill / 4)\n- Else if b < floor_bus or w > pv + b:\n  - deficit = max(0, w - pv)\n  - shed = shed + (deficit * pen_rate) / 10 + fault_fee\n  - b = min(cap_bus, b + floor_bus / 2 + 4)\n- Else:\n  - If pv >= w:\n    - b = min(cap_bus, b + pv - w)\n    - shed = max(0, shed - (pv - w) / 6)\n  - Else:\n    - assist = min(b, w - pv)\n    - b = b - assist\n    - shed = shed + ((w - pv - assist) * pen_rate) / 10\n- w = max(20, w + (b % 9) - 4)\nAfter all steps finish:\n- If b >= floor_bus and shed <= fault_fee * 2: return b * 2 + fault_fee * 3 - min(b, shed / 2).\n- Else if b < floor_bus and shed > fault_fee * 2: return b + shed / 2 + floor_bus.\n- Else: return b + cap_bus / 5 + shed / 4.\nTarget query: bus0 = 244, demand0 = 273, steps = 8, floor_bus = 147, rail_bus = 448, array_gen = 133, pen_rate = 31, fault_fee = 39, cap_bus = 681.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c2_e07"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer orbital power bus dispatch score using exact integer division.\nGiven integer inputs: bus0, demand0, steps, floor_bus, rail_bus, array_gen, pen_rate, fault_fee, cap_bus.\nRule:\nStart with b = bus0, w = demand0, and shed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pv = array_gen + (i % 5) * 10\n- If b >= rail_bus and pv >= w:\n  - spill = pv - w\n  - b = min(cap_bus, b + spill / 5)\n  - shed = max(0, shed - spill / 4)\n- Else if b < floor_bus or w > pv + b:\n  - deficit = max(0, w - pv)\n  - shed = shed + (deficit * pen_rate) / 10 + fault_fee\n  - b = min(cap_bus, b + floor_bus / 2 + 4)\n- Else:\n  - If pv >= w:\n    - b = min(cap_bus, b + pv - w)\n    - shed = max(0, shed - (pv - w) / 6)\n  - Else:\n    - assist = min(b, w - pv)\n    - b = b - assist\n    - shed = shed + ((w - pv - assist) * pen_rate) / 10\n- w = max(20, w + (b % 9) - 4)\nAfter all steps finish:\n- If b >= floor_bus and shed <= fault_fee * 2: return b * 2 + fault_fee * 3 - min(b, shed / 2).\n- Else if b < floor_bus and shed > fault_fee * 2: return b + shed / 2 + floor_bus.\n- Else: return b + cap_bus / 5 + shed / 4.\nTarget query: bus0 = 306, demand0 = 240, steps = 9, floor_bus = 99, rail_bus = 362, array_gen = 245, pen_rate = 23, fault_fee = 75, cap_bus = 711.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c3_e00"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer orbital power bus dispatch score using exact integer division.\nGiven integer inputs: bus0, demand0, steps, floor_bus, rail_bus, array_gen, pen_rate, fault_fee, cap_bus.\nRule:\nStart with b = bus0, w = demand0, and shed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pv = array_gen + (i % 5) * 10\n- If b >= rail_bus and pv >= w:\n  - spill = pv - w\n  - b = min(cap_bus, b + spill / 5)\n  - shed = max(0, shed - spill / 4)\n- Else if b < floor_bus or w > pv + b:\n  - deficit = max(0, w - pv)\n  - shed = shed + (deficit * pen_rate) / 10 + fault_fee\n  - b = min(cap_bus, b + floor_bus / 2 + 4)\n- Else:\n  - If pv >= w:\n    - b = min(cap_bus, b + pv - w)\n    - shed = max(0, shed - (pv - w) / 6)\n  - Else:\n    - assist = min(b, w - pv)\n    - b = b - assist\n    - shed = shed + ((w - pv - assist) * pen_rate) / 10\n- w = max(20, w + (b % 9) - 4)\nAfter all steps finish:\n- If b >= floor_bus and shed <= fault_fee * 2: return b * 2 + fault_fee * 3 - min(b, shed / 2).\n- Else if b < floor_bus and shed > fault_fee * 2: return b + shed / 2 + floor_bus.\n- Else: return b + cap_bus / 5 + shed / 4.\nTarget query: bus0 = 355, demand0 = 190, steps = 10, floor_bus = 184, rail_bus = 438, array_gen = 197, pen_rate = 12, fault_fee = 33, cap_bus = 674.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c3_e01"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer subsea valve controller score using exact integer division.\nGiven integer inputs: valve0, queue0, steps, max_valve, topup, min_valve, alarm_q, pen_wt, credit.\nRule:\nStart with vl = valve0, q = queue0, and flushed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = (i * 11 + q) % 27 + 14\n- vl = min(max_valve, vl + topup)\n- q = q + inflow\n- If vl >= min_valve and not (q < min_valve):\n- out = min(vl, min(q, max_valve / 3))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\n- Else if q > alarm_q or vl == 0:\n- bleed = q / 4 + 7\n- q = max(0, q - bleed)\n- Else:\n- out = min(vl, min(q, topup / 2))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\nAfter all steps finish:\n- If q <= alarm_q and flushed >= max_valve: return flushed + vl * 2 + credit.\n- Else if q > alarm_q or flushed == 0: return flushed + (q * pen_wt) / 10 + vl / 2.\n- Else: return flushed + vl / 3 + credit / 2.\nTarget query: valve0 = 102, queue0 = 388, steps = 8, max_valve = 489, topup = 100, min_valve = 66, alarm_q = 579, pen_wt = 19, credit = 107.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c3_e02"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer thermal storage dispatch score using exact integer division.\nGiven integer inputs: heat0, draw0, steps, low_heat, peak_heat, intake, tariff, surcharge, max_heat.\nRule:\nStart with h = heat0, d = draw0, and tax = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gain = intake + (i % 4) * 14\n- If h >= peak_heat and gain >= d:\n- extra = gain - d\n- h = min(max_heat, h + extra / 4)\n- tax = max(0, tax - extra / 3)\n- Else if h < low_heat or d > gain + h:\n- gap = max(0, d - gain)\n- tax = tax + (gap * tariff) / 9 + surcharge\n- h = min(max_heat, h + low_heat / 2)\n- Else:\n- If gain >= d:\n- h = min(max_heat, h + gain - d)\n- Else:\n- pull = min(h, d - gain)\n- h = h - pull\n- tax = tax + ((d - gain - pull) * tariff) / 9\n- d = max(18, d + (h % 13) - 6)\nAfter all steps finish:\n- If h >= low_heat and tax <= surcharge * 3: return h * 2 + surcharge * 2 - min(h, tax / 2).\n- Else: return h + max_heat / 4 + tax / 3.\nTarget query: heat0 = 327, draw0 = 256, steps = 10, low_heat = 101, peak_heat = 393, intake = 97, tariff = 32, surcharge = 43, max_heat = 597.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c3_e03"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer thermal storage dispatch score using exact integer division.\nGiven integer inputs: heat0, draw0, steps, low_heat, peak_heat, intake, tariff, surcharge, max_heat.\nRule:\nStart with h = heat0, d = draw0, and tax = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- gain = intake + (i % 4) * 14\n- If h >= peak_heat and gain >= d:\n- extra = gain - d\n- h = min(max_heat, h + extra / 4)\n- tax = max(0, tax - extra / 3)\n- Else if h < low_heat or d > gain + h:\n- gap = max(0, d - gain)\n- tax = tax + (gap * tariff) / 9 + surcharge\n- h = min(max_heat, h + low_heat / 2)\n- Else:\n- If gain >= d:\n- h = min(max_heat, h + gain - d)\n- Else:\n- pull = min(h, d - gain)\n- h = h - pull\n- tax = tax + ((d - gain - pull) * tariff) / 9\n- d = max(18, d + (h % 13) - 6)\nAfter all steps finish:\n- If h >= low_heat and tax <= surcharge * 3: return h * 2 + surcharge * 2 - min(h, tax / 2).\n- Else: return h + max_heat / 4 + tax / 3.\nTarget query: heat0 = 429, draw0 = 218, steps = 9, low_heat = 136, peak_heat = 305, intake = 211, tariff = 21, surcharge = 88, max_heat = 625.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c3_e04"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid feeder router score using exact integer division.\nGiven integer inputs: cap0, jobs0, steps, min_cap, line_rate, supply, cycle_mod, grid_max.\nRule:\nStart with cap = cap0, jobs = jobs0, routed = 0, and run = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- jobs = min(grid_max * 3, jobs + supply + (i % 5) * 6)\n- slot = (i + cap) % cycle_mod\n- If (slot == 0 or run >= 2) and cap >= min_cap:\n- tx = min(jobs, line_rate + run * 7)\n- jobs = jobs - tx\n- routed = routed + tx\n- cap = max(0, cap - min_cap / 2 - 4)\n- run = run + 1\n- Else if cap < min_cap and not (jobs == 0):\n- cap = min(grid_max, cap + min_cap + 10)\n- trickle = min(jobs, line_rate / 4)\n- jobs = jobs - trickle\n- routed = routed + trickle\n- run = 0\n- Else:\n- cap = min(grid_max, cap + min_cap / 3 + 5)\n- run = 0\nAfter all steps finish:\n- If cap >= min_cap and jobs <= line_rate: return routed * 2 + cap + run * 8.\n- Else if routed >= grid_max or run >= 2: return routed + cap / 3 + jobs / 4.\n- Else: return routed + cap + jobs / 5.\nTarget query: cap0 = 216, jobs0 = 428, steps = 10, min_cap = 75, line_rate = 133, supply = 67, cycle_mod = 3, grid_max = 459.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c3_e05"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer microgrid feeder router score using exact integer division.\nGiven integer inputs: cap0, jobs0, steps, min_cap, line_rate, supply, cycle_mod, grid_max.\nRule:\nStart with cap = cap0, jobs = jobs0, routed = 0, and run = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- jobs = min(grid_max * 3, jobs + supply + (i % 5) * 6)\n- slot = (i + cap) % cycle_mod\n- If (slot == 0 or run >= 2) and cap >= min_cap:\n- tx = min(jobs, line_rate + run * 7)\n- jobs = jobs - tx\n- routed = routed + tx\n- cap = max(0, cap - min_cap / 2 - 4)\n- run = run + 1\n- Else if cap < min_cap and not (jobs == 0):\n- cap = min(grid_max, cap + min_cap + 10)\n- trickle = min(jobs, line_rate / 4)\n- jobs = jobs - trickle\n- routed = routed + trickle\n- run = 0\n- Else:\n- cap = min(grid_max, cap + min_cap / 3 + 5)\n- run = 0\nAfter all steps finish:\n- If cap >= min_cap and jobs <= line_rate: return routed * 2 + cap + run * 8.\n- Else if routed >= grid_max or run >= 2: return routed + cap / 3 + jobs / 4.\n- Else: return routed + cap + jobs / 5.\nTarget query: cap0 = 212, jobs0 = 332, steps = 9, min_cap = 86, line_rate = 138, supply = 67, cycle_mod = 8, grid_max = 411.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c3_e06"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer subsea valve controller score using exact integer division.\nGiven integer inputs: valve0, queue0, steps, max_valve, topup, min_valve, alarm_q, pen_wt, credit.\nRule:\nStart with vl = valve0, q = queue0, and flushed = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = (i * 11 + q) % 27 + 14\n- vl = min(max_valve, vl + topup)\n- q = q + inflow\n- If vl >= min_valve and not (q < min_valve):\n- out = min(vl, min(q, max_valve / 3))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\n- Else if q > alarm_q or vl == 0:\n- bleed = q / 4 + 7\n- q = max(0, q - bleed)\n- Else:\n- out = min(vl, min(q, topup / 2))\n- vl = vl - out\n- q = q - out\n- flushed = flushed + out\nAfter all steps finish:\n- If q <= alarm_q and flushed >= max_valve: return flushed + vl * 2 + credit.\n- Else if q > alarm_q or flushed == 0: return flushed + (q * pen_wt) / 10 + vl / 2.\n- Else: return flushed + vl / 3 + credit / 2.\nTarget query: valve0 = 72, queue0 = 192, steps = 13, max_valve = 300, topup = 46, min_valve = 101, alarm_q = 534, pen_wt = 18, credit = 96.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v3_c3_e07"
+    }
+  ],
+  "total_episodes": 32
+}

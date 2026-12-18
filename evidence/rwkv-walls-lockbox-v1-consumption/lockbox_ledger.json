@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "envlab-rwkv-walls-lockbox-v1": {
+      "attempt_id": "wave-t-rwkv7-walls-bt-lockbox-v1",
+      "candidate_sha256": "a0079832b59f17c2d82f491cac09136e0c74c8c48906e9f3241228a8b7f60e24",
+      "consumed_at": "2026-11-28T01:31:58Z",
+      "lockbox_id": "envlab-rwkv-walls-lockbox-v1",
+      "population_id": "envlab-rwkv-walls-lockbox-v1",
+      "root_sha256": "179b72d30bd979df9290b083120e488c0af59df346abccdac5e2ecee3017fce6",
+      "status": "consumed",
+      "verdict_receipt_sha256": "5b2e4acc85cddac026d9457ea0f842d9fedde9676a2b421d167faf08efba435d"
+    }
+  },
+  "schema_version": "environment-lab.lockbox-ledger.v1"
+}

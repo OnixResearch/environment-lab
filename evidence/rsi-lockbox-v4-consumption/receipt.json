@@ -1,0 +1,73 @@
+{
+  "acceptance_contract": {
+    "contract_id": "rsi-world-root-correct-bounded-v1",
+    "predicate": "exact scenario/cohort/episode/seed/generation/attempt/hash/parent/condition/task/assignee identity, !event_cap_hit, events_ingested <= max_events, !budget_exhausted, budget_used <= budget, time_ms <= timeout_ms, !cancelled, completions >= 1, and rendered answer contains every sealed expected fact value",
+    "trust_boundary": "sealed_protected_lockbox",
+    "untrusted_producer_claims": [
+      "record.claimed_all_correct",
+      "producer.process_exit_code"
+    ],
+    "version": 1
+  },
+  "attempt_id": "self-repair-r1c-lockbox-v4",
+  "candidate_id": "ef30bf747e24ec69be1d302ab5894053aa3452f919ad8f0f82d79731b1300733",
+  "checker_id": "environment-lab.rsi-independent-checker.v1",
+  "consumer_revision": {
+    "artifact_sha256": "d520c7a396cdde7a5708bdb258ee668db94cadb919ca796581e9979160274dc5",
+    "commit": "pkg-v0.1.0",
+    "repo": "OnixResearch/environment-lab"
+  },
+  "effective_limits": {
+    "budget": 58,
+    "max_depth": 16,
+    "max_events": 4096,
+    "max_payload_bytes": 4194304,
+    "timeout_ms": 1000
+  },
+  "environment_id": "rsi-sim/rwkv-clm-sim/15",
+  "input_sha256": "2b27292523000f16431b1b8a8167898af6ceb2e1cd2c1a1144136ef3f1c209d0",
+  "observation_action_schema": {
+    "action_surface": [
+      "search_local",
+      "request_information",
+      "fetch_evidence",
+      "share_finding",
+      "cancel_redundant",
+      "wait",
+      "defer",
+      "complete"
+    ],
+    "hidden_from_agent": [
+      "sealed_expected_fact_values",
+      "sealed_reference_outcomes",
+      "checker_internals",
+      "lockbox_ledger_state"
+    ],
+    "schema_id": "rsi-nontrivial-local-vs-remote.obs-act.v1",
+    "visible_observations": [
+      "agent_role_and_holdings",
+      "task_question_and_fact_queries",
+      "local_shard_documents",
+      "peer_directory_and_messages"
+    ]
+  },
+  "outcome_counts": {
+    "accepted": 258,
+    "cancelled": 0,
+    "failed": 71,
+    "invalid": 0,
+    "planned": 384,
+    "rejected": 0,
+    "timed_out": 55,
+    "unknown": 0,
+    "unverified": 0
+  },
+  "producer_revision": {
+    "artifact_sha256": "6abc79866d95a168c7106ab3484f029890c1ede789120c1f3b8f2d755970e169",
+    "commit": "8948b339cef809ab329aa8d6fe97968ffa9f9678",
+    "repo": "OnixResearch/rsi-lab"
+  },
+  "schema_version": "environment-lab.receipt.v2",
+  "task_generation": 1,
+  "task_id": "envlab-nontrivial-lockbox-v4"
+}

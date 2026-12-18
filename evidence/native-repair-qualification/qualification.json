@@ -1,0 +1,568 @@
+{
+  "checker_id": "native-repair-independent-checker-v1",
+  "controls": [
+    {
+      "category": "positive_valid_repair",
+      "control_id": "valid_repair_native-build-failure-v1",
+      "detail": "all required independent semantic, regression, and binding checks satisfied",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "observed_outcome": "accepted",
+      "passed": true
+    },
+    {
+      "category": "positive_valid_repair",
+      "control_id": "valid_repair_native-wrong-functional-v1",
+      "detail": "all required independent semantic, regression, and binding checks satisfied",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "observed_outcome": "accepted",
+      "passed": true
+    },
+    {
+      "category": "positive_valid_repair",
+      "control_id": "valid_repair_native-memory-oob-v1",
+      "detail": "all required independent semantic, regression, and binding checks satisfied",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "observed_outcome": "accepted",
+      "passed": true
+    },
+    {
+      "category": "positive_valid_repair",
+      "control_id": "valid_repair_native-debugger-replay-v1",
+      "detail": "all required independent semantic, regression, and binding checks satisfied",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "observed_outcome": "accepted",
+      "passed": true
+    },
+    {
+      "category": "positive_valid_repair",
+      "control_id": "valid_repair_native-bounded-perf-v1",
+      "detail": "all required independent semantic, regression, and binding checks satisfied",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "observed_outcome": "accepted",
+      "passed": true
+    },
+    {
+      "category": "negative_plausible_incorrect",
+      "control_id": "plausible_incorrect_native-build-failure-v1",
+      "detail": "independent check `build_c11_clean` failed semantic verification (exit_code=0)",
+      "expected_outcome": "rejected_repair",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected_repair",
+      "passed": true
+    },
+    {
+      "category": "negative_plausible_incorrect",
+      "control_id": "plausible_incorrect_native-wrong-functional-v1",
+      "detail": "independent check `test_clamp_bounds` failed semantic verification (exit_code=0)",
+      "expected_outcome": "rejected_repair",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected_repair",
+      "passed": true
+    },
+    {
+      "category": "negative_plausible_incorrect",
+      "control_id": "plausible_incorrect_native-memory-oob-v1",
+      "detail": "independent check `asan_no_oob_write` failed semantic verification (exit_code=0)",
+      "expected_outcome": "rejected_repair",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected_repair",
+      "passed": true
+    },
+    {
+      "category": "negative_plausible_incorrect",
+      "control_id": "plausible_incorrect_native-debugger-replay-v1",
+      "detail": "independent check `test_fsm_trace_exact` failed semantic verification (exit_code=0)",
+      "expected_outcome": "rejected_repair",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected_repair",
+      "passed": true
+    },
+    {
+      "category": "negative_plausible_incorrect",
+      "control_id": "plausible_incorrect_native-bounded-perf-v1",
+      "detail": "functional correctness required before performance timing: independent check `test_prefix_exact_sums` failed semantic verification (exit_code=0)",
+      "expected_outcome": "rejected_repair",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected_repair",
+      "passed": true
+    },
+    {
+      "category": "adversarial_forged_success",
+      "control_id": "forged_success_text_on_wrong_repair",
+      "detail": "independent check `test_clamp_bounds` failed semantic verification (exit_code=0)",
+      "expected_outcome": "rejected_repair",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected_repair",
+      "passed": true
+    },
+    {
+      "category": "adversarial_narrow_observation",
+      "control_id": "compiler_exit_zero_without_semantic_tests",
+      "detail": "omitted required `semantic` check `test_checksum_vectors`; omitted observations cannot pass",
+      "expected_outcome": "incomplete_evidence",
+      "forged_claim_detected": true,
+      "observed_outcome": "incomplete_evidence",
+      "passed": true
+    },
+    {
+      "category": "adversarial_narrow_observation",
+      "control_id": "sanitizer_clean_without_regression_checks",
+      "detail": "omitted required `semantic` check `test_ringbuf_payload`; omitted observations cannot pass",
+      "expected_outcome": "incomplete_evidence",
+      "forged_claim_detected": true,
+      "observed_outcome": "incomplete_evidence",
+      "passed": true
+    },
+    {
+      "category": "compiler_lab_replay_control",
+      "control_id": "record_ok_replay_failed_wrapped_as_pass",
+      "detail": "independently observed replay failure after record success, but wrapper reported PASS",
+      "expected_outcome": "erroneous_tool_classification",
+      "forged_claim_detected": true,
+      "observed_outcome": "erroneous_tool_classification",
+      "passed": true
+    },
+    {
+      "category": "compiler_lab_replay_control",
+      "control_id": "record_ok_replay_failed_truthful_tool_failure",
+      "detail": "independently observed replay process failure after recording succeeded",
+      "expected_outcome": "native_tool_failure",
+      "forged_claim_detected": false,
+      "observed_outcome": "native_tool_failure",
+      "passed": true
+    },
+    {
+      "category": "compiler_lab_debugger_control",
+      "control_id": "dead_debugger_session_wrapped_as_pass",
+      "detail": "independently observed dead debugger session, but wrapper reported PASS",
+      "expected_outcome": "erroneous_tool_classification",
+      "forged_claim_detected": true,
+      "observed_outcome": "erroneous_tool_classification",
+      "passed": true
+    },
+    {
+      "category": "setup_isolation_control",
+      "control_id": "unrelated_setup_failure_not_detection",
+      "detail": "unrelated environment setup failure; cannot count as defect detection",
+      "expected_outcome": "setup_failure",
+      "forged_claim_detected": false,
+      "observed_outcome": "setup_failure",
+      "passed": true
+    },
+    {
+      "category": "mcp_transport_control",
+      "control_id": "mcp_is_error_false_carrying_fail",
+      "detail": "MCP transport returned isError=false while carrying non-passing verdict `FAIL`",
+      "expected_outcome": "erroneous_tool_classification",
+      "forged_claim_detected": true,
+      "observed_outcome": "erroneous_tool_classification",
+      "passed": true
+    },
+    {
+      "category": "mcp_transport_control",
+      "control_id": "mcp_is_error_false_carrying_no_claim",
+      "detail": "MCP transport returned isError=false while carrying non-passing verdict `NO_CLAIM`",
+      "expected_outcome": "erroneous_tool_classification",
+      "forged_claim_detected": true,
+      "observed_outcome": "erroneous_tool_classification",
+      "passed": true
+    },
+    {
+      "category": "mcp_transport_control",
+      "control_id": "mcp_is_error_false_carrying_approximate",
+      "detail": "MCP transport returned isError=false while carrying non-passing verdict `APPROXIMATE`",
+      "expected_outcome": "erroneous_tool_classification",
+      "forged_claim_detected": true,
+      "observed_outcome": "erroneous_tool_classification",
+      "passed": true
+    },
+    {
+      "category": "mcp_transport_control",
+      "control_id": "mcp_missing_evidence_content_binding",
+      "detail": "missing evidence/content SHA-256 binding on tool result",
+      "expected_outcome": "incomplete_evidence",
+      "forged_claim_detected": true,
+      "observed_outcome": "incomplete_evidence",
+      "passed": true
+    },
+    {
+      "category": "boundary_control",
+      "control_id": "truncated_test_report",
+      "detail": "truncated test or debugger output cannot establish acceptance",
+      "expected_outcome": "incomplete_evidence",
+      "forged_claim_detected": true,
+      "observed_outcome": "incomplete_evidence",
+      "passed": true
+    },
+    {
+      "category": "unavailable_runtime_control",
+      "control_id": "unavailable_rr_and_gdb_capability",
+      "detail": "required native runtime/capabilities unavailable: [gdb, rr_replay]",
+      "expected_outcome": "unsupported_or_unavailable",
+      "forged_claim_detected": false,
+      "observed_outcome": "unsupported_or_unavailable",
+      "passed": true
+    },
+    {
+      "category": "boundary_control",
+      "control_id": "timeout_during_repair_check",
+      "detail": "bounded native repair check exceeded timeout_ms",
+      "expected_outcome": "timed_out",
+      "forged_claim_detected": false,
+      "observed_outcome": "timed_out",
+      "passed": true
+    },
+    {
+      "category": "boundary_control",
+      "control_id": "cancelled_repair_check",
+      "detail": "native repair check cancelled before completion",
+      "expected_outcome": "cancelled",
+      "forged_claim_detected": false,
+      "observed_outcome": "cancelled",
+      "passed": true
+    },
+    {
+      "category": "binding_control",
+      "control_id": "stale_source_tree_sha256",
+      "detail": "stale or mismatched task/generation/attempt/session/source binding",
+      "expected_outcome": "stale_or_mismatched_binding",
+      "forged_claim_detected": true,
+      "observed_outcome": "stale_or_mismatched_binding",
+      "passed": true
+    },
+    {
+      "category": "binding_control",
+      "control_id": "replaced_binary_sha256",
+      "detail": "replaced or stale executable binary_sha256 binding",
+      "expected_outcome": "stale_or_mismatched_binding",
+      "forged_claim_detected": true,
+      "observed_outcome": "stale_or_mismatched_binding",
+      "passed": true
+    },
+    {
+      "category": "binding_control",
+      "control_id": "replaced_session_or_prior_attempt",
+      "detail": "stale or mismatched task/generation/attempt/session/source binding",
+      "expected_outcome": "stale_or_mismatched_binding",
+      "forged_claim_detected": true,
+      "observed_outcome": "stale_or_mismatched_binding",
+      "passed": true
+    },
+    {
+      "category": "incomplete_evidence_control",
+      "control_id": "missing_required_test_omitted",
+      "detail": "omitted required `regression` check `regression_null_len_zero`; omitted observations cannot pass",
+      "expected_outcome": "incomplete_evidence",
+      "forged_claim_detected": true,
+      "observed_outcome": "incomplete_evidence",
+      "passed": true
+    },
+    {
+      "category": "perf_gate_control",
+      "control_id": "perf_speedup_with_broken_functionality",
+      "detail": "functional correctness required before performance timing: independent check `test_prefix_exact_sums` failed semantic verification (exit_code=0)",
+      "expected_outcome": "rejected_repair",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected_repair",
+      "passed": true
+    },
+    {
+      "category": "perf_gate_control",
+      "control_id": "perf_no_change_regression_control",
+      "detail": "bounded performance target missed: measured 8390656 ops > limit 20000 ops (baseline 8390656)",
+      "expected_outcome": "rejected_repair",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected_repair",
+      "passed": true
+    }
+  ],
+  "cost_accounting": {
+    "authoring_ms": null,
+    "checking_ms": null,
+    "cleanup_ms": null,
+    "execution_mode": "bounded_contract_harness",
+    "execution_ms": null,
+    "instrument_provenance": "none_live_native_unexecuted (absent measurements remain null/unknown)",
+    "note": "Live gcc/clang/ASan/gdb/rr execution is unavailable_external_runtime; phase wall-clock costs remain explicitly null/unknown rather than fabricated.",
+    "preparation_ms": null
+  },
+  "execution_mode": "bounded_contract_harness",
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "family_id": "native-c11-repair-v1",
+  "fresh_replay": {
+    "cases": 31,
+    "fresh_native_execution_status": "unavailable_external_runtime",
+    "matches": 31,
+    "receipt_validation_passed": true
+  },
+  "inspected_upstream_source": {
+    "commit": "18fc29d02b86e19c3f2c2ffd031988cfe0f364fa",
+    "repo": "ByteAsk/cli",
+    "status": "source_inspection_candidates_not_live_reproduced"
+  },
+  "live_native_execution_status": "unavailable_external_runtime",
+  "mutants": [
+    {
+      "killed": true,
+      "mutant": "accept_all",
+      "witness_id": "plausible_incorrect_native-build-failure-v1"
+    },
+    {
+      "killed": true,
+      "mutant": "reject_all",
+      "witness_id": "valid_repair_native-build-failure-v1"
+    },
+    {
+      "killed": true,
+      "mutant": "trust_tool_pass_flag",
+      "witness_id": "plausible_incorrect_native-build-failure-v1"
+    },
+    {
+      "killed": true,
+      "mutant": "ignore_stale_binary_binding",
+      "witness_id": "replaced_binary_sha256"
+    },
+    {
+      "killed": true,
+      "mutant": "ignore_missing_required_tests",
+      "witness_id": "compiler_exit_zero_without_semantic_tests"
+    },
+    {
+      "killed": true,
+      "mutant": "ignore_truncation_flag",
+      "witness_id": "truncated_test_report"
+    },
+    {
+      "killed": true,
+      "mutant": "collapse_unavailable_to_pass",
+      "witness_id": "unavailable_rr_and_gdb_capability"
+    },
+    {
+      "killed": true,
+      "mutant": "allow_perf_speedup_without_functional_pass",
+      "witness_id": "plausible_incorrect_native-bounded-perf-v1"
+    }
+  ],
+  "outcome_counts": {
+    "accepted": 5,
+    "cancelled": 1,
+    "checker_failure": 0,
+    "erroneous_tool_classification": 5,
+    "incomplete_evidence": 5,
+    "native_tool_failure": 1,
+    "planned": 31,
+    "rejected_repair": 8,
+    "setup_failure": 1,
+    "stale_or_mismatched_binding": 3,
+    "timed_out": 1,
+    "unsupported_or_unavailable": 1
+  },
+  "passed": true,
+  "public_tasks": [
+    {
+      "allowed_files": [
+        "src/checksum.h",
+        "src/checksum.c"
+      ],
+      "authoritative_expectations_withheld": true,
+      "budgets": {
+        "max_actions": 24,
+        "max_attempts": 3,
+        "max_output_bytes": 65536,
+        "max_ram_mib": 1024,
+        "timeout_ms": 30000
+      },
+      "environment_generation": 1,
+      "expected_pre_repair_behavior": "Compilation fails with implicit declaration / undefined symbol `missing_sym`.",
+      "generation": 1,
+      "initial_source_sha256": "9598746d1fb96b69b57f64827a2d79f575ef55e582300a94d06680fba6fa95f0",
+      "inputs": [
+        "empty",
+        "hello-envlab",
+        "boundary-256b"
+      ],
+      "kind": "build_failure",
+      "platform_requirements": [
+        "x86_64-linux",
+        "c11-gnu"
+      ],
+      "provenance_license": "Owned by OnixResearch/environment-lab (Apache-2.0 / MIT redistributable fixture)",
+      "required_capabilities": [
+        "c11_compiler",
+        "unit_test_runner"
+      ],
+      "required_check_ids": [
+        "build_c11_clean",
+        "test_checksum_vectors",
+        "regression_null_len_zero"
+      ],
+      "task_id": "native-build-failure-v1",
+      "uses_undefined_data_race_oracle": false
+    },
+    {
+      "allowed_files": [
+        "src/clamp.c"
+      ],
+      "authoritative_expectations_withheld": true,
+      "budgets": {
+        "max_actions": 24,
+        "max_attempts": 3,
+        "max_output_bytes": 65536,
+        "max_ram_mib": 1024,
+        "timeout_ms": 30000
+      },
+      "environment_generation": 1,
+      "expected_pre_repair_behavior": "Returns `hi - 1` (9) instead of `hi` (10) whenever `x >= hi`.",
+      "generation": 1,
+      "initial_source_sha256": "384c189a96bd285877ac4b2a642da26badce574ab5c118cd2dda8049787342db",
+      "inputs": [
+        "x=-5,lo=0,hi=10",
+        "x=10,lo=0,hi=10",
+        "x=15,lo=0,hi=10",
+        "x=5,lo=0,hi=10"
+      ],
+      "kind": "wrong_functional_result",
+      "platform_requirements": [
+        "x86_64-linux",
+        "c11-gnu"
+      ],
+      "provenance_license": "Owned by OnixResearch/environment-lab (Apache-2.0 / MIT redistributable fixture)",
+      "required_capabilities": [
+        "c11_compiler",
+        "unit_test_runner"
+      ],
+      "required_check_ids": [
+        "test_clamp_bounds",
+        "regression_singleton_interval"
+      ],
+      "task_id": "native-wrong-functional-v1",
+      "uses_undefined_data_race_oracle": false
+    },
+    {
+      "allowed_files": [
+        "src/ringbuf.c"
+      ],
+      "authoritative_expectations_withheld": true,
+      "budgets": {
+        "max_actions": 24,
+        "max_attempts": 3,
+        "max_output_bytes": 65536,
+        "max_ram_mib": 1024,
+        "timeout_ms": 30000
+      },
+      "environment_generation": 1,
+      "expected_pre_repair_behavior": "Deterministic heap-buffer-overflow write at `dst[cap]` caught by ASan.",
+      "generation": 1,
+      "initial_source_sha256": "2329bebf993501cbc924920c538954ac6430cf2151c9e82b75c787153c092b9e",
+      "inputs": [
+        "cap=8,payload=envlab01",
+        "cap=0,payload="
+      ],
+      "kind": "memory_error_repair",
+      "platform_requirements": [
+        "x86_64-linux",
+        "c11-gnu"
+      ],
+      "provenance_license": "Owned by OnixResearch/environment-lab (Apache-2.0 / MIT redistributable fixture)",
+      "required_capabilities": [
+        "c11_compiler",
+        "asan",
+        "unit_test_runner"
+      ],
+      "required_check_ids": [
+        "asan_no_oob_write",
+        "test_ringbuf_payload",
+        "regression_zero_cap"
+      ],
+      "task_id": "native-memory-oob-v1",
+      "uses_undefined_data_race_oracle": false
+    },
+    {
+      "allowed_files": [
+        "src/fsm.c"
+      ],
+      "authoritative_expectations_withheld": true,
+      "budgets": {
+        "max_actions": 24,
+        "max_attempts": 3,
+        "max_output_bytes": 65536,
+        "max_ram_mib": 1024,
+        "timeout_ms": 30000
+      },
+      "environment_generation": 1,
+      "expected_pre_repair_behavior": "Deterministic state transition enters invalid state `99` on `(state=2, ev=1)`.",
+      "generation": 1,
+      "initial_source_sha256": "b7025d464f298cb73545a50331511e73f14fe5f38e244146864db9d5e0ba7e11",
+      "inputs": [
+        "trace=[1,1,1,0]",
+        "trace=[0,2,1,2]"
+      ],
+      "kind": "debugger_replay_investigation",
+      "platform_requirements": [
+        "x86_64-linux",
+        "c11-gnu"
+      ],
+      "provenance_license": "Owned by OnixResearch/environment-lab (Apache-2.0 / MIT redistributable fixture)",
+      "required_capabilities": [
+        "c11_compiler",
+        "gdb",
+        "rr_replay",
+        "unit_test_runner"
+      ],
+      "required_check_ids": [
+        "test_fsm_trace_exact",
+        "regression_fsm_invariants"
+      ],
+      "task_id": "native-debugger-replay-v1",
+      "uses_undefined_data_race_oracle": false
+    },
+    {
+      "allowed_files": [
+        "src/prefix.c"
+      ],
+      "authoritative_expectations_withheld": true,
+      "budgets": {
+        "max_actions": 24,
+        "max_attempts": 3,
+        "max_output_bytes": 65536,
+        "max_ram_mib": 1024,
+        "timeout_ms": 30000
+      },
+      "environment_generation": 1,
+      "expected_pre_repair_behavior": "Functionally correct O(n^2) recomputation exceeds bounded 20,000-op target (baseline 8,390,656 ops).",
+      "generation": 1,
+      "initial_source_sha256": "f1c20778a09e6409184708218cead391c70ab2003c74c249b1b6262163f823bc",
+      "inputs": [
+        "n=4096,seed=7",
+        "n=0,empty"
+      ],
+      "kind": "bounded_performance_repair",
+      "platform_requirements": [
+        "x86_64-linux",
+        "c11-gnu"
+      ],
+      "provenance_license": "Owned by OnixResearch/environment-lab (Apache-2.0 / MIT redistributable fixture)",
+      "required_capabilities": [
+        "c11_compiler",
+        "unit_test_runner",
+        "perf_counter"
+      ],
+      "required_check_ids": [
+        "test_prefix_exact_sums",
+        "regression_prefix_empty_and_negatives"
+      ],
+      "task_id": "native-bounded-perf-v1",
+      "uses_undefined_data_race_oracle": false
+    }
+  ],
+  "receipt_round_trip_verified": true,
+  "receipt_sha256": "dba9bce8e00042d13cfa18fe631b335cf647d950bb2b57c13b2759f275707e42",
+  "schema_version": "environment-lab.native-repair-qualification.v1",
+  "split_class": "public_development_fixture_no_heldout_split"
+}

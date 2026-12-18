@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "envlab-latent-multihop-lockbox-v2": {
+      "attempt_id": "wave-z10-sleep-latent-lockbox-v2",
+      "candidate_sha256": "99adf9feb3cd23f24768402c267ab15f156df2385fe385b10c4f0e9e97bb2214",
+      "consumed_at": "2026-11-29T03:29:52Z",
+      "lockbox_id": "envlab-latent-multihop-lockbox-v2",
+      "population_id": "envlab-latent-multihop-lockbox-v2",
+      "root_sha256": "1e88a3c3b2be15625b233d62c7f45926b58693f74b0ce656c7b766f95ecdfdbd",
+      "status": "consumed",
+      "verdict_receipt_sha256": "9454f4922e4be32ee1e25e525442e869d918de233e465bbc94773cd305695927"
+    }
+  },
+  "schema_version": "environment-lab.lockbox-ledger.v1"
+}

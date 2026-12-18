@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "envlab-noble-lineage-lockbox-v1": {
+      "attempt_id": "wave-c6-flat-noble-lineage-3seed",
+      "candidate_sha256": "44daaf6e0f0d6d92fa73a4bd052db18a1c68b11d701b0de97b47f38d46c13c36",
+      "consumed_at": "2026-11-30T19:07:12Z",
+      "lockbox_id": "envlab-noble-lineage-lockbox-v1",
+      "population_id": "envlab-noble-lineage-lockbox-v1",
+      "root_sha256": "252e605a7044b5a506aedb9a83b9ffbcdda56e5d56e4333a5cc3ef61f4db132d",
+      "status": "consumed",
+      "verdict_receipt_sha256": "555eb93de8028e60e29c1c6ca259ddc4828aa2172c583e2649a57fea0813d62b"
+    }
+  },
+  "schema_version": "environment-lab.lockbox-ledger.v1"
+}

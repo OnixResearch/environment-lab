@@ -1,0 +1,11 @@
+{
+  "aggregate_verdict_sha256": "10f6f2821a1787acdf12db3f795a0afe2eb1aad2f5dc15cf740f841b6d0ca358",
+  "attempt_id": "wave-w-tts-gen5-lockbox-v1",
+  "consumed_at": "2026-11-28T04:43:37Z",
+  "decision": "ADVANCE_BLIND_LOCKBOX",
+  "lockbox_id": "envlab-tts-gen5-lockbox-v1",
+  "public_tasks_sha256": "3eaba550f1c2339b0bb03f7b4882fbd7fe026e01ee697a261f0a9ffaca333fe0",
+  "schema_version": "environment-lab.tts-gen5-receipt.v1",
+  "sealed_contracts_sha256": "26a55082d0f7c07448adb85afe24f2b57a07ff8839a93172a6f844bb165c9df6",
+  "submission_sha256": "1e95c86f0bfae36bf6242680c224911663bb3ce01d6c258b6d895a1606177bb9"
+}

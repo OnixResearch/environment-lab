@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "envlab-tts-gen5-lockbox-v1": {
+      "attempt_id": "wave-w-tts-gen5-lockbox-v1",
+      "candidate_sha256": "1c6c256c19ef97c3bce3142861eb78525d81dd0fe834f2f7577b1d66f2e85a3b",
+      "consumed_at": "2026-11-28T04:43:37Z",
+      "lockbox_id": "envlab-tts-gen5-lockbox-v1",
+      "population_id": "envlab-tts-gen5-lockbox-v1",
+      "root_sha256": "67ad106914b8e160998ba5c6087d31e6202927d378cf87a811689f78cdb28c8c",
+      "status": "consumed",
+      "verdict_receipt_sha256": "629be447deccd7413e1cd57527b864f39f64cf9fd8957bbf3e013d84de057b54"
+    }
+  },
+  "schema_version": "environment-lab.lockbox-ledger.v1"
+}

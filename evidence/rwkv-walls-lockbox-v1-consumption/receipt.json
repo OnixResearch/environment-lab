@@ -1,0 +1,11 @@
+{
+  "aggregate_verdict_sha256": "ec35fd91619170eab87599af75a26e161539a3b19e33ba2d0ce11001b932c229",
+  "attempt_id": "wave-t-rwkv7-walls-bt-lockbox-v1",
+  "consumed_at": "2026-11-28T01:31:58Z",
+  "decision": "ADVANCE_BLIND_LOCKBOX",
+  "lockbox_id": "envlab-rwkv-walls-lockbox-v1",
+  "public_tasks_sha256": "40afcd84fd3d619be78d4e5ddaeddc5ee31df314c18a4cf7493793c1c644b31e",
+  "schema_version": "environment-lab.rwkv-walls-receipt.v1",
+  "sealed_contracts_sha256": "8f950d8ab4218ad7a662e3650847d301730ce36cf5aa48c35f220004326bbddd",
+  "submission_sha256": "88f041654ae93abc309a3456cb9f701dc351c7ac1cb039edebab47a7e7d6cd46"
+}

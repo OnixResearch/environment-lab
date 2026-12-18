@@ -1,0 +1,24 @@
+# Blind Single-Use Lockbox Verdict: `envlab-latent-multihop-lockbox-v3`
+
+- **Decision:** `ADVANCE_BLIND_LOCKBOX` (`text_fewshot_verdict = FEWSHOT_TEXT_HIGHER_ACCURACY`, `compounding_verdict = SLEEP_IMPROVES_OVER_FROZEN_24L`)
+- **Attempt:** `wave-z11-hardpin-latent-lockbox-v3` | **Model:** `RWKV7-G1j-1.5B-20260831` | **Device:** `NVIDIA GB10`
+- **Pre-selected candidate arm:** `latent_z11_hardpinned_sleep_26l_256b` (CF source: `latent_z11_hardpinned_sleep_26l_256b`)
+- **Exact Task Pass Rates (`N = 32`, `160` hidden VM tests):**
+- `solo_no_comm`: 0/32 (0/160 tests)
+- `placebo_anchors`: 0/32 (0/160 tests)
+- `text_zeroshot_32tok`: 0/32 (1/160 tests, compose 265.5 ms)
+- `text_fewshot_structured_32tok`: 32/32 (160/160 tests, compose 349.2 ms)
+  - `latent_z11_unpinned_alpha_ctrl_24l_256b`: 25/32 (141/160 tests, compose 222.5 ms)
+- `latent_z11_hardpinned_24l_256b`: 25/32 (141/160 tests, compose 222.2 ms)
+- `latent_z11_hardpinned_sleep_26l_256b`: 27/32 (147/160 tests, compose 222.6 ms)
+- `latent_z11_cf_hop_a`: 24/32 exact CF-A flips (0/32 orig)
+- `latent_z11_cf_hop_b`: 24/32 exact CF-B flips (0/32 orig)
+- **Exact 1-Sided & 2-Sided Stratified / McNemar p-values:**
+- `latent_z11_hardpinned_sleep_26l_256b` vs `solo_no_comm`: p_strat_1=7.451e-9 (2s=1.490e-8), p_mc_1=7.451e-9 (2s=1.490e-8)
+- `latent_z11_hardpinned_sleep_26l_256b` vs `placebo_anchors`: p_strat_1=7.451e-9 (2s=1.490e-8), p_mc_1=7.451e-9 (2s=1.490e-8)
+- `latent_z11_hardpinned_sleep_26l_256b` vs `text_zeroshot_32tok`: p_strat_1=7.451e-9 (2s=1.490e-8), p_mc_1=7.451e-9 (2s=1.490e-8)
+- `latent_z11_hardpinned_sleep_26l_256b` vs `text_fewshot_structured_32tok`: net=-5, p_strat_1=1.000e0 (2s=6.250e-2), p_mc_1=1.000e0 (2s=6.250e-2)
+- `latent_z11_hardpinned_sleep_26l_256b` vs `latent_z11_hardpinned_24l_256b`: net=+2, p_strat_1=2.500e-1 (2s=5.000e-1), p_mc_1=2.500e-1 (2s=5.000e-1)
+  - `latent_z11_hardpinned_24l_256b` vs `latent_z11_unpinned_alpha_ctrl_24l_256b` (HARDPIN_MATCHES_UNPINNED): net=+0, p_strat_1=1.000e0 (2s=1.000e0), p_mc_1=1.000e0 (2s=1.000e0)
+- `latent_z11_hardpinned_sleep_26l_256b` vs `latent_z11_unpinned_alpha_ctrl_24l_256b`: net=+2, p_strat_1=2.500e-1 (2s=5.000e-1), p_mc_1=2.500e-1 (2s=5.000e-1)
+- `latent_z11_cf_hop_a` vs `placebo`: p_strat_1=5.960e-8 | `latent_z11_cf_hop_b` vs `placebo`: p_strat_1=5.960e-8

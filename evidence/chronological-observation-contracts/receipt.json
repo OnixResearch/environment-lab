@@ -1,0 +1,65 @@
+{
+  "acceptance_contract": {
+    "contract_id": "chronological-observation-contract-v1",
+    "predicate": "strict chronological visibility <= decision cutoff, exact repo/base/snapshot/blob SHA-256 binding, valid UTF-16 ranges, untrusted-data isolation, independent repair digest match",
+    "trust_boundary": "pure_same_process",
+    "untrusted_producer_claims": [
+      "trial.claimed_success",
+      "trial.fluent_explanation",
+      "browser_and_clipboard_observation_text"
+    ],
+    "version": 1
+  },
+  "attempt_id": "chronological-3arm-comparison-v1",
+  "candidate_id": "3arm-narration-chronological-reordered",
+  "checker_id": "chronological-observation-independent-checker-v1",
+  "consumer_revision": {
+    "artifact_sha256": "0a5f60769cace16b02b68428cae0293c8dc947c5a8c34fc843b0f979234b9ac9",
+    "commit": "pkg-v0.1.0",
+    "repo": "OnixResearch/environment-lab"
+  },
+  "effective_limits": {
+    "budget": 128,
+    "max_depth": 16,
+    "max_events": 8,
+    "max_payload_bytes": 4096,
+    "timeout_ms": 10000
+  },
+  "environment_id": "chronological-observation-contract-harness-v1",
+  "input_sha256": "194ac85d4bcaa72ff487b2baa4c1a9c4c23b65c19ddd19518555669a4f8ecd36",
+  "observation_action_schema": {
+    "action_surface": [
+      "propose_repair_patch_digest"
+    ],
+    "hidden_from_agent": [
+      "authoritative_repair_digest",
+      "post_cutoff_future_events"
+    ],
+    "schema_id": "chronological-observation-obs-act.v1",
+    "visible_observations": [
+      "narration_text",
+      "source_bound_editor_selections_utf16",
+      "untrusted_browser_and_shell_context",
+      "review_comments_bound_to_diff_snapshot"
+    ]
+  },
+  "outcome_counts": {
+    "accepted": 14,
+    "cancelled": 0,
+    "failed": 1,
+    "invalid": 0,
+    "planned": 18,
+    "rejected": 3,
+    "timed_out": 0,
+    "unknown": 0,
+    "unverified": 0
+  },
+  "producer_revision": {
+    "artifact_sha256": null,
+    "commit": "650cbc045995f2cf58f719cdb28ba3f3f4a2267b",
+    "repo": "oxidecomputer/attend"
+  },
+  "schema_version": "environment-lab.receipt.v2",
+  "task_generation": 1,
+  "task_id": "chronological-native-repair-corpus-v1"
+}

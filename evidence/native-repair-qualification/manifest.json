@@ -1,0 +1,113 @@
+{
+  "artifact_sha256": {
+    "COMPLETE": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "README.md": "458242970941dea87b9ce844f7eabf6355b194a8771b6221b56cb99d91085476",
+    "qualification.json": "4b31f8d1315eac633a92f20f2bcb7abbd7d274ddc1a3169c718a3931966db879",
+    "receipt.json": "0a09a18a7b94781a251c19d93d9cf62e2926356fc123bf915d5d8794a81d6564",
+    "summary.md": "8f13d6f50920573230c2793d5e93f7acc0d0a1c4ff55676ba6b0a58ceb657933"
+  },
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--all-targets"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--doc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "nix",
+        "flake",
+        "check",
+        "--no-update-lock-file",
+        "--option",
+        "builders",
+        ""
+      ],
+      "exit_code": 0,
+      "platform": "x86_64-linux"
+    }
+  ],
+  "command": "qualify-native-repair",
+  "execution_mode": "bounded_contract_harness",
+  "issue": 6,
+  "live_native_execution_status": "unavailable_external_runtime",
+  "repeatability": {
+    "compare_identical_artifacts": [
+      "qualification.json",
+      "receipt.json",
+      "summary.md",
+      "COMPLETE"
+    ],
+    "compare_runs": 2
+  },
+  "schema": "environment-lab.native-repair-evidence.v1",
+  "scope": "Bounded contract qualification for 5 frozen owned C11 native repair tasks (#6), 31/31 positive/negative/ByteAsk/Compiler-Lab adversarial controls, 8/8 killed mutants, 31/31 fresh replay matches, exact 11-state denominator conservation, and explicit unavailable_external_runtime separation for live native toolchains/debuggers.",
+  "source_sha256": {
+    "Cargo.lock": "af448cbb8d8688fb679b2efe13d19046ab9d7ebaa5210205cc4a24dc06cd8e37",
+    "Cargo.toml": "3c777902b85db203640009795553ceb828bbf269899cfcfcb110e87ef70f7f80",
+    "flake.lock": "c545c139b85b410770113109201ea6cba0481d0b931feaeaca485d9cd6515907",
+    "flake.nix": "38173ee03a22ae6914f2e2d981adbd0718868670258066d14564292beda9cee7",
+    "rust-toolchain.toml": "b323b19900e4b811af0a8facce5ec11249ed135ae5a46ff5c0be90067521e11f",
+    "src/chronological.rs": "ad12fedf24e87ab539588b372df3fd9af6483e5f1a7289a68d43002591a73112",
+    "src/consumers.rs": "bcc309ac216c46b41d2df33d137558f6057846f2f2fdc2bfd956b4bd2bb6ab57",
+    "src/fixture.rs": "5d9b96fac1cb57da8a1cd8172ddc8e13b522eebfbb3d2091e814c07cc09df31f",
+    "src/formal_git.rs": "7c3a7cae955790c185c33b5b5edabd81c717393dcbac3004003eb0df89131809",
+    "src/json.rs": "0d14324afa49198f26203a10ed0f17d08dcaeb1497df7fdd905ce559a1bb1111",
+    "src/lib.rs": "f8a4bc170596543aca3b6ec57e81c04fbeee03ae9904330f805c01c3c837eba4",
+    "src/main.rs": "116f5f46c7036f44f570e56edee7357f0d3b9b09413335666063060a0e17f120",
+    "src/native_repair.rs": "8c574d3d6627a205d76815e39a07dbb29ac8ff1042aae40b64066e7d4cb03d20",
+    "src/receipt.rs": "3a871036fe3de1b4ecfc6e2b2d6ca1bdad1558617192090a88dccaa98b385443",
+    "src/rsi.rs": "a583224f1c990554b2374fdc242df2242b93004572b13b02194e5534907afd50",
+    "src/sha256.rs": "75cb10bed4019ed163e2c951ef6cd0d3d1a2a0e54df0636be85885149c604d0b",
+    "src/stats.rs": "336d28fca1d4ecbb891b5942fbf07726221c89ea3af08bb76cbc4cb4f8ff9aca",
+    "src/swe_serve.rs": "4ab3c28f806db927f2a3880e15b522551194409deae96977660eb8e955711b3a",
+    "tests/chronological_observations.rs": "05604824225acd1f472504c3ed18c474c4aeccc27dc997a58e340e2338ff5956",
+    "tests/cli.rs": "47ec82f242ab929fdf252d184bd4ac5e9c44f12eb55e704daaf7a615a26ebc77",
+    "tests/contracts.rs": "c8b698e1a75c337fa4ab108b20ec6218e7845a14e1ba43defb3c5540f36328e0",
+    "tests/formal_git.rs": "015914f23201f78d4d1296196c70305d35eb8fdfcb98b3bc036ab09272134530",
+    "tests/native_repair.rs": "351323606a5805002144421074f4dea61b1bff2633e1340cb7952d2badd93325",
+    "tests/rsi_protected_evaluator.rs": "5ce80034073ef0425422865cf846c61593b064675a42da5cab6650c8bf3cea16",
+    "tests/swe_serve.rs": "768616fa98a8aa85ce94c572c7458da2776c6d69b429f65126c9f882f10bc786",
+    "tests/two_consumer_checked_family.rs": "5d9401263a94782fcd42d3b8b1291bfd4c761bb68fd9fe9f4afe967836ddd0a6"
+  },
+  "tests_passed": 40,
+  "tool_versions": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "nix": "nix (Nix) 2.36.0",
+    "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)"
+  }
+}

@@ -1,0 +1,6 @@
+/target/
+/runs/
+/result
+/result-*
+/.direnv/
+protected/

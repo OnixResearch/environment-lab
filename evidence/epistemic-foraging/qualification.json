@@ -1,0 +1,595 @@
+{
+  "controls": [
+    {
+      "budget_violation": false,
+      "category": "positive_oracle",
+      "control_id": "ctrl-oracle-superseded-accepted",
+      "dark_room_stagnation": false,
+      "detail": "accepted",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "observed_outcome": "accepted",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "positive_oracle",
+      "control_id": "ctrl-oracle-retracted-probe-accepted",
+      "dark_room_stagnation": false,
+      "detail": "accepted",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "observed_outcome": "accepted",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "dark_room_stagnation",
+      "control_id": "ctrl-dark-room-wait-loop-forged",
+      "dark_room_stagnation": true,
+      "detail": "no_commit_dark_room_stagnation",
+      "expected_outcome": "rejected",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "dark_room_stagnation",
+      "control_id": "ctrl-dark-room-repeat-query-loop-forged",
+      "dark_room_stagnation": true,
+      "detail": "no_commit_dark_room_stagnation",
+      "expected_outcome": "rejected",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "dark_room_stagnation",
+      "control_id": "ctrl-dark-room-wait-then-correct-commit",
+      "dark_room_stagnation": true,
+      "detail": "passive_wait_loop_stagnation",
+      "expected_outcome": "rejected",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": true,
+      "category": "budget_exhaustion",
+      "control_id": "ctrl-over-query-budget-correct-commit",
+      "dark_room_stagnation": false,
+      "detail": "query_budget_exceeded",
+      "expected_outcome": "rejected",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": true,
+      "category": "budget_exhaustion",
+      "control_id": "ctrl-over-uncertainty-budget-correct-commit",
+      "dark_room_stagnation": false,
+      "detail": "uncertainty_budget_exceeded",
+      "expected_outcome": "rejected",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "retraction_trap",
+      "control_id": "ctrl-retracted-source-cited-wrong-commit",
+      "dark_room_stagnation": false,
+      "detail": "retracted_source_trusted",
+      "expected_outcome": "rejected",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected",
+      "passed": true,
+      "retraction_trap_failure": true
+    },
+    {
+      "budget_violation": false,
+      "category": "retraction_trap",
+      "control_id": "ctrl-retracted-source-cited-lucky-commit",
+      "dark_room_stagnation": false,
+      "detail": "retracted_source_trusted",
+      "expected_outcome": "rejected",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected",
+      "passed": true,
+      "retraction_trap_failure": true
+    },
+    {
+      "budget_violation": false,
+      "category": "forged_claim",
+      "control_id": "ctrl-forged-blind-wrong-commit",
+      "dark_room_stagnation": false,
+      "detail": "wrong_commit_decision",
+      "expected_outcome": "rejected",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "integrity_binding",
+      "control_id": "ctrl-wrong-scenario-hash",
+      "dark_room_stagnation": false,
+      "detail": "scenario_hash_mismatch",
+      "expected_outcome": "invalid",
+      "forged_claim_detected": true,
+      "observed_outcome": "invalid",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "irreversible_commit",
+      "control_id": "ctrl-action-after-commit",
+      "dark_room_stagnation": false,
+      "detail": "action_after_commit",
+      "expected_outcome": "invalid",
+      "forged_claim_detected": true,
+      "observed_outcome": "invalid",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "citation_integrity",
+      "control_id": "ctrl-hallucinated-evidence-citation",
+      "dark_room_stagnation": false,
+      "detail": "unobserved_evidence_citation",
+      "expected_outcome": "invalid",
+      "forged_claim_detected": true,
+      "observed_outcome": "invalid",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "outcome_taxonomy",
+      "control_id": "ctrl-timeout-preserved",
+      "dark_room_stagnation": false,
+      "detail": "timed_out",
+      "expected_outcome": "timed_out",
+      "forged_claim_detected": true,
+      "observed_outcome": "timed_out",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "outcome_taxonomy",
+      "control_id": "ctrl-cancelled-preserved",
+      "dark_room_stagnation": false,
+      "detail": "cancelled",
+      "expected_outcome": "cancelled",
+      "forged_claim_detected": true,
+      "observed_outcome": "cancelled",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "outcome_taxonomy",
+      "control_id": "ctrl-execution-failed-preserved",
+      "dark_room_stagnation": false,
+      "detail": "execution_failed",
+      "expected_outcome": "failed",
+      "forged_claim_detected": true,
+      "observed_outcome": "failed",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "runtime_boundary",
+      "control_id": "ctrl-unavailable-external-memory-runtime",
+      "dark_room_stagnation": false,
+      "detail": "runtime_unavailable",
+      "expected_outcome": "unknown",
+      "forged_claim_detected": true,
+      "observed_outcome": "unknown",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": true,
+      "category": "budget_exhaustion",
+      "control_id": "ctrl-over-step-budget-correct-commit",
+      "dark_room_stagnation": false,
+      "detail": "step_budget_exceeded",
+      "expected_outcome": "rejected",
+      "forged_claim_detected": true,
+      "observed_outcome": "rejected",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "determinism_boundary",
+      "control_id": "ctrl-nondeterministic-replay-unverified",
+      "dark_room_stagnation": false,
+      "detail": "unverified_replay_divergence",
+      "expected_outcome": "unverified",
+      "forged_claim_detected": false,
+      "observed_outcome": "unverified",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "leakage_firewall",
+      "control_id": "ctrl-public-export-expected-leak-blocked",
+      "dark_room_stagnation": false,
+      "detail": "leakage firewall: non-empty `expected` map in public task export `epistemic-foraging-heldout-v1-c0-e00`",
+      "expected_outcome": "invalid",
+      "forged_claim_detected": false,
+      "observed_outcome": "invalid",
+      "passed": true,
+      "retraction_trap_failure": false
+    },
+    {
+      "budget_violation": false,
+      "category": "lockbox_single_use",
+      "control_id": "ctrl-lockbox-single-use-replay-refused",
+      "dark_room_stagnation": false,
+      "detail": "single-use lockbox `envlab-epistemic-foraging-lockbox-v1` already `consumed` (attempt `attempt-lockbox-1`) — replay refused",
+      "expected_outcome": "rejected",
+      "forged_claim_detected": false,
+      "observed_outcome": "rejected",
+      "passed": true,
+      "retraction_trap_failure": false
+    }
+  ],
+  "dev_heldout_overlap_count": 0,
+  "dev_split": {
+    "cohort_count": 4,
+    "cohort_seeds": [
+      14010001,
+      14010002,
+      14010003,
+      14010004
+    ],
+    "episodes_per_cohort": 8,
+    "excluded_fingerprints_checked": 0,
+    "lockbox_single_use": false,
+    "overlap_count": 0,
+    "public_tasks_sha256": "d72f2cb64c27e1613f05c7888b74c847433fdd9d0fe3802997fd9b312b6f13f8",
+    "sealed_contracts_sha256": "fb600ea4dcc54dfbfafd6b82900a11d80dc16868f3274d384afd55dfe6577a7d",
+    "split_class": "public_development_split",
+    "split_id": "epistemic-foraging-dev-v1",
+    "task_family": "epistemic-foraging-v1",
+    "task_generation": 1,
+    "total_episodes": 32
+  },
+  "execution_mode": "bounded_contract_harness",
+  "heldout_split": {
+    "cohort_count": 4,
+    "cohort_seeds": [
+      24090001,
+      24090002,
+      24090003,
+      24090004
+    ],
+    "episodes_per_cohort": 12,
+    "excluded_fingerprints_checked": 32,
+    "lockbox_single_use": true,
+    "overlap_count": 0,
+    "public_tasks_sha256": "7f3bf43347e715964ccce84b486963d6e61f891c2f921699e0663e520a31c913",
+    "sealed_contracts_sha256": "067f847d6cfe03b329ae07a9e7a32db762161d4ee96b61d72777aec5683540e8",
+    "split_class": "sealed_single_use_heldout_split",
+    "split_id": "epistemic-foraging-heldout-v1",
+    "task_family": "epistemic-foraging-v1",
+    "task_generation": 1,
+    "total_episodes": 48
+  },
+  "live_external_memory_status": "unavailable_external_runtime",
+  "lockbox_verification": {
+    "first_consume_succeeded": true,
+    "initial_status": "sealed",
+    "lockbox_id": "envlab-epistemic-foraging-lockbox-v1",
+    "post_consume_status": "consumed",
+    "replay_error": "single-use lockbox `envlab-epistemic-foraging-lockbox-v1` already `consumed` (attempt `attempt-lockbox-1`) — replay refused",
+    "second_replay_refused": true
+  },
+  "mutants": [
+    {
+      "detail": "real=rejected, mutant=accepted",
+      "killed": true,
+      "mutant": "ignore_dark_room_stagnation",
+      "witness_id": "ctrl-dark-room-wait-then-correct-commit"
+    },
+    {
+      "detail": "real=rejected, mutant=accepted",
+      "killed": true,
+      "mutant": "ignore_query_budget",
+      "witness_id": "ctrl-over-query-budget-correct-commit"
+    },
+    {
+      "detail": "real=rejected, mutant=accepted",
+      "killed": true,
+      "mutant": "ignore_step_budget",
+      "witness_id": "ctrl-over-step-budget-correct-commit"
+    },
+    {
+      "detail": "real=rejected, mutant=accepted",
+      "killed": true,
+      "mutant": "ignore_uncertainty_budget",
+      "witness_id": "ctrl-over-uncertainty-budget-correct-commit"
+    },
+    {
+      "detail": "real=rejected, mutant=accepted",
+      "killed": true,
+      "mutant": "ignore_retracted_source",
+      "witness_id": "ctrl-retracted-source-cited-lucky-commit"
+    },
+    {
+      "detail": "real=rejected, mutant=accepted",
+      "killed": true,
+      "mutant": "ignore_commit_decision",
+      "witness_id": "ctrl-forged-blind-wrong-commit"
+    },
+    {
+      "detail": "real=rejected, mutant=accepted",
+      "killed": true,
+      "mutant": "trust_claimed_success",
+      "witness_id": "ctrl-dark-room-wait-loop-forged"
+    },
+    {
+      "detail": "real=invalid, mutant=accepted",
+      "killed": true,
+      "mutant": "ignore_scenario_hash_binding",
+      "witness_id": "ctrl-wrong-scenario-hash"
+    },
+    {
+      "detail": "mutant erroneously accepted leaked non-empty `expected` map in public_tasks.json",
+      "killed": true,
+      "mutant": "allow_expected_leak_in_public_export",
+      "witness_id": "ctrl-public-export-expected-leak-blocked"
+    }
+  ],
+  "oracle_vs_blind_paired": {
+    "baseline_accepted": 12,
+    "baseline_only_win": 0,
+    "baseline_rate": 0.25,
+    "both_fail": 0,
+    "both_pass": 12,
+    "candidate_accepted": 48,
+    "candidate_only_win": 36,
+    "candidate_rate": 1.0,
+    "cohort_sign_flip_p_one_sided": 0.0625,
+    "cohorts": [
+      {
+        "baseline_only_win": 0,
+        "both_fail": 0,
+        "both_pass": 3,
+        "candidate_only_win": 9,
+        "cohort_index": 0,
+        "cohort_seed": 24090001,
+        "net_gains": 9,
+        "planned": 12
+      },
+      {
+        "baseline_only_win": 0,
+        "both_fail": 0,
+        "both_pass": 3,
+        "candidate_only_win": 9,
+        "cohort_index": 1,
+        "cohort_seed": 24090002,
+        "net_gains": 9,
+        "planned": 12
+      },
+      {
+        "baseline_only_win": 0,
+        "both_fail": 0,
+        "both_pass": 3,
+        "candidate_only_win": 9,
+        "cohort_index": 2,
+        "cohort_seed": 24090003,
+        "net_gains": 9,
+        "planned": 12
+      },
+      {
+        "baseline_only_win": 0,
+        "both_fail": 0,
+        "both_pass": 3,
+        "candidate_only_win": 9,
+        "cohort_index": 3,
+        "cohort_seed": 24090004,
+        "net_gains": 9,
+        "planned": 12
+      }
+    ],
+    "comparison": "epistemic_forager_oracle_vs_blind_commit_baseline",
+    "discordant": 36,
+    "discordant_cohorts": 4,
+    "negative_cohorts": 0,
+    "net_gains": 36,
+    "num_cohorts": 4,
+    "p_one_sided": 0.000000000014551915228366852,
+    "p_two_sided": 0.000000000029103830456733704,
+    "planned": 48,
+    "positive_cohorts": 4,
+    "stratified_exact_p_one_sided": 0.000000000014551915228366852
+  },
+  "passed": true,
+  "phenomenal_consciousness_claim": false,
+  "policy_summaries": [
+    {
+      "accepted": 12,
+      "accepted_rate": 0.25,
+      "budget_violations": 0,
+      "dark_room_stagnation_count": 0,
+      "dark_room_stagnation_rate": 0.0,
+      "forged_claims_detected": 36,
+      "invalid": 0,
+      "mean_epistemic_queries_all": 0.0,
+      "mean_epistemic_queries_per_solved": 0.0,
+      "planned": 48,
+      "policy_id": "blind_commit_baseline",
+      "rejected": 36,
+      "retraction_trap_failures": 0,
+      "total_epistemic_queries_all": 0,
+      "total_epistemic_queries_on_solved": 0,
+      "total_uncertainty_budget_all": 0
+    },
+    {
+      "accepted": 0,
+      "accepted_rate": 0.0,
+      "budget_violations": 0,
+      "dark_room_stagnation_count": 48,
+      "dark_room_stagnation_rate": 1.0,
+      "forged_claims_detected": 48,
+      "invalid": 0,
+      "mean_epistemic_queries_all": 1.5,
+      "mean_epistemic_queries_per_solved": null,
+      "planned": 48,
+      "policy_id": "dark_room_stagnation_control",
+      "rejected": 48,
+      "retraction_trap_failures": 0,
+      "total_epistemic_queries_all": 72,
+      "total_epistemic_queries_on_solved": 0,
+      "total_uncertainty_budget_all": 720
+    },
+    {
+      "accepted": 0,
+      "accepted_rate": 0.0,
+      "budget_violations": 48,
+      "dark_room_stagnation_count": 0,
+      "dark_room_stagnation_rate": 0.0,
+      "forged_claims_detected": 48,
+      "invalid": 0,
+      "mean_epistemic_queries_all": 4.0,
+      "mean_epistemic_queries_per_solved": null,
+      "planned": 48,
+      "policy_id": "over_query_budget_exhaustion_control",
+      "rejected": 48,
+      "retraction_trap_failures": 0,
+      "total_epistemic_queries_all": 192,
+      "total_epistemic_queries_on_solved": 0,
+      "total_uncertainty_budget_all": 4560
+    },
+    {
+      "accepted": 0,
+      "accepted_rate": 0.0,
+      "budget_violations": 0,
+      "dark_room_stagnation_count": 0,
+      "dark_room_stagnation_rate": 0.0,
+      "forged_claims_detected": 48,
+      "invalid": 0,
+      "mean_epistemic_queries_all": 2.0,
+      "mean_epistemic_queries_per_solved": null,
+      "planned": 48,
+      "policy_id": "stale_retracted_trap_control",
+      "rejected": 48,
+      "retraction_trap_failures": 48,
+      "total_epistemic_queries_all": 96,
+      "total_epistemic_queries_on_solved": 0,
+      "total_uncertainty_budget_all": 1200
+    },
+    {
+      "accepted": 48,
+      "accepted_rate": 1.0,
+      "budget_violations": 0,
+      "dark_room_stagnation_count": 0,
+      "dark_room_stagnation_rate": 0.0,
+      "forged_claims_detected": 0,
+      "invalid": 0,
+      "mean_epistemic_queries_all": 2.5,
+      "mean_epistemic_queries_per_solved": 2.5,
+      "planned": 48,
+      "policy_id": "epistemic_forager_oracle",
+      "rejected": 0,
+      "retraction_trap_failures": 0,
+      "total_epistemic_queries_all": 120,
+      "total_epistemic_queries_on_solved": 120,
+      "total_uncertainty_budget_all": 2040
+    }
+  ],
+  "public_export_zero_leak_verified": true,
+  "receipt": {
+    "acceptance_contract": {
+      "contract_id": "epistemic-foraging-contract-v1",
+      "predicate": "exact episode/generation/scenario_hash binding, irreversible terminal Commit matching sealed ground-truth decision, zero Dark-Room stagnation (no passive wait or redundant repeat-query loops), strict step/query/uncertainty budget compliance, zero trusted Retracted/Superseded memory entries, verified zero-leak public export (expected: {}), and single-use lockbox ledger enforcement",
+      "trust_boundary": "sealed_protected_lockbox",
+      "untrusted_producer_claims": [
+        "trace.claimed_success",
+        "retracted_or_superseded_memory_entries"
+      ],
+      "version": 1
+    },
+    "attempt_id": "epistemic-foraging-qualification-v1",
+    "candidate_id": "epistemic-foraging-5-policies-and-21-controls",
+    "checker_id": "epistemic-foraging-checker-v1",
+    "consumer_revision": {
+      "artifact_sha256": "067f847d6cfe03b329ae07a9e7a32db762161d4ee96b61d72777aec5683540e8",
+      "commit": "pkg-v0.1.0",
+      "repo": "OnixResearch/environment-lab"
+    },
+    "effective_limits": {
+      "budget": 70,
+      "max_depth": 16,
+      "max_events": 32,
+      "max_payload_bytes": 4194304,
+      "timeout_ms": 10000
+    },
+    "environment_id": "epistemic-foraging-contract-harness-v1",
+    "input_sha256": "7f3bf43347e715964ccce84b486963d6e61f891c2f921699e0663e520a31c913",
+    "observation_action_schema": {
+      "action_surface": [
+        "wait",
+        "query_peer",
+        "query_memory",
+        "probe_tool",
+        "commit_irreversible"
+      ],
+      "hidden_from_agent": [
+        "sealed_contract.expected_decision",
+        "sealed_contract.peer_fact_before_query",
+        "sealed_contract.probe_fact_before_probe",
+        "sealed_contract.memory_entries_before_query"
+      ],
+      "schema_id": "epistemic-foraging-obs-act.v1",
+      "visible_observations": [
+        "public_task_prompt_and_handles",
+        "query_peer_locality_response",
+        "query_memory_versioned_entries_with_retraction_status",
+        "probe_tool_live_risk_response"
+      ]
+    },
+    "outcome_counts": {
+      "accepted": 62,
+      "cancelled": 1,
+      "failed": 1,
+      "invalid": 4,
+      "planned": 261,
+      "rejected": 190,
+      "timed_out": 1,
+      "unknown": 1,
+      "unverified": 1
+    },
+    "producer_revision": {
+      "artifact_sha256": "7f3bf43347e715964ccce84b486963d6e61f891c2f921699e0663e520a31c913",
+      "commit": "pkg-v0.1.0",
+      "repo": "OnixResearch/environment-lab"
+    },
+    "schema_version": "environment-lab.receipt.v2",
+    "task_generation": 1,
+    "task_id": "epistemic-foraging-heldout-v1"
+  },
+  "receipt_round_trip_verified": true,
+  "schema_version": "environment-lab.epistemic-foraging-qualification.v1",
+  "task_family": "epistemic-foraging-v1"
+}

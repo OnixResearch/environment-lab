@@ -1,0 +1,124 @@
+{
+  "adoption_decision": "no_product_adoption_observation_checker_only",
+  "artifact_sha256": {
+    "COMPLETE": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "README.md": "99f498d107e79f897ba3ba183c55926c1bdb4c6dc937abd291827e89348e09a1",
+    "comparison.json": "8740008ccb10fdefe0c4a049e09f7548ec8484233c0d1ad4dd006706cac315af",
+    "receipt.json": "d0e91d14836776ae016e2cd55ea0067c2d318390a4aae297f28eb71c420ed1ec",
+    "summary.md": "b72a41e99a6857cc80acd9805d74011339e75739f5c7d5179668a39dea2b0542"
+  },
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--all-targets"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--doc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "nix",
+        "flake",
+        "check",
+        "--no-update-lock-file",
+        "--option",
+        "builders",
+        ""
+      ],
+      "exit_code": 0,
+      "platform": "x86_64-linux"
+    }
+  ],
+  "command": "compare-web-observations",
+  "execution_mode": "bounded_contract_harness",
+  "issue": 11,
+  "live_browser_capture_status": "unavailable_external_runtime",
+  "model_execution_status": "model_free_non_goal",
+  "pinned_upstream": {
+    "commit": "c5f1d4d2e1adf33d10ace647e76e3aba85d4e113",
+    "copied_compressor_code": false,
+    "license": "Apache-2.0",
+    "repo": "nhrbuilds/flashbrowse"
+  },
+  "repeatability": {
+    "compare_identical_artifacts": [
+      "comparison.json",
+      "receipt.json",
+      "summary.md",
+      "COMPLETE"
+    ],
+    "compare_runs": 2
+  },
+  "schema": "environment-lab.web-observation-evidence.v1",
+  "scope": "Six frozen localhost HTML pages (web-observation-corpus-v1) compared across raw_html, cdp_full_axtree, and flashbrowse_axtree under fixed named tokenizer envlab-wordpunct-v1 (not 4-char estimate) with 2-run byte-identity verification before comparison, exact required-fact recall, emitted-ID actionable addressability, and forbidden-content false-inclusion denominators, 18/18 adversarial & boundary controls, 9/9 killed mutants, all 8 environment-lab.receipt.v2 outcome states conserved (36/36), model-free and default-off, with live Chrome/flashbrowse capture explicitly unavailable_external_runtime.",
+  "source_sha256": {
+    "Cargo.lock": "af448cbb8d8688fb679b2efe13d19046ab9d7ebaa5210205cc4a24dc06cd8e37",
+    "Cargo.toml": "3c777902b85db203640009795553ceb828bbf269899cfcfcb110e87ef70f7f80",
+    "flake.lock": "c545c139b85b410770113109201ea6cba0481d0b931feaeaca485d9cd6515907",
+    "flake.nix": "38173ee03a22ae6914f2e2d981adbd0718868670258066d14564292beda9cee7",
+    "rust-toolchain.toml": "b323b19900e4b811af0a8facce5ec11249ed135ae5a46ff5c0be90067521e11f",
+    "src/chronological.rs": "ad12fedf24e87ab539588b372df3fd9af6483e5f1a7289a68d43002591a73112",
+    "src/consumers.rs": "bcc309ac216c46b41d2df33d137558f6057846f2f2fdc2bfd956b4bd2bb6ab57",
+    "src/fixture.rs": "5d9b96fac1cb57da8a1cd8172ddc8e13b522eebfbb3d2091e814c07cc09df31f",
+    "src/formal_git.rs": "7c3a7cae955790c185c33b5b5edabd81c717393dcbac3004003eb0df89131809",
+    "src/json.rs": "0d14324afa49198f26203a10ed0f17d08dcaeb1497df7fdd905ce559a1bb1111",
+    "src/lib.rs": "08237dbeec99ee145c62715a29f81530840058861734d367f5397d308e5e2a4b",
+    "src/main.rs": "81ab46654e0a3891ae7d20547b09c0fceda89b68c863ffa453fa29b9e30d7dc0",
+    "src/native_repair.rs": "8c574d3d6627a205d76815e39a07dbb29ac8ff1042aae40b64066e7d4cb03d20",
+    "src/receipt.rs": "3a871036fe3de1b4ecfc6e2b2d6ca1bdad1558617192090a88dccaa98b385443",
+    "src/rsi.rs": "a583224f1c990554b2374fdc242df2242b93004572b13b02194e5534907afd50",
+    "src/sha256.rs": "75cb10bed4019ed163e2c951ef6cd0d3d1a2a0e54df0636be85885149c604d0b",
+    "src/stats.rs": "336d28fca1d4ecbb891b5942fbf07726221c89ea3af08bb76cbc4cb4f8ff9aca",
+    "src/swe_serve.rs": "4ab3c28f806db927f2a3880e15b522551194409deae96977660eb8e955711b3a",
+    "src/web_observation.rs": "d5abb715113a49dd9a38ca6e9f38b5be0999552dce81ece80b7c6c4846007640",
+    "tests/chronological_observations.rs": "05604824225acd1f472504c3ed18c474c4aeccc27dc997a58e340e2338ff5956",
+    "tests/cli.rs": "47ec82f242ab929fdf252d184bd4ac5e9c44f12eb55e704daaf7a615a26ebc77",
+    "tests/contracts.rs": "c8b698e1a75c337fa4ab108b20ec6218e7845a14e1ba43defb3c5540f36328e0",
+    "tests/formal_git.rs": "015914f23201f78d4d1296196c70305d35eb8fdfcb98b3bc036ab09272134530",
+    "tests/native_repair.rs": "351323606a5805002144421074f4dea61b1bff2633e1340cb7952d2badd93325",
+    "tests/rsi_protected_evaluator.rs": "5ce80034073ef0425422865cf846c61593b064675a42da5cab6650c8bf3cea16",
+    "tests/swe_serve.rs": "768616fa98a8aa85ce94c572c7458da2776c6d69b429f65126c9f882f10bc786",
+    "tests/two_consumer_checked_family.rs": "5d9401263a94782fcd42d3b8b1291bfd4c761bb68fd9fe9f4afe967836ddd0a6",
+    "tests/web_observation_formats.rs": "05248823bbd297257cb9b0f63c1b9cb6b394585ed3094d2078903885cd00ac1a"
+  },
+  "tests_passed": 44,
+  "tokenizer_id": "envlab-wordpunct-v1",
+  "tool_versions": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "nix": "nix (Nix) 2.36.0",
+    "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)"
+  }
+}

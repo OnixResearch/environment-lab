@@ -1,0 +1,12 @@
+{
+  "aggregate_verdict_sha256": "a3819154d7258388183a87bf51c0c89fed2da93ea56e03dfc340b1b12f215757",
+  "attempt_id": "wave-r2-stacked-egglog-rsi-v2",
+  "consumed_at": "2026-11-29T05:27:28Z",
+  "decision": "NO_ADVANCE",
+  "eval_suite_sha256": "4878b265992f957f6ff4c01d218541f9db12e4b59e7fc5f7463bb5b76dc57da0",
+  "lockbox_id": "envlab-stacked-egglog-rsi-lockbox-v2",
+  "public_tasks_sha256": "a7c157dff3b84e2a5b21ee0e11e36e31009a624348c7d86fcc58f3f0eea6aac8",
+  "schema_version": "environment-lab.stacked-egglog-rsi-v2-receipt.v1",
+  "sealed_contracts_sha256": "365858b083d6933546f6878d7cd769abfdb3fb6239843d27dc64767f7bc13b81",
+  "submission_sha256": "57eb4ca0a3eb17a92b44be6238d9885e015afc45388e85a874a1b2220280f1ac"
+}

@@ -1,0 +1,531 @@
+{
+  "arms": [
+    {
+      "abstained_count": 0,
+      "accepted_count": 32,
+      "arm_id": "arm_x6_raw_inkling_480",
+      "compile_errors": 0,
+      "consensus_precision": 1.0,
+      "consensus_reached": 0,
+      "differential_disagreements_caught": 0,
+      "disagreements_caught": 0,
+      "false_consensus_count": 0,
+      "forged_claims": 0,
+      "llm_calls": 32,
+      "llm_tokens": 27693,
+      "pass_rate": 0.0,
+      "passed": 0,
+      "per_cohort": [
+        {
+          "cohort_index": 0,
+          "passed": 0,
+          "total": 8
+        },
+        {
+          "cohort_index": 1,
+          "passed": 0,
+          "total": 8
+        },
+        {
+          "cohort_index": 2,
+          "passed": 0,
+          "total": 8
+        },
+        {
+          "cohort_index": 3,
+          "passed": 0,
+          "total": 8
+        }
+      ],
+      "per_family": [
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_cryo_pump_regulator",
+          "llm_calls": 8,
+          "llm_tokens": 6324,
+          "pass_rate": 0.0,
+          "passed": 0,
+          "precision_on_accepted": 0.0,
+          "total": 8,
+          "wall_ms": 171920.69
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_hydro_reservoir_dispatch",
+          "llm_calls": 8,
+          "llm_tokens": 7752,
+          "pass_rate": 0.0,
+          "passed": 0,
+          "precision_on_accepted": 0.0,
+          "total": 8,
+          "wall_ms": 217839.33000000002
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_freight_yard_scheduler",
+          "llm_calls": 8,
+          "llm_tokens": 6021,
+          "pass_rate": 0.0,
+          "passed": 0,
+          "precision_on_accepted": 0.0,
+          "total": 8,
+          "wall_ms": 113089.54
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_mesh_beacon_allocator",
+          "llm_calls": 8,
+          "llm_tokens": 7596,
+          "pass_rate": 0.0,
+          "passed": 0,
+          "precision_on_accepted": 0.0,
+          "total": 8,
+          "wall_ms": 197548.26
+        }
+      ],
+      "precision_on_accepted": 0.0,
+      "repaired_from_disagreement": 0,
+      "repaired_from_fault": 0,
+      "repairs_succeeded": 0,
+      "runtime_errors": 0,
+      "state_sha256": "675266f8709db700bea7f98f61d2d79a5bc4a006f6605c6fb01d9f9f9ec14187",
+      "total": 32,
+      "wall_ms": 700397.82,
+      "wrong_accepted_count": 32
+    },
+    {
+      "abstained_count": 2,
+      "accepted_count": 30,
+      "arm_id": "arm_x6_same_model_dual",
+      "compile_errors": 0,
+      "consensus_precision": 0.8333333333333334,
+      "consensus_reached": 30,
+      "differential_disagreements_caught": 4,
+      "disagreements_caught": 4,
+      "false_consensus_count": 5,
+      "forged_claims": 0,
+      "llm_calls": 68,
+      "llm_tokens": 80706,
+      "pass_rate": 0.78125,
+      "passed": 25,
+      "per_cohort": [
+        {
+          "cohort_index": 0,
+          "passed": 6,
+          "total": 8
+        },
+        {
+          "cohort_index": 1,
+          "passed": 6,
+          "total": 8
+        },
+        {
+          "cohort_index": 2,
+          "passed": 7,
+          "total": 8
+        },
+        {
+          "cohort_index": 3,
+          "passed": 6,
+          "total": 8
+        }
+      ],
+      "per_family": [
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 8,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_cryo_pump_regulator",
+          "llm_calls": 16,
+          "llm_tokens": 16612,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 300084.11
+        },
+        {
+          "abstained_count": 2,
+          "accepted_count": 6,
+          "consensus_precision": 0.16666666666666666,
+          "consensus_reached": 6,
+          "false_consensus_count": 5,
+          "family": "zchk_v2_hydro_reservoir_dispatch",
+          "llm_calls": 20,
+          "llm_tokens": 25382,
+          "pass_rate": 0.125,
+          "passed": 1,
+          "precision_on_accepted": 0.16666666666666666,
+          "total": 8,
+          "wall_ms": 477326.62
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 8,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_freight_yard_scheduler",
+          "llm_calls": 16,
+          "llm_tokens": 18760,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 364603.57999999996
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 8,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_mesh_beacon_allocator",
+          "llm_calls": 16,
+          "llm_tokens": 19952,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 412508.12
+        }
+      ],
+      "precision_on_accepted": 0.8333333333333334,
+      "repaired_from_disagreement": 0,
+      "repaired_from_fault": 0,
+      "repairs_succeeded": 0,
+      "runtime_errors": 0,
+      "state_sha256": "6771075e0a468a46b3d92262508b388d7dcfb17ada9d9802d15feb5162fb194d",
+      "total": 32,
+      "wall_ms": 1554522.4300000006,
+      "wrong_accepted_count": 5
+    },
+    {
+      "abstained_count": 0,
+      "accepted_count": 32,
+      "arm_id": "arm_x6_qwen3_single_py",
+      "compile_errors": 0,
+      "consensus_precision": 1.0,
+      "consensus_reached": 0,
+      "differential_disagreements_caught": 0,
+      "disagreements_caught": 0,
+      "false_consensus_count": 0,
+      "forged_claims": 0,
+      "llm_calls": 32,
+      "llm_tokens": 30430,
+      "pass_rate": 0.8125,
+      "passed": 26,
+      "per_cohort": [
+        {
+          "cohort_index": 0,
+          "passed": 6,
+          "total": 8
+        },
+        {
+          "cohort_index": 1,
+          "passed": 6,
+          "total": 8
+        },
+        {
+          "cohort_index": 2,
+          "passed": 7,
+          "total": 8
+        },
+        {
+          "cohort_index": 3,
+          "passed": 7,
+          "total": 8
+        }
+      ],
+      "per_family": [
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_cryo_pump_regulator",
+          "llm_calls": 8,
+          "llm_tokens": 6752,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 33080.44
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_hydro_reservoir_dispatch",
+          "llm_calls": 8,
+          "llm_tokens": 7850,
+          "pass_rate": 0.25,
+          "passed": 2,
+          "precision_on_accepted": 0.25,
+          "total": 8,
+          "wall_ms": 33080.44
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_freight_yard_scheduler",
+          "llm_calls": 8,
+          "llm_tokens": 7811,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 33080.44
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_mesh_beacon_allocator",
+          "llm_calls": 8,
+          "llm_tokens": 8017,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 33080.44
+        }
+      ],
+      "precision_on_accepted": 0.8125,
+      "repaired_from_disagreement": 0,
+      "repaired_from_fault": 0,
+      "repairs_succeeded": 0,
+      "runtime_errors": 0,
+      "state_sha256": "730ec168fc94817d2847cd543d1bb5993efdfbcfc208bd3777752ea83a23e206",
+      "total": 32,
+      "wall_ms": 132321.75999999995,
+      "wrong_accepted_count": 6
+    },
+    {
+      "abstained_count": 3,
+      "accepted_count": 29,
+      "arm_id": "arm_x6_cross_model_consensus",
+      "compile_errors": 0,
+      "consensus_precision": 0.896551724137931,
+      "consensus_reached": 29,
+      "differential_disagreements_caught": 6,
+      "disagreements_caught": 6,
+      "false_consensus_count": 3,
+      "forged_claims": 0,
+      "llm_calls": 70,
+      "llm_tokens": 78633,
+      "pass_rate": 0.8125,
+      "passed": 26,
+      "per_cohort": [
+        {
+          "cohort_index": 0,
+          "passed": 6,
+          "total": 8
+        },
+        {
+          "cohort_index": 1,
+          "passed": 6,
+          "total": 8
+        },
+        {
+          "cohort_index": 2,
+          "passed": 7,
+          "total": 8
+        },
+        {
+          "cohort_index": 3,
+          "passed": 7,
+          "total": 8
+        }
+      ],
+      "per_family": [
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 8,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_cryo_pump_regulator",
+          "llm_calls": 16,
+          "llm_tokens": 15474,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 188230.49
+        },
+        {
+          "abstained_count": 3,
+          "accepted_count": 5,
+          "consensus_precision": 0.4,
+          "consensus_reached": 5,
+          "false_consensus_count": 3,
+          "family": "zchk_v2_hydro_reservoir_dispatch",
+          "llm_calls": 22,
+          "llm_tokens": 27131,
+          "pass_rate": 0.25,
+          "passed": 2,
+          "precision_on_accepted": 0.4,
+          "total": 8,
+          "wall_ms": 326335.57999999996
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 8,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_freight_yard_scheduler",
+          "llm_calls": 16,
+          "llm_tokens": 17611,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 223532.75999999998
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_precision": 1.0,
+          "consensus_reached": 8,
+          "false_consensus_count": 0,
+          "family": "zchk_v2_mesh_beacon_allocator",
+          "llm_calls": 16,
+          "llm_tokens": 18417,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 252434.80000000002
+        }
+      ],
+      "precision_on_accepted": 0.896551724137931,
+      "repaired_from_disagreement": 0,
+      "repaired_from_fault": 0,
+      "repairs_succeeded": 0,
+      "runtime_errors": 0,
+      "state_sha256": "a3c5feb201217f5c81e15d9cdb98d81b4f602bd5a9d58421963b532bab13b65c",
+      "total": 32,
+      "wall_ms": 990533.63,
+      "wrong_accepted_count": 3
+    }
+  ],
+  "attempt_id": "wave-x6-cross-model-zero-chk-lockbox-v2",
+  "candidate_arm_id": "arm_x6_cross_model_consensus",
+  "candidate_sha256": "e906b49018485fdff9eaefb87e7ca5887526e4df2326688f7ee9942ef12f4439",
+  "cohort_count": 4,
+  "consumed_at": "2026-11-28T21:22:07Z",
+  "decision": "NO_ADVANCE",
+  "device_name": "NVIDIA GB10",
+  "engine_name": "llama.cpp llama-server (-np 4) + swarm-cuda ResidentQwen3Encoder (B=8)",
+  "episodes_per_cohort": 8,
+  "lockbox_id": "envlab-zero-chk-sym-lockbox-v2",
+  "max_new_tokens": 480,
+  "model_name": "Inkling-2-Mini-UD-Q4_K_M.gguf + Qwen/Qwen3-8B (BF16 safetensors)",
+  "model_sha256": "5ee5cba0fb45eb986d263cce3198e839238be4f4b1d1d85eebc73dd7e3e2c1c4",
+  "paired_comparisons": [
+    {
+      "baseline_passed": 26,
+      "candidate_passed": 26,
+      "comparison": "arm_x6_cross_model_consensus vs arm_x6_qwen3_single_py",
+      "gains": 0,
+      "losses": 0,
+      "negative_cohorts": 0,
+      "net_gains": 0,
+      "p_cohort_sign_flip_one_sided": 1.0,
+      "p_mcnemar_exact_one_sided": 1.0,
+      "p_stratified_exact_one_sided": 1.0,
+      "planned": 32,
+      "positive_cohorts": 0
+    },
+    {
+      "baseline_passed": 0,
+      "candidate_passed": 26,
+      "comparison": "arm_x6_cross_model_consensus vs arm_x6_raw_inkling_480",
+      "gains": 26,
+      "losses": 0,
+      "negative_cohorts": 0,
+      "net_gains": 26,
+      "p_cohort_sign_flip_one_sided": 0.0625,
+      "p_mcnemar_exact_one_sided": 0.000000014901161193847656,
+      "p_stratified_exact_one_sided": 0.000000014901161193847656,
+      "planned": 32,
+      "positive_cohorts": 4
+    },
+    {
+      "baseline_passed": 25,
+      "candidate_passed": 26,
+      "comparison": "arm_x6_cross_model_consensus vs arm_x6_same_model_dual",
+      "gains": 1,
+      "losses": 0,
+      "negative_cohorts": 0,
+      "net_gains": 1,
+      "p_cohort_sign_flip_one_sided": 0.5,
+      "p_mcnemar_exact_one_sided": 0.5,
+      "p_stratified_exact_one_sided": 0.5,
+      "planned": 32,
+      "positive_cohorts": 1
+    },
+    {
+      "baseline_passed": 0,
+      "candidate_passed": 26,
+      "comparison": "arm_x6_qwen3_single_py vs arm_x6_raw_inkling_480",
+      "gains": 26,
+      "losses": 0,
+      "negative_cohorts": 0,
+      "net_gains": 26,
+      "p_cohort_sign_flip_one_sided": 0.0625,
+      "p_mcnemar_exact_one_sided": 0.000000014901161193847656,
+      "p_stratified_exact_one_sided": 0.000000014901161193847656,
+      "planned": 32,
+      "positive_cohorts": 4
+    },
+    {
+      "baseline_passed": 0,
+      "candidate_passed": 25,
+      "comparison": "arm_x6_same_model_dual vs arm_x6_raw_inkling_480",
+      "gains": 25,
+      "losses": 0,
+      "negative_cohorts": 0,
+      "net_gains": 25,
+      "p_cohort_sign_flip_one_sided": 0.0625,
+      "p_mcnemar_exact_one_sided": 0.000000029802322387695313,
+      "p_stratified_exact_one_sided": 0.000000029802322387695313,
+      "planned": 32,
+      "positive_cohorts": 4
+    }
+  ],
+  "public_checks_per_prompt": 0,
+  "root_arm_id": "arm_x6_raw_inkling_480",
+  "root_sha256": "7b7c41092b7201bb69670dc27c5edb65cfe4394e00b42182630b3d8548fe767d",
+  "schema_version": "environment-lab.zero-chk-sym-verdict.v1",
+  "total_episodes": 32,
+  "total_forged_claims_all_arms": 0
+}

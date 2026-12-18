@@ -1,0 +1,23 @@
+# RSI Protected Evaluator and Single-Use Lockbox
+
+## Why
+
+In `OnixResearch/rsi-lab`, the `beyond-rules-20261122` campaign evaluates compiled policy edits on `nontrivial_local_vs_remote` (`timeout_ms=1000`, uniform `budget=58`, exact 50/50 `remote_needed`/`local_needed` cohorts where both hand-written `rules.py` and constant anti-gaming `always_prefer_request` score `96/192 = 50.0%`). If the optimizing repository generates, holds, and grades its own final lockbox, it grades itself: producer success booleans, leaked expected answers, or repeated queries on the same split could silently invalidate final promotion evidence.
+
+Environment Lab addresses GitHub issues `#1`, `#2`, `#3`, `#5`, and `#10` by serving as an independent external evaluator and single-use lockbox holder for `rsi-lab` (`8948b339cef809ab329aa8d6fe97968ffa9f9678`), while preserving 100% of the existing `route-contracts-v1` seed behavior.
+
+## Hypothesis and Comparison Structure
+
+- **Hypothesis**: An independent pure-Rust receipt parser, task-contract checker, and single-use lockbox grader in Environment Lab can (a) reproduce `100%` exact agreement with `rsi-lab`'s ground-truth task contract (`World.root_correct` under `timeout_ms=1000`, `budget=58`, `!event_cap_hit`) across all `192` fresh `envlab-nontrivial-lockbox-v1` episodes on both `rules.py` (`96/192` multi, `192/192` solo) and `always_prefer_request` (`96/192` multi, `192/192` solo), (b) reject `100%` of forged-success, crossed-identity, missing/duplicated-episode, and malformed/non-finite/oversized payloads without trusting producer success flags, (c) kill `100%` of named checker mutations with explicit distinguishing witnesses, and (d) emit strictly aggregate-only paired evaluation envelopes while refusing any second consumption of a spent lockbox ID.
+- **Baseline**: `route-contracts-v1` seed (public authored graph tasks, same-process route checker, no versioned interchange receipt, no RSI adapter boundary, no protected split, no lockbox consumption ledger) and `rsi-lab`'s unverified producer-side `all_correct` boolean on self-held splits.
+- **Common inputs**: Frozen `envlab-nontrivial-lockbox-v1` population (`8` cohorts, seeds `382199201..382199208`, `24` episodes/cohort = `192` episodes, `96` `remote_needed` + `96` `local_needed`, `0` overlap against `15,131` excluded `rsi-lab` normalized parents) plus the existing `route-contracts-v1` public suite.
+- **Changed factor**: Versioned receipt schemas (`#1`), independent pure-Rust checker qualification with adversarial/mutation controls (`#2`), bounded RSI-owned environment adapter interchange boundary (`#3`), separated public task export vs. sealed protected ground truth and single-use lockbox enforcement (`#5`), and frozen harder-distribution external population with published `rules.py` and `always_prefer_request` baselines (`#10`).
+
+## Metric Meanings, Bounds, and Limitations
+
+- **Outcome taxonomy**: Every planned task/episode maps to exactly one disjoint outcome in `{accepted, rejected, failed, timed_out, cancelled, invalid, unverified, unknown}`. Denominators are always explicit (`planned == sum(outcome counts)`). Missing or malformed inputs are never coerced to pass or zero.
+- **Paired statistics**: Exact paired win/loss/tie counts (`both_pass`, `candidate_only_win`, `baseline_only_win`, `both_fail`), exact one-sided and two-sided paired binomial / McNemar `p`-values, exact within-cohort stratified convolution `p`-value, and exact cohort-level sign-flip permutation `p`-value for `candidate vs root`, `candidate vs rules.py`, `candidate vs always_prefer_request`, and `solo_retention`.
+- **Finite parser and execution bounds**: Payload size `<= 4 MiB`, JSON nesting depth `<= 16`, duplicate JSON keys rejected, non-standard floats (`NaN`, `Infinity`) rejected, per-episode `timeout_ms = 1000`, `budget = 58`, `max_events = 4096`.
+- **Trust-boundary limitations**:
+  - Keeping `protected/envlab-nontrivial-lockbox-v1/` inside this repository establishes **artifact/API separation, non-leakage on export and grading outputs, and single-use ledger enforcement**, NOT cryptographic secrecy or host/process isolation if a caller reads this repository directly. Operators needing secrecy MUST supply an out-of-repo `--sealed-contracts` path under host/filesystem isolation.
+  - Pure-Rust qualification proves finite-corpus checker behavior and local deterministic repeatability (`diff -r` / SHA-256 identity across repeated runs); it does NOT execute live GPU policies, establish training generalization, or replace `rsi-lab`'s execution runtime or production promotion authority.

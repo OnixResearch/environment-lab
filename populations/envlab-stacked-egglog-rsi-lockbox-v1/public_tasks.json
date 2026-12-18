@@ -1,0 +1,345 @@
+{
+  "cohort_count": 4,
+  "episodes_per_cohort": 12,
+  "lockbox_id": "envlab-stacked-egglog-rsi-lockbox-v1",
+  "schema_version": "environment-lab.stacked-egglog-rsi-public-tasks.v1",
+  "tasks": [
+    {
+      "cohort_index": 0,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 333, vent_k = 70, add_k = 34, min_k = 225, max_k = 488, epochs = 10, levy_pct = 11.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e00"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 823, base_mwh = 91, mid_lim = 321, std_px = 13, peak_px = 28, floor_usd = 772, ceil_usd = 14282.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e01"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 447, drain_div = 10, inflow_l = 83, lo_vol = 231, hi_vol = 521, shifts = 7, unit_fee = 8.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e02"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 404, drain_div = 4, inflow_l = 76, lo_vol = 194, hi_vol = 415, shifts = 9, unit_fee = 14.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e03"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 308, drain_div = 8, inflow_l = 41, lo_vol = 126, hi_vol = 548, shifts = 10, unit_fee = 12.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e04"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 188, vent_k = 78, add_k = 53, min_k = 158, max_k = 487, epochs = 8, levy_pct = 19.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e05"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 351, vent_k = 57, add_k = 40, min_k = 260, max_k = 517, epochs = 9, levy_pct = 15.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e06"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 728, deck_cap = 31, box_kg = 23, hull_kg = 273, rate_kg = 7, port_fee = 506, rebate_pct = 6.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e07"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 8,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 748, deck_cap = 27, box_kg = 24, hull_kg = 139, rate_kg = 8, port_fee = 244, rebate_pct = 20.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e08"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 9,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 198, deck_cap = 27, box_kg = 28, hull_kg = 212, rate_kg = 5, port_fee = 456, rebate_pct = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e09"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 10,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 892, base_mwh = 74, mid_lim = 327, std_px = 15, peak_px = 28, floor_usd = 871, ceil_usd = 20310.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e10"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 11,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 579, base_mwh = 97, mid_lim = 374, std_px = 19, peak_px = 44, floor_usd = 846, ceil_usd = 11319.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c0_e11"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 549, base_mwh = 115, mid_lim = 249, std_px = 10, peak_px = 22, floor_usd = 524, ceil_usd = 8284.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e00"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 907, base_mwh = 132, mid_lim = 408, std_px = 22, peak_px = 46, floor_usd = 808, ceil_usd = 25349.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e01"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 359, deck_cap = 18, box_kg = 16, hull_kg = 149, rate_kg = 6, port_fee = 236, rebate_pct = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e02"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 373, vent_k = 32, add_k = 22, min_k = 158, max_k = 496, epochs = 9, levy_pct = 19.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e03"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 392, drain_div = 10, inflow_l = 51, lo_vol = 212, hi_vol = 486, shifts = 10, unit_fee = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e04"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 340, vent_k = 49, add_k = 79, min_k = 212, max_k = 450, epochs = 8, levy_pct = 13.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e05"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 242, drain_div = 9, inflow_l = 114, lo_vol = 213, hi_vol = 465, shifts = 10, unit_fee = 6.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e06"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 672, deck_cap = 34, box_kg = 14, hull_kg = 354, rate_kg = 7, port_fee = 167, rebate_pct = 21.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e07"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 8,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 899, base_mwh = 121, mid_lim = 302, std_px = 14, peak_px = 33, floor_usd = 487, ceil_usd = 20847.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e08"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 9,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 368, drain_div = 4, inflow_l = 63, lo_vol = 236, hi_vol = 469, shifts = 5, unit_fee = 8.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e09"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 10,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 482, deck_cap = 24, box_kg = 12, hull_kg = 123, rate_kg = 6, port_fee = 310, rebate_pct = 13.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e10"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 11,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 420, vent_k = 76, add_k = 37, min_k = 213, max_k = 575, epochs = 6, levy_pct = 18.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c1_e11"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 512, base_mwh = 103, mid_lim = 181, std_px = 16, peak_px = 30, floor_usd = 918, ceil_usd = 8917.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e00"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 231, deck_cap = 29, box_kg = 32, hull_kg = 223, rate_kg = 7, port_fee = 464, rebate_pct = 22.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e01"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 203, deck_cap = 15, box_kg = 20, hull_kg = 210, rate_kg = 8, port_fee = 257, rebate_pct = 15.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e02"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 835, base_mwh = 87, mid_lim = 372, std_px = 20, peak_px = 44, floor_usd = 541, ceil_usd = 25728.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e03"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 327, drain_div = 10, inflow_l = 86, lo_vol = 218, hi_vol = 545, shifts = 8, unit_fee = 4.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e04"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 355, drain_div = 5, inflow_l = 44, lo_vol = 133, hi_vol = 423, shifts = 6, unit_fee = 6.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e05"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 424, vent_k = 60, add_k = 47, min_k = 169, max_k = 528, epochs = 7, levy_pct = 19.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e06"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 810, base_mwh = 98, mid_lim = 350, std_px = 17, peak_px = 31, floor_usd = 371, ceil_usd = 16712.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e07"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 8,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 457, vent_k = 66, add_k = 64, min_k = 244, max_k = 494, epochs = 5, levy_pct = 23.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e08"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 9,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 252, drain_div = 4, inflow_l = 109, lo_vol = 110, hi_vol = 378, shifts = 4, unit_fee = 15.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e09"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 10,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 486, deck_cap = 27, box_kg = 18, hull_kg = 170, rate_kg = 3, port_fee = 242, rebate_pct = 18.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e10"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 11,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 248, vent_k = 57, add_k = 61, min_k = 187, max_k = 418, epochs = 6, levy_pct = 20.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c2_e11"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 361, drain_div = 9, inflow_l = 76, lo_vol = 238, hi_vol = 617, shifts = 6, unit_fee = 4.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e00"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 572, deck_cap = 21, box_kg = 31, hull_kg = 246, rate_kg = 3, port_fee = 425, rebate_pct = 20.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e01"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 213, vent_k = 62, add_k = 76, min_k = 175, max_k = 523, epochs = 6, levy_pct = 19.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e02"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 249, vent_k = 31, add_k = 53, min_k = 170, max_k = 407, epochs = 11, levy_pct = 23.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e03"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 724, base_mwh = 96, mid_lim = 399, std_px = 14, peak_px = 33, floor_usd = 449, ceil_usd = 14413.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e04"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 942, base_mwh = 83, mid_lim = 379, std_px = 10, peak_px = 34, floor_usd = 499, ceil_usd = 20947.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e05"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 310, drain_div = 4, inflow_l = 95, lo_vol = 215, hi_vol = 518, shifts = 4, unit_fee = 9.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e06"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 531, deck_cap = 32, box_kg = 25, hull_kg = 284, rate_kg = 6, port_fee = 381, rebate_pct = 11.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e07"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 8,
+      "expected": {},
+      "prompt": "Compute port container freight tariff after dock rebate (exact integer).\nGiven integer inputs: boxes, deck_cap, box_kg, hull_kg, rate_kg, port_fee, rebate_pct.\nRule: Compute decks = (boxes + deck_cap - 1) / deck_cap (ceiling integer division). Compute total_kg = boxes * box_kg + decks * hull_kg. Compute gross = total_kg * rate_kg + decks * port_fee. Return gross - (gross * rebate_pct) / 100.\nPublic check 1: boxes = 13, deck_cap = 5, box_kg = 4, hull_kg = 12, rate_kg = 2, port_fee = 18, rebate_pct = 10 => 207\nPublic check 2: boxes = 10, deck_cap = 5, box_kg = 6, hull_kg = 10, rate_kg = 3, port_fee = 20, rebate_pct = 15 => 238\nTarget query: boxes = 697, deck_cap = 30, box_kg = 30, hull_kg = 234, rate_kg = 8, port_fee = 429, rebate_pct = 19.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e08"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 9,
+      "expected": {},
+      "prompt": "Compute bounded two-tier substation power load bill (exact integer).\nGiven integer inputs: mwh, base_mwh, mid_lim, std_px, peak_px, floor_usd, ceil_usd.\nRule: Compute net_mwh = (if mwh > base_mwh { mwh - base_mwh } else { 0 }). Compute p1 = min(net_mwh, mid_lim) * std_px and p2 = (if net_mwh > mid_lim { net_mwh - mid_lim } else { 0 }) * peak_px. Let raw = p1 + p2. Return min(max(raw, floor_usd), ceil_usd).\nPublic check 1: mwh = 120, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 1400\nPublic check 2: mwh = 12, base_mwh = 20, mid_lim = 60, std_px = 10, peak_px = 20, floor_usd = 200, ceil_usd = 1500 => 200\nTarget query: mwh = 857, base_mwh = 94, mid_lim = 320, std_px = 14, peak_px = 33, floor_usd = 484, ceil_usd = 18730.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e09"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 10,
+      "expected": {},
+      "prompt": "Simulate bounded thermal vault temperature schedule with post-cycle levy (exact integer).\nGiven integer inputs: core_k, vent_k, add_k, min_k, max_k, epochs, levy_pct.\nRule: Start cur = core_k. Repeat epochs times: update cur = min(max(cur - vent_k + add_k, min_k), max_k). After the loop, return cur + (cur * levy_pct) / 100.\nPublic check 1: core_k = 100, vent_k = 30, add_k = 10, min_k = 50, max_k = 150, epochs = 4, levy_pct = 10 => 55\nPublic check 2: core_k = 120, vent_k = 10, add_k = 40, min_k = 60, max_k = 160, epochs = 3, levy_pct = 20 => 192\nTarget query: core_k = 359, vent_k = 39, add_k = 76, min_k = 169, max_k = 533, epochs = 11, levy_pct = 23.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e10"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 11,
+      "expected": {},
+      "prompt": "Simulate bounded reservoir volume decay ledger with final unit fee (exact integer).\nGiven integer inputs: vol_l, drain_div, inflow_l, lo_vol, hi_vol, shifts, unit_fee.\nRule: Start cur = vol_l. Repeat shifts times: update cur = min(max(cur - cur / drain_div + inflow_l, lo_vol), hi_vol). After the loop, return cur * unit_fee.\nPublic check 1: vol_l = 200, drain_div = 5, inflow_l = 30, lo_vol = 80, hi_vol = 300, shifts = 4, unit_fee = 3 => 513\nPublic check 2: vol_l = 120, drain_div = 4, inflow_l = 80, lo_vol = 90, hi_vol = 260, shifts = 3, unit_fee = 5 => 1180\nTarget query: vol_l = 235, drain_div = 4, inflow_l = 68, lo_vol = 116, hi_vol = 513, shifts = 9, unit_fee = 15.\nReturn the exact integer answer for the target query.",
+      "task_id": "r1_egglog_v1_c3_e11"
+    }
+  ],
+  "total_episodes": 48
+}

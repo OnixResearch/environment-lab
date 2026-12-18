@@ -1,0 +1,64 @@
+{
+  "acceptance_contract": {
+    "contract_id": "web-observation-content-contract-v1",
+    "predicate": "exact page/html/manifest SHA-256 binding, 2-run byte-identity verified before comparison, fixed named tokenizer (envlab-wordpunct-v1) size reporting, 100% required-fact recall, 100% unique emitted-ID actionable addressability, 0 forbidden-content false inclusions, capture build/launch/unavailable failures preserved in 8-state taxonomy",
+    "trust_boundary": "pure_same_process",
+    "untrusted_producer_claims": [
+      "capture.producer_claimed_complete",
+      "unverified_flashbrowse_x_and_readme_token_claims"
+    ],
+    "version": 1
+  },
+  "attempt_id": "web-observation-format-comparison-v1",
+  "candidate_id": "raw-html-vs-cdp-axtree-vs-flashbrowse-axtree",
+  "checker_id": "web-observation-content-checker-v1",
+  "consumer_revision": {
+    "artifact_sha256": "a311e5eda1b781eab0b4e6948676ffcbb959b8461a69b1e7e751459e81decf5c",
+    "commit": "pkg-v0.1.0",
+    "repo": "OnixResearch/environment-lab"
+  },
+  "effective_limits": {
+    "budget": 18,
+    "max_depth": 16,
+    "max_events": 4096,
+    "max_payload_bytes": 1048576,
+    "timeout_ms": 10000
+  },
+  "environment_id": "web-observation-contract-harness-v1",
+  "input_sha256": "267622b1892d8486558ee483eef87bf692e490eaec887e2f3eaf080b07c0dbf5",
+  "observation_action_schema": {
+    "action_surface": [
+      "emitted_action_id_addressing_model_free_only"
+    ],
+    "hidden_from_agent": [
+      "hand_written_page_manifest_required_facts",
+      "hand_written_page_manifest_required_actionables",
+      "hand_written_page_manifest_forbidden_contents"
+    ],
+    "schema_id": "web-page-observation-obs-act.v1",
+    "visible_observations": [
+      "raw_html_document",
+      "cdp_full_accessibility_tree_json",
+      "flashbrowse_compressed_axtree_text"
+    ]
+  },
+  "outcome_counts": {
+    "accepted": 12,
+    "cancelled": 1,
+    "failed": 2,
+    "invalid": 2,
+    "planned": 36,
+    "rejected": 16,
+    "timed_out": 1,
+    "unknown": 1,
+    "unverified": 1
+  },
+  "producer_revision": {
+    "artifact_sha256": null,
+    "commit": "c5f1d4d2e1adf33d10ace647e76e3aba85d4e113",
+    "repo": "nhrbuilds/flashbrowse"
+  },
+  "schema_version": "environment-lab.receipt.v2",
+  "task_generation": 1,
+  "task_id": "web-observation-corpus-v1"
+}

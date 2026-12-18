@@ -1,0 +1,13 @@
+{
+  "aggregate_verdict_sha256": "652c1ccc1b7b00b6e9e16ac32cb81ca68f7362ff763918ff3da811fba50e1176",
+  "attempt_id": "wave-z7-blind-latent-lockbox-v1",
+  "consumed_at": "2026-11-28T21:10:36Z",
+  "decision": "ADVANCE_BLIND_LOCKBOX",
+  "eval_suite_sha256": "faf1c5265c015c89e59123c7c67def12ffe487ab55a2f816de6cf1cd6da61ef0",
+  "lockbox_id": "envlab-latent-multihop-lockbox-v1",
+  "public_tasks_sha256": "4cf38a8541a1c2a7a66ca8d31b9014c5e27709be53f219c896bef9a605b87d13",
+  "schema_version": "environment-lab.latent-multihop-receipt.v1",
+  "sealed_contracts_sha256": "c27fda4c4bc90aaef45fe4389f9ca905e4b471a19bfbfeb1761ba05861a35ccb",
+  "submission_sha256": "8c4ae61898ab5523848f3efb1239045c28aeb3afee099d6c909131e24025f1bb",
+  "text_fewshot_verdict": "FEWSHOT_TEXT_HIGHER_ACCURACY"
+}

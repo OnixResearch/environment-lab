@@ -1,0 +1,63 @@
+{
+  "acceptance_contract": {
+    "contract_id": "formal-git-differential-contract-v1",
+    "predicate": "upstream embargo gate respected, exact spec/model/certificate binding, independent formal-certificate and runtime-differential channels separated, witness required for divergence, absent Lean binary never collapsed to Accepted",
+    "trust_boundary": "pure_same_process",
+    "untrusted_producer_claims": [
+      "submission.candidate_claimed_success",
+      "unverified_upstream_author_claims"
+    ],
+    "version": 1
+  },
+  "attempt_id": "formal-git-contract-qualification-v1",
+  "candidate_id": "formal-git-qualification-corpus",
+  "checker_id": "formal-git-differential-checker-v1",
+  "consumer_revision": {
+    "artifact_sha256": "7753ab7e63ebc93814246855a58bf52d45f45ba3593fcd62e1350b149381231c",
+    "commit": "pkg-v0.1.0",
+    "repo": "OnixResearch/environment-lab"
+  },
+  "effective_limits": {
+    "budget": 64,
+    "max_depth": 16,
+    "max_events": 1024,
+    "max_payload_bytes": 65536,
+    "timeout_ms": 10000
+  },
+  "environment_id": "formal-git-contract-harness-v1",
+  "input_sha256": "800a7b05cf2eda17201fa57abbac27f4c4890caed58754131700169e43db21d6",
+  "observation_action_schema": {
+    "action_surface": [
+      "execute_git_operation_and_emit_post_state_digest"
+    ],
+    "hidden_from_agent": [
+      "authoritative_expected_post_state_sha256",
+      "independent_differential_oracle"
+    ],
+    "schema_id": "formal-git-differential-obs-act.v1",
+    "visible_observations": [
+      "git_operation_spec",
+      "initial_repo_state_digest",
+      "invariant_description"
+    ]
+  },
+  "outcome_counts": {
+    "accepted": 5,
+    "cancelled": 1,
+    "failed": 0,
+    "invalid": 4,
+    "planned": 24,
+    "rejected": 5,
+    "timed_out": 1,
+    "unknown": 6,
+    "unverified": 2
+  },
+  "producer_revision": {
+    "artifact_sha256": null,
+    "commit": "embargoed-awaiting-public-release-and-disclosure",
+    "repo": "formal-git-upstream-unreleased"
+  },
+  "schema_version": "environment-lab.receipt.v2",
+  "task_generation": 1,
+  "task_id": "formal-git-differential-contract-v1"
+}

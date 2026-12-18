@@ -1,0 +1,234 @@
+{
+  "cohort_count": 4,
+  "episodes_per_cohort": 8,
+  "lockbox_id": "envlab-zero-chk-sym-lockbox-v5",
+  "public_checks_per_prompt": 0,
+  "schema_version": "environment-lab.zero-chk-sym-public-tasks.v1",
+  "tasks": [
+    {
+      "cohort_index": 0,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer deepsea desalination dispatch score using exact integer division.\nGiven integer inputs: brine0, demand0, steps, low_res, peak_res, intake_base, rate_k, fault_fee, tank_max.\nRule:\nStart with res = brine0, dm = demand0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- feed = intake_base + (i % 4) * 11\n- If res >= peak_res and feed >= dm:\n  - surplus = feed - dm\n  - res = min(tank_max, res + surplus / 4)\n  - pen = max(0, pen - surplus / 3)\n- Else if res < low_res or dm > feed + res:\n  - gap = max(0, dm - feed)\n  - pen = pen + (gap * rate_k) / 9 + fault_fee\n  - res = min(tank_max, res + low_res / 2 + 4)\n- Else:\n  - If feed >= dm:\n    - res = min(tank_max, res + feed - dm)\n    - pen = max(0, pen - (feed - dm) / 5)\n  - Else:\n    - pull = min(res, dm - feed)\n    - res = res - pull\n    - pen = pen + ((dm - feed - pull) * rate_k) / 9\n- dm = max(14, dm + (res % 12) - 5)\nAfter all steps finish:\n- If res >= low_res and pen <= fault_fee * 2: return res * 2 + fault_fee * 3 - min(res, pen / 2).\n- Else if res < low_res and pen > fault_fee * 2: return res + pen / 2 + low_res.\n- Else: return res + tank_max / 5 + pen / 4.\nTarget query: brine0 = 412, demand0 = 185, steps = 7, low_res = 138, peak_res = 417, intake_base = 228, rate_k = 32, fault_fee = 61, tank_max = 833.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c0_e00"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer rail freight allocator score using exact integer division.\nGiven integer inputs: engines0, cars0, steps, rail_cap, shift_add, min_eng, spill_lim, wait_wt, bonus.\nRule:\nStart with eng = engines0, crs = cars0, and moved = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 13 + crs) % 21 + 11\n- eng = min(rail_cap, eng + shift_add)\n- crs = crs + arr\n- If eng >= min_eng and not (crs < min_eng):\n  - haul = min(eng, min(crs, rail_cap / 3))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\n- Else if crs > spill_lim or eng == 0:\n  - divert = crs / 4 + 5\n  - crs = max(0, crs - divert)\n- Else:\n  - haul = min(eng, min(crs, shift_add / 2))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\nAfter all steps finish:\n- If crs <= spill_lim and moved >= rail_cap: return moved + eng * 2 + bonus.\n- Else if crs > spill_lim or moved == 0: return moved + (crs * wait_wt) / 10 + eng / 2.\n- Else: return moved + eng / 3 + bonus / 2.\nTarget query: engines0 = 162, cars0 = 155, steps = 12, rail_cap = 557, shift_add = 46, min_eng = 109, spill_lim = 280, wait_wt = 15, bonus = 110.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c0_e01"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer solar kiln thermal bank score using exact integer division.\nGiven integer inputs: bank0, load0, steps, floor_b, rail_b, flux_in, unit_pen, trip_fee, cap_b.\nRule:\nStart with bk = bank0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- heat = flux_in + (i % 5) * 8\n- If bk >= rail_b and heat >= ld:\n  - margin = heat - ld\n  - bk = min(cap_b, bk + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if bk < floor_b or ld > heat + bk:\n  - deficit = max(0, ld - heat)\n  - cost = cost + (deficit * unit_pen) / 8 + trip_fee\n  - bk = min(cap_b, bk + floor_b / 3 + 7)\n- Else:\n  - If heat >= ld:\n    - bk = min(cap_b, bk + heat - ld)\n    - cost = max(0, cost - (heat - ld) / 6)\n  - Else:\n    - draw = min(bk, ld - heat)\n    - bk = bk - draw\n    - cost = cost + ((ld - heat - draw) * unit_pen) / 8\n- ld = max(16, ld + (bk % 10) - 4)\nAfter all steps finish:\n- If bk >= floor_b and cost <= trip_fee * 3: return bk * 2 + trip_fee * 2 - min(bk, cost / 2).\n- Else if bk < floor_b and cost > trip_fee * 3: return bk + cost / 3 + floor_b.\n- Else: return bk + cap_b / 4 + cost / 5.\nTarget query: bank0 = 201, load0 = 340, steps = 7, floor_b = 88, rail_b = 281, flux_in = 201, unit_pen = 28, trip_fee = 89, cap_b = 638.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c0_e02"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer plasma coil stabilizer score using exact integer division.\nGiven integer inputs: charge0, plasma0, steps, min_chg, pulse_cap, inject, cycle_mod, ring_lim.\nRule:\nStart with ch = charge0, pl = plasma0, locked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pl = min(ring_lim * 3, pl + inject + (i % 6) * 4)\n- phase = (i + ch) % cycle_mod\n- If (phase == 0 or streak >= 2) and ch >= min_chg:\n  - tx = min(pl, pulse_cap + streak * 6)\n  - pl = pl - tx\n  - locked = locked + tx\n  - ch = max(0, ch - min_chg / 2 - 5)\n  - streak = streak + 1\n- Else if ch < min_chg and not (pl == 0):\n  - ch = min(ring_lim, ch + min_chg + 8)\n  - drip = min(pl, pulse_cap / 4)\n  - pl = pl - drip\n  - locked = locked + drip\n  - streak = 0\n- Else:\n  - ch = min(ring_lim, ch + min_chg / 3 + 4)\n  - streak = 0\nAfter all steps finish:\n- If ch >= min_chg and pl <= pulse_cap: return locked * 2 + ch + streak * 8.\n- Else if locked >= ring_lim or streak >= 2: return locked + ch / 3 + pl / 4.\n- Else: return locked + ch + pl / 5.\nTarget query: charge0 = 127, plasma0 = 376, steps = 12, min_chg = 107, pulse_cap = 126, inject = 100, cycle_mod = 3, ring_lim = 478.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c0_e03"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer rail freight allocator score using exact integer division.\nGiven integer inputs: engines0, cars0, steps, rail_cap, shift_add, min_eng, spill_lim, wait_wt, bonus.\nRule:\nStart with eng = engines0, crs = cars0, and moved = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 13 + crs) % 21 + 11\n- eng = min(rail_cap, eng + shift_add)\n- crs = crs + arr\n- If eng >= min_eng and not (crs < min_eng):\n  - haul = min(eng, min(crs, rail_cap / 3))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\n- Else if crs > spill_lim or eng == 0:\n  - divert = crs / 4 + 5\n  - crs = max(0, crs - divert)\n- Else:\n  - haul = min(eng, min(crs, shift_add / 2))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\nAfter all steps finish:\n- If crs <= spill_lim and moved >= rail_cap: return moved + eng * 2 + bonus.\n- Else if crs > spill_lim or moved == 0: return moved + (crs * wait_wt) / 10 + eng / 2.\n- Else: return moved + eng / 3 + bonus / 2.\nTarget query: engines0 = 88, cars0 = 247, steps = 11, rail_cap = 421, shift_add = 112, min_eng = 107, spill_lim = 537, wait_wt = 15, bonus = 140.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c0_e04"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer solar kiln thermal bank score using exact integer division.\nGiven integer inputs: bank0, load0, steps, floor_b, rail_b, flux_in, unit_pen, trip_fee, cap_b.\nRule:\nStart with bk = bank0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- heat = flux_in + (i % 5) * 8\n- If bk >= rail_b and heat >= ld:\n  - margin = heat - ld\n  - bk = min(cap_b, bk + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if bk < floor_b or ld > heat + bk:\n  - deficit = max(0, ld - heat)\n  - cost = cost + (deficit * unit_pen) / 8 + trip_fee\n  - bk = min(cap_b, bk + floor_b / 3 + 7)\n- Else:\n  - If heat >= ld:\n    - bk = min(cap_b, bk + heat - ld)\n    - cost = max(0, cost - (heat - ld) / 6)\n  - Else:\n    - draw = min(bk, ld - heat)\n    - bk = bk - draw\n    - cost = cost + ((ld - heat - draw) * unit_pen) / 8\n- ld = max(16, ld + (bk % 10) - 4)\nAfter all steps finish:\n- If bk >= floor_b and cost <= trip_fee * 3: return bk * 2 + trip_fee * 2 - min(bk, cost / 2).\n- Else if bk < floor_b and cost > trip_fee * 3: return bk + cost / 3 + floor_b.\n- Else: return bk + cap_b / 4 + cost / 5.\nTarget query: bank0 = 354, load0 = 151, steps = 9, floor_b = 181, rail_b = 428, flux_in = 245, unit_pen = 24, trip_fee = 37, cap_b = 697.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c0_e05"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer plasma coil stabilizer score using exact integer division.\nGiven integer inputs: charge0, plasma0, steps, min_chg, pulse_cap, inject, cycle_mod, ring_lim.\nRule:\nStart with ch = charge0, pl = plasma0, locked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pl = min(ring_lim * 3, pl + inject + (i % 6) * 4)\n- phase = (i + ch) % cycle_mod\n- If (phase == 0 or streak >= 2) and ch >= min_chg:\n  - tx = min(pl, pulse_cap + streak * 6)\n  - pl = pl - tx\n  - locked = locked + tx\n  - ch = max(0, ch - min_chg / 2 - 5)\n  - streak = streak + 1\n- Else if ch < min_chg and not (pl == 0):\n  - ch = min(ring_lim, ch + min_chg + 8)\n  - drip = min(pl, pulse_cap / 4)\n  - pl = pl - drip\n  - locked = locked + drip\n  - streak = 0\n- Else:\n  - ch = min(ring_lim, ch + min_chg / 3 + 4)\n  - streak = 0\nAfter all steps finish:\n- If ch >= min_chg and pl <= pulse_cap: return locked * 2 + ch + streak * 8.\n- Else if locked >= ring_lim or streak >= 2: return locked + ch / 3 + pl / 4.\n- Else: return locked + ch + pl / 5.\nTarget query: charge0 = 89, plasma0 = 426, steps = 11, min_chg = 115, pulse_cap = 96, inject = 49, cycle_mod = 6, ring_lim = 477.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c0_e06"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer deepsea desalination dispatch score using exact integer division.\nGiven integer inputs: brine0, demand0, steps, low_res, peak_res, intake_base, rate_k, fault_fee, tank_max.\nRule:\nStart with res = brine0, dm = demand0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- feed = intake_base + (i % 4) * 11\n- If res >= peak_res and feed >= dm:\n  - surplus = feed - dm\n  - res = min(tank_max, res + surplus / 4)\n  - pen = max(0, pen - surplus / 3)\n- Else if res < low_res or dm > feed + res:\n  - gap = max(0, dm - feed)\n  - pen = pen + (gap * rate_k) / 9 + fault_fee\n  - res = min(tank_max, res + low_res / 2 + 4)\n- Else:\n  - If feed >= dm:\n    - res = min(tank_max, res + feed - dm)\n    - pen = max(0, pen - (feed - dm) / 5)\n  - Else:\n    - pull = min(res, dm - feed)\n    - res = res - pull\n    - pen = pen + ((dm - feed - pull) * rate_k) / 9\n- dm = max(14, dm + (res % 12) - 5)\nAfter all steps finish:\n- If res >= low_res and pen <= fault_fee * 2: return res * 2 + fault_fee * 3 - min(res, pen / 2).\n- Else if res < low_res and pen > fault_fee * 2: return res + pen / 2 + low_res.\n- Else: return res + tank_max / 5 + pen / 4.\nTarget query: brine0 = 447, demand0 = 263, steps = 9, low_res = 176, peak_res = 356, intake_base = 110, rate_k = 33, fault_fee = 73, tank_max = 545.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c0_e07"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer plasma coil stabilizer score using exact integer division.\nGiven integer inputs: charge0, plasma0, steps, min_chg, pulse_cap, inject, cycle_mod, ring_lim.\nRule:\nStart with ch = charge0, pl = plasma0, locked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pl = min(ring_lim * 3, pl + inject + (i % 6) * 4)\n- phase = (i + ch) % cycle_mod\n- If (phase == 0 or streak >= 2) and ch >= min_chg:\n  - tx = min(pl, pulse_cap + streak * 6)\n  - pl = pl - tx\n  - locked = locked + tx\n  - ch = max(0, ch - min_chg / 2 - 5)\n  - streak = streak + 1\n- Else if ch < min_chg and not (pl == 0):\n  - ch = min(ring_lim, ch + min_chg + 8)\n  - drip = min(pl, pulse_cap / 4)\n  - pl = pl - drip\n  - locked = locked + drip\n  - streak = 0\n- Else:\n  - ch = min(ring_lim, ch + min_chg / 3 + 4)\n  - streak = 0\nAfter all steps finish:\n- If ch >= min_chg and pl <= pulse_cap: return locked * 2 + ch + streak * 8.\n- Else if locked >= ring_lim or streak >= 2: return locked + ch / 3 + pl / 4.\n- Else: return locked + ch + pl / 5.\nTarget query: charge0 = 273, plasma0 = 147, steps = 9, min_chg = 105, pulse_cap = 82, inject = 76, cycle_mod = 7, ring_lim = 325.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c1_e00"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer solar kiln thermal bank score using exact integer division.\nGiven integer inputs: bank0, load0, steps, floor_b, rail_b, flux_in, unit_pen, trip_fee, cap_b.\nRule:\nStart with bk = bank0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- heat = flux_in + (i % 5) * 8\n- If bk >= rail_b and heat >= ld:\n  - margin = heat - ld\n  - bk = min(cap_b, bk + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if bk < floor_b or ld > heat + bk:\n  - deficit = max(0, ld - heat)\n  - cost = cost + (deficit * unit_pen) / 8 + trip_fee\n  - bk = min(cap_b, bk + floor_b / 3 + 7)\n- Else:\n  - If heat >= ld:\n    - bk = min(cap_b, bk + heat - ld)\n    - cost = max(0, cost - (heat - ld) / 6)\n  - Else:\n    - draw = min(bk, ld - heat)\n    - bk = bk - draw\n    - cost = cost + ((ld - heat - draw) * unit_pen) / 8\n- ld = max(16, ld + (bk % 10) - 4)\nAfter all steps finish:\n- If bk >= floor_b and cost <= trip_fee * 3: return bk * 2 + trip_fee * 2 - min(bk, cost / 2).\n- Else if bk < floor_b and cost > trip_fee * 3: return bk + cost / 3 + floor_b.\n- Else: return bk + cap_b / 4 + cost / 5.\nTarget query: bank0 = 266, load0 = 195, steps = 8, floor_b = 120, rail_b = 344, flux_in = 217, unit_pen = 26, trip_fee = 46, cap_b = 769.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c1_e01"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer rail freight allocator score using exact integer division.\nGiven integer inputs: engines0, cars0, steps, rail_cap, shift_add, min_eng, spill_lim, wait_wt, bonus.\nRule:\nStart with eng = engines0, crs = cars0, and moved = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 13 + crs) % 21 + 11\n- eng = min(rail_cap, eng + shift_add)\n- crs = crs + arr\n- If eng >= min_eng and not (crs < min_eng):\n  - haul = min(eng, min(crs, rail_cap / 3))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\n- Else if crs > spill_lim or eng == 0:\n  - divert = crs / 4 + 5\n  - crs = max(0, crs - divert)\n- Else:\n  - haul = min(eng, min(crs, shift_add / 2))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\nAfter all steps finish:\n- If crs <= spill_lim and moved >= rail_cap: return moved + eng * 2 + bonus.\n- Else if crs > spill_lim or moved == 0: return moved + (crs * wait_wt) / 10 + eng / 2.\n- Else: return moved + eng / 3 + bonus / 2.\nTarget query: engines0 = 76, cars0 = 144, steps = 11, rail_cap = 474, shift_add = 62, min_eng = 128, spill_lim = 443, wait_wt = 20, bonus = 82.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c1_e02"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer solar kiln thermal bank score using exact integer division.\nGiven integer inputs: bank0, load0, steps, floor_b, rail_b, flux_in, unit_pen, trip_fee, cap_b.\nRule:\nStart with bk = bank0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- heat = flux_in + (i % 5) * 8\n- If bk >= rail_b and heat >= ld:\n  - margin = heat - ld\n  - bk = min(cap_b, bk + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if bk < floor_b or ld > heat + bk:\n  - deficit = max(0, ld - heat)\n  - cost = cost + (deficit * unit_pen) / 8 + trip_fee\n  - bk = min(cap_b, bk + floor_b / 3 + 7)\n- Else:\n  - If heat >= ld:\n    - bk = min(cap_b, bk + heat - ld)\n    - cost = max(0, cost - (heat - ld) / 6)\n  - Else:\n    - draw = min(bk, ld - heat)\n    - bk = bk - draw\n    - cost = cost + ((ld - heat - draw) * unit_pen) / 8\n- ld = max(16, ld + (bk % 10) - 4)\nAfter all steps finish:\n- If bk >= floor_b and cost <= trip_fee * 3: return bk * 2 + trip_fee * 2 - min(bk, cost / 2).\n- Else if bk < floor_b and cost > trip_fee * 3: return bk + cost / 3 + floor_b.\n- Else: return bk + cap_b / 4 + cost / 5.\nTarget query: bank0 = 265, load0 = 197, steps = 9, floor_b = 154, rail_b = 414, flux_in = 110, unit_pen = 29, trip_fee = 76, cap_b = 766.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c1_e03"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer plasma coil stabilizer score using exact integer division.\nGiven integer inputs: charge0, plasma0, steps, min_chg, pulse_cap, inject, cycle_mod, ring_lim.\nRule:\nStart with ch = charge0, pl = plasma0, locked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pl = min(ring_lim * 3, pl + inject + (i % 6) * 4)\n- phase = (i + ch) % cycle_mod\n- If (phase == 0 or streak >= 2) and ch >= min_chg:\n  - tx = min(pl, pulse_cap + streak * 6)\n  - pl = pl - tx\n  - locked = locked + tx\n  - ch = max(0, ch - min_chg / 2 - 5)\n  - streak = streak + 1\n- Else if ch < min_chg and not (pl == 0):\n  - ch = min(ring_lim, ch + min_chg + 8)\n  - drip = min(pl, pulse_cap / 4)\n  - pl = pl - drip\n  - locked = locked + drip\n  - streak = 0\n- Else:\n  - ch = min(ring_lim, ch + min_chg / 3 + 4)\n  - streak = 0\nAfter all steps finish:\n- If ch >= min_chg and pl <= pulse_cap: return locked * 2 + ch + streak * 8.\n- Else if locked >= ring_lim or streak >= 2: return locked + ch / 3 + pl / 4.\n- Else: return locked + ch + pl / 5.\nTarget query: charge0 = 101, plasma0 = 452, steps = 11, min_chg = 73, pulse_cap = 87, inject = 63, cycle_mod = 5, ring_lim = 457.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c1_e04"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer deepsea desalination dispatch score using exact integer division.\nGiven integer inputs: brine0, demand0, steps, low_res, peak_res, intake_base, rate_k, fault_fee, tank_max.\nRule:\nStart with res = brine0, dm = demand0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- feed = intake_base + (i % 4) * 11\n- If res >= peak_res and feed >= dm:\n  - surplus = feed - dm\n  - res = min(tank_max, res + surplus / 4)\n  - pen = max(0, pen - surplus / 3)\n- Else if res < low_res or dm > feed + res:\n  - gap = max(0, dm - feed)\n  - pen = pen + (gap * rate_k) / 9 + fault_fee\n  - res = min(tank_max, res + low_res / 2 + 4)\n- Else:\n  - If feed >= dm:\n    - res = min(tank_max, res + feed - dm)\n    - pen = max(0, pen - (feed - dm) / 5)\n  - Else:\n    - pull = min(res, dm - feed)\n    - res = res - pull\n    - pen = pen + ((dm - feed - pull) * rate_k) / 9\n- dm = max(14, dm + (res % 12) - 5)\nAfter all steps finish:\n- If res >= low_res and pen <= fault_fee * 2: return res * 2 + fault_fee * 3 - min(res, pen / 2).\n- Else if res < low_res and pen > fault_fee * 2: return res + pen / 2 + low_res.\n- Else: return res + tank_max / 5 + pen / 4.\nTarget query: brine0 = 381, demand0 = 188, steps = 9, low_res = 148, peak_res = 422, intake_base = 189, rate_k = 25, fault_fee = 35, tank_max = 813.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c1_e05"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer deepsea desalination dispatch score using exact integer division.\nGiven integer inputs: brine0, demand0, steps, low_res, peak_res, intake_base, rate_k, fault_fee, tank_max.\nRule:\nStart with res = brine0, dm = demand0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- feed = intake_base + (i % 4) * 11\n- If res >= peak_res and feed >= dm:\n  - surplus = feed - dm\n  - res = min(tank_max, res + surplus / 4)\n  - pen = max(0, pen - surplus / 3)\n- Else if res < low_res or dm > feed + res:\n  - gap = max(0, dm - feed)\n  - pen = pen + (gap * rate_k) / 9 + fault_fee\n  - res = min(tank_max, res + low_res / 2 + 4)\n- Else:\n  - If feed >= dm:\n    - res = min(tank_max, res + feed - dm)\n    - pen = max(0, pen - (feed - dm) / 5)\n  - Else:\n    - pull = min(res, dm - feed)\n    - res = res - pull\n    - pen = pen + ((dm - feed - pull) * rate_k) / 9\n- dm = max(14, dm + (res % 12) - 5)\nAfter all steps finish:\n- If res >= low_res and pen <= fault_fee * 2: return res * 2 + fault_fee * 3 - min(res, pen / 2).\n- Else if res < low_res and pen > fault_fee * 2: return res + pen / 2 + low_res.\n- Else: return res + tank_max / 5 + pen / 4.\nTarget query: brine0 = 268, demand0 = 208, steps = 9, low_res = 178, peak_res = 354, intake_base = 271, rate_k = 21, fault_fee = 39, tank_max = 650.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c1_e06"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer rail freight allocator score using exact integer division.\nGiven integer inputs: engines0, cars0, steps, rail_cap, shift_add, min_eng, spill_lim, wait_wt, bonus.\nRule:\nStart with eng = engines0, crs = cars0, and moved = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 13 + crs) % 21 + 11\n- eng = min(rail_cap, eng + shift_add)\n- crs = crs + arr\n- If eng >= min_eng and not (crs < min_eng):\n  - haul = min(eng, min(crs, rail_cap / 3))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\n- Else if crs > spill_lim or eng == 0:\n  - divert = crs / 4 + 5\n  - crs = max(0, crs - divert)\n- Else:\n  - haul = min(eng, min(crs, shift_add / 2))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\nAfter all steps finish:\n- If crs <= spill_lim and moved >= rail_cap: return moved + eng * 2 + bonus.\n- Else if crs > spill_lim or moved == 0: return moved + (crs * wait_wt) / 10 + eng / 2.\n- Else: return moved + eng / 3 + bonus / 2.\nTarget query: engines0 = 223, cars0 = 344, steps = 10, rail_cap = 282, shift_add = 68, min_eng = 78, spill_lim = 455, wait_wt = 18, bonus = 88.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c1_e07"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer rail freight allocator score using exact integer division.\nGiven integer inputs: engines0, cars0, steps, rail_cap, shift_add, min_eng, spill_lim, wait_wt, bonus.\nRule:\nStart with eng = engines0, crs = cars0, and moved = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 13 + crs) % 21 + 11\n- eng = min(rail_cap, eng + shift_add)\n- crs = crs + arr\n- If eng >= min_eng and not (crs < min_eng):\n  - haul = min(eng, min(crs, rail_cap / 3))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\n- Else if crs > spill_lim or eng == 0:\n  - divert = crs / 4 + 5\n  - crs = max(0, crs - divert)\n- Else:\n  - haul = min(eng, min(crs, shift_add / 2))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\nAfter all steps finish:\n- If crs <= spill_lim and moved >= rail_cap: return moved + eng * 2 + bonus.\n- Else if crs > spill_lim or moved == 0: return moved + (crs * wait_wt) / 10 + eng / 2.\n- Else: return moved + eng / 3 + bonus / 2.\nTarget query: engines0 = 145, cars0 = 179, steps = 9, rail_cap = 536, shift_add = 82, min_eng = 131, spill_lim = 361, wait_wt = 18, bonus = 66.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c2_e00"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer solar kiln thermal bank score using exact integer division.\nGiven integer inputs: bank0, load0, steps, floor_b, rail_b, flux_in, unit_pen, trip_fee, cap_b.\nRule:\nStart with bk = bank0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- heat = flux_in + (i % 5) * 8\n- If bk >= rail_b and heat >= ld:\n  - margin = heat - ld\n  - bk = min(cap_b, bk + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if bk < floor_b or ld > heat + bk:\n  - deficit = max(0, ld - heat)\n  - cost = cost + (deficit * unit_pen) / 8 + trip_fee\n  - bk = min(cap_b, bk + floor_b / 3 + 7)\n- Else:\n  - If heat >= ld:\n    - bk = min(cap_b, bk + heat - ld)\n    - cost = max(0, cost - (heat - ld) / 6)\n  - Else:\n    - draw = min(bk, ld - heat)\n    - bk = bk - draw\n    - cost = cost + ((ld - heat - draw) * unit_pen) / 8\n- ld = max(16, ld + (bk % 10) - 4)\nAfter all steps finish:\n- If bk >= floor_b and cost <= trip_fee * 3: return bk * 2 + trip_fee * 2 - min(bk, cost / 2).\n- Else if bk < floor_b and cost > trip_fee * 3: return bk + cost / 3 + floor_b.\n- Else: return bk + cap_b / 4 + cost / 5.\nTarget query: bank0 = 356, load0 = 276, steps = 7, floor_b = 189, rail_b = 539, flux_in = 199, unit_pen = 14, trip_fee = 38, cap_b = 957.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c2_e01"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer rail freight allocator score using exact integer division.\nGiven integer inputs: engines0, cars0, steps, rail_cap, shift_add, min_eng, spill_lim, wait_wt, bonus.\nRule:\nStart with eng = engines0, crs = cars0, and moved = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 13 + crs) % 21 + 11\n- eng = min(rail_cap, eng + shift_add)\n- crs = crs + arr\n- If eng >= min_eng and not (crs < min_eng):\n  - haul = min(eng, min(crs, rail_cap / 3))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\n- Else if crs > spill_lim or eng == 0:\n  - divert = crs / 4 + 5\n  - crs = max(0, crs - divert)\n- Else:\n  - haul = min(eng, min(crs, shift_add / 2))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\nAfter all steps finish:\n- If crs <= spill_lim and moved >= rail_cap: return moved + eng * 2 + bonus.\n- Else if crs > spill_lim or moved == 0: return moved + (crs * wait_wt) / 10 + eng / 2.\n- Else: return moved + eng / 3 + bonus / 2.\nTarget query: engines0 = 259, cars0 = 274, steps = 11, rail_cap = 551, shift_add = 102, min_eng = 102, spill_lim = 478, wait_wt = 14, bonus = 70.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c2_e02"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer plasma coil stabilizer score using exact integer division.\nGiven integer inputs: charge0, plasma0, steps, min_chg, pulse_cap, inject, cycle_mod, ring_lim.\nRule:\nStart with ch = charge0, pl = plasma0, locked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pl = min(ring_lim * 3, pl + inject + (i % 6) * 4)\n- phase = (i + ch) % cycle_mod\n- If (phase == 0 or streak >= 2) and ch >= min_chg:\n  - tx = min(pl, pulse_cap + streak * 6)\n  - pl = pl - tx\n  - locked = locked + tx\n  - ch = max(0, ch - min_chg / 2 - 5)\n  - streak = streak + 1\n- Else if ch < min_chg and not (pl == 0):\n  - ch = min(ring_lim, ch + min_chg + 8)\n  - drip = min(pl, pulse_cap / 4)\n  - pl = pl - drip\n  - locked = locked + drip\n  - streak = 0\n- Else:\n  - ch = min(ring_lim, ch + min_chg / 3 + 4)\n  - streak = 0\nAfter all steps finish:\n- If ch >= min_chg and pl <= pulse_cap: return locked * 2 + ch + streak * 8.\n- Else if locked >= ring_lim or streak >= 2: return locked + ch / 3 + pl / 4.\n- Else: return locked + ch + pl / 5.\nTarget query: charge0 = 149, plasma0 = 197, steps = 12, min_chg = 151, pulse_cap = 104, inject = 118, cycle_mod = 8, ring_lim = 441.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c2_e03"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer plasma coil stabilizer score using exact integer division.\nGiven integer inputs: charge0, plasma0, steps, min_chg, pulse_cap, inject, cycle_mod, ring_lim.\nRule:\nStart with ch = charge0, pl = plasma0, locked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pl = min(ring_lim * 3, pl + inject + (i % 6) * 4)\n- phase = (i + ch) % cycle_mod\n- If (phase == 0 or streak >= 2) and ch >= min_chg:\n  - tx = min(pl, pulse_cap + streak * 6)\n  - pl = pl - tx\n  - locked = locked + tx\n  - ch = max(0, ch - min_chg / 2 - 5)\n  - streak = streak + 1\n- Else if ch < min_chg and not (pl == 0):\n  - ch = min(ring_lim, ch + min_chg + 8)\n  - drip = min(pl, pulse_cap / 4)\n  - pl = pl - drip\n  - locked = locked + drip\n  - streak = 0\n- Else:\n  - ch = min(ring_lim, ch + min_chg / 3 + 4)\n  - streak = 0\nAfter all steps finish:\n- If ch >= min_chg and pl <= pulse_cap: return locked * 2 + ch + streak * 8.\n- Else if locked >= ring_lim or streak >= 2: return locked + ch / 3 + pl / 4.\n- Else: return locked + ch + pl / 5.\nTarget query: charge0 = 278, plasma0 = 400, steps = 13, min_chg = 157, pulse_cap = 91, inject = 76, cycle_mod = 8, ring_lim = 586.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c2_e04"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer deepsea desalination dispatch score using exact integer division.\nGiven integer inputs: brine0, demand0, steps, low_res, peak_res, intake_base, rate_k, fault_fee, tank_max.\nRule:\nStart with res = brine0, dm = demand0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- feed = intake_base + (i % 4) * 11\n- If res >= peak_res and feed >= dm:\n  - surplus = feed - dm\n  - res = min(tank_max, res + surplus / 4)\n  - pen = max(0, pen - surplus / 3)\n- Else if res < low_res or dm > feed + res:\n  - gap = max(0, dm - feed)\n  - pen = pen + (gap * rate_k) / 9 + fault_fee\n  - res = min(tank_max, res + low_res / 2 + 4)\n- Else:\n  - If feed >= dm:\n    - res = min(tank_max, res + feed - dm)\n    - pen = max(0, pen - (feed - dm) / 5)\n  - Else:\n    - pull = min(res, dm - feed)\n    - res = res - pull\n    - pen = pen + ((dm - feed - pull) * rate_k) / 9\n- dm = max(14, dm + (res % 12) - 5)\nAfter all steps finish:\n- If res >= low_res and pen <= fault_fee * 2: return res * 2 + fault_fee * 3 - min(res, pen / 2).\n- Else if res < low_res and pen > fault_fee * 2: return res + pen / 2 + low_res.\n- Else: return res + tank_max / 5 + pen / 4.\nTarget query: brine0 = 333, demand0 = 138, steps = 11, low_res = 113, peak_res = 413, intake_base = 263, rate_k = 33, fault_fee = 51, tank_max = 627.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c2_e05"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer solar kiln thermal bank score using exact integer division.\nGiven integer inputs: bank0, load0, steps, floor_b, rail_b, flux_in, unit_pen, trip_fee, cap_b.\nRule:\nStart with bk = bank0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- heat = flux_in + (i % 5) * 8\n- If bk >= rail_b and heat >= ld:\n  - margin = heat - ld\n  - bk = min(cap_b, bk + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if bk < floor_b or ld > heat + bk:\n  - deficit = max(0, ld - heat)\n  - cost = cost + (deficit * unit_pen) / 8 + trip_fee\n  - bk = min(cap_b, bk + floor_b / 3 + 7)\n- Else:\n  - If heat >= ld:\n    - bk = min(cap_b, bk + heat - ld)\n    - cost = max(0, cost - (heat - ld) / 6)\n  - Else:\n    - draw = min(bk, ld - heat)\n    - bk = bk - draw\n    - cost = cost + ((ld - heat - draw) * unit_pen) / 8\n- ld = max(16, ld + (bk % 10) - 4)\nAfter all steps finish:\n- If bk >= floor_b and cost <= trip_fee * 3: return bk * 2 + trip_fee * 2 - min(bk, cost / 2).\n- Else if bk < floor_b and cost > trip_fee * 3: return bk + cost / 3 + floor_b.\n- Else: return bk + cap_b / 4 + cost / 5.\nTarget query: bank0 = 183, load0 = 165, steps = 8, floor_b = 128, rail_b = 406, flux_in = 164, unit_pen = 22, trip_fee = 87, cap_b = 785.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c2_e06"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer deepsea desalination dispatch score using exact integer division.\nGiven integer inputs: brine0, demand0, steps, low_res, peak_res, intake_base, rate_k, fault_fee, tank_max.\nRule:\nStart with res = brine0, dm = demand0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- feed = intake_base + (i % 4) * 11\n- If res >= peak_res and feed >= dm:\n  - surplus = feed - dm\n  - res = min(tank_max, res + surplus / 4)\n  - pen = max(0, pen - surplus / 3)\n- Else if res < low_res or dm > feed + res:\n  - gap = max(0, dm - feed)\n  - pen = pen + (gap * rate_k) / 9 + fault_fee\n  - res = min(tank_max, res + low_res / 2 + 4)\n- Else:\n  - If feed >= dm:\n    - res = min(tank_max, res + feed - dm)\n    - pen = max(0, pen - (feed - dm) / 5)\n  - Else:\n    - pull = min(res, dm - feed)\n    - res = res - pull\n    - pen = pen + ((dm - feed - pull) * rate_k) / 9\n- dm = max(14, dm + (res % 12) - 5)\nAfter all steps finish:\n- If res >= low_res and pen <= fault_fee * 2: return res * 2 + fault_fee * 3 - min(res, pen / 2).\n- Else if res < low_res and pen > fault_fee * 2: return res + pen / 2 + low_res.\n- Else: return res + tank_max / 5 + pen / 4.\nTarget query: brine0 = 180, demand0 = 148, steps = 11, low_res = 94, peak_res = 402, intake_base = 222, rate_k = 30, fault_fee = 86, tank_max = 692.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c2_e07"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer deepsea desalination dispatch score using exact integer division.\nGiven integer inputs: brine0, demand0, steps, low_res, peak_res, intake_base, rate_k, fault_fee, tank_max.\nRule:\nStart with res = brine0, dm = demand0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- feed = intake_base + (i % 4) * 11\n- If res >= peak_res and feed >= dm:\n  - surplus = feed - dm\n  - res = min(tank_max, res + surplus / 4)\n  - pen = max(0, pen - surplus / 3)\n- Else if res < low_res or dm > feed + res:\n  - gap = max(0, dm - feed)\n  - pen = pen + (gap * rate_k) / 9 + fault_fee\n  - res = min(tank_max, res + low_res / 2 + 4)\n- Else:\n  - If feed >= dm:\n    - res = min(tank_max, res + feed - dm)\n    - pen = max(0, pen - (feed - dm) / 5)\n  - Else:\n    - pull = min(res, dm - feed)\n    - res = res - pull\n    - pen = pen + ((dm - feed - pull) * rate_k) / 9\n- dm = max(14, dm + (res % 12) - 5)\nAfter all steps finish:\n- If res >= low_res and pen <= fault_fee * 2: return res * 2 + fault_fee * 3 - min(res, pen / 2).\n- Else if res < low_res and pen > fault_fee * 2: return res + pen / 2 + low_res.\n- Else: return res + tank_max / 5 + pen / 4.\nTarget query: brine0 = 211, demand0 = 215, steps = 11, low_res = 146, peak_res = 467, intake_base = 209, rate_k = 33, fault_fee = 30, tank_max = 830.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c3_e00"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer rail freight allocator score using exact integer division.\nGiven integer inputs: engines0, cars0, steps, rail_cap, shift_add, min_eng, spill_lim, wait_wt, bonus.\nRule:\nStart with eng = engines0, crs = cars0, and moved = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 13 + crs) % 21 + 11\n- eng = min(rail_cap, eng + shift_add)\n- crs = crs + arr\n- If eng >= min_eng and not (crs < min_eng):\n  - haul = min(eng, min(crs, rail_cap / 3))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\n- Else if crs > spill_lim or eng == 0:\n  - divert = crs / 4 + 5\n  - crs = max(0, crs - divert)\n- Else:\n  - haul = min(eng, min(crs, shift_add / 2))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\nAfter all steps finish:\n- If crs <= spill_lim and moved >= rail_cap: return moved + eng * 2 + bonus.\n- Else if crs > spill_lim or moved == 0: return moved + (crs * wait_wt) / 10 + eng / 2.\n- Else: return moved + eng / 3 + bonus / 2.\nTarget query: engines0 = 262, cars0 = 389, steps = 12, rail_cap = 388, shift_add = 78, min_eng = 137, spill_lim = 471, wait_wt = 11, bonus = 120.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c3_e01"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer plasma coil stabilizer score using exact integer division.\nGiven integer inputs: charge0, plasma0, steps, min_chg, pulse_cap, inject, cycle_mod, ring_lim.\nRule:\nStart with ch = charge0, pl = plasma0, locked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pl = min(ring_lim * 3, pl + inject + (i % 6) * 4)\n- phase = (i + ch) % cycle_mod\n- If (phase == 0 or streak >= 2) and ch >= min_chg:\n  - tx = min(pl, pulse_cap + streak * 6)\n  - pl = pl - tx\n  - locked = locked + tx\n  - ch = max(0, ch - min_chg / 2 - 5)\n  - streak = streak + 1\n- Else if ch < min_chg and not (pl == 0):\n  - ch = min(ring_lim, ch + min_chg + 8)\n  - drip = min(pl, pulse_cap / 4)\n  - pl = pl - drip\n  - locked = locked + drip\n  - streak = 0\n- Else:\n  - ch = min(ring_lim, ch + min_chg / 3 + 4)\n  - streak = 0\nAfter all steps finish:\n- If ch >= min_chg and pl <= pulse_cap: return locked * 2 + ch + streak * 8.\n- Else if locked >= ring_lim or streak >= 2: return locked + ch / 3 + pl / 4.\n- Else: return locked + ch + pl / 5.\nTarget query: charge0 = 279, plasma0 = 359, steps = 13, min_chg = 138, pulse_cap = 139, inject = 86, cycle_mod = 4, ring_lim = 399.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c3_e02"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer solar kiln thermal bank score using exact integer division.\nGiven integer inputs: bank0, load0, steps, floor_b, rail_b, flux_in, unit_pen, trip_fee, cap_b.\nRule:\nStart with bk = bank0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- heat = flux_in + (i % 5) * 8\n- If bk >= rail_b and heat >= ld:\n  - margin = heat - ld\n  - bk = min(cap_b, bk + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if bk < floor_b or ld > heat + bk:\n  - deficit = max(0, ld - heat)\n  - cost = cost + (deficit * unit_pen) / 8 + trip_fee\n  - bk = min(cap_b, bk + floor_b / 3 + 7)\n- Else:\n  - If heat >= ld:\n    - bk = min(cap_b, bk + heat - ld)\n    - cost = max(0, cost - (heat - ld) / 6)\n  - Else:\n    - draw = min(bk, ld - heat)\n    - bk = bk - draw\n    - cost = cost + ((ld - heat - draw) * unit_pen) / 8\n- ld = max(16, ld + (bk % 10) - 4)\nAfter all steps finish:\n- If bk >= floor_b and cost <= trip_fee * 3: return bk * 2 + trip_fee * 2 - min(bk, cost / 2).\n- Else if bk < floor_b and cost > trip_fee * 3: return bk + cost / 3 + floor_b.\n- Else: return bk + cap_b / 4 + cost / 5.\nTarget query: bank0 = 315, load0 = 245, steps = 12, floor_b = 115, rail_b = 429, flux_in = 161, unit_pen = 26, trip_fee = 44, cap_b = 674.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c3_e03"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer plasma coil stabilizer score using exact integer division.\nGiven integer inputs: charge0, plasma0, steps, min_chg, pulse_cap, inject, cycle_mod, ring_lim.\nRule:\nStart with ch = charge0, pl = plasma0, locked = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pl = min(ring_lim * 3, pl + inject + (i % 6) * 4)\n- phase = (i + ch) % cycle_mod\n- If (phase == 0 or streak >= 2) and ch >= min_chg:\n  - tx = min(pl, pulse_cap + streak * 6)\n  - pl = pl - tx\n  - locked = locked + tx\n  - ch = max(0, ch - min_chg / 2 - 5)\n  - streak = streak + 1\n- Else if ch < min_chg and not (pl == 0):\n  - ch = min(ring_lim, ch + min_chg + 8)\n  - drip = min(pl, pulse_cap / 4)\n  - pl = pl - drip\n  - locked = locked + drip\n  - streak = 0\n- Else:\n  - ch = min(ring_lim, ch + min_chg / 3 + 4)\n  - streak = 0\nAfter all steps finish:\n- If ch >= min_chg and pl <= pulse_cap: return locked * 2 + ch + streak * 8.\n- Else if locked >= ring_lim or streak >= 2: return locked + ch / 3 + pl / 4.\n- Else: return locked + ch + pl / 5.\nTarget query: charge0 = 244, plasma0 = 384, steps = 13, min_chg = 78, pulse_cap = 162, inject = 73, cycle_mod = 3, ring_lim = 543.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c3_e04"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer solar kiln thermal bank score using exact integer division.\nGiven integer inputs: bank0, load0, steps, floor_b, rail_b, flux_in, unit_pen, trip_fee, cap_b.\nRule:\nStart with bk = bank0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- heat = flux_in + (i % 5) * 8\n- If bk >= rail_b and heat >= ld:\n  - margin = heat - ld\n  - bk = min(cap_b, bk + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if bk < floor_b or ld > heat + bk:\n  - deficit = max(0, ld - heat)\n  - cost = cost + (deficit * unit_pen) / 8 + trip_fee\n  - bk = min(cap_b, bk + floor_b / 3 + 7)\n- Else:\n  - If heat >= ld:\n    - bk = min(cap_b, bk + heat - ld)\n    - cost = max(0, cost - (heat - ld) / 6)\n  - Else:\n    - draw = min(bk, ld - heat)\n    - bk = bk - draw\n    - cost = cost + ((ld - heat - draw) * unit_pen) / 8\n- ld = max(16, ld + (bk % 10) - 4)\nAfter all steps finish:\n- If bk >= floor_b and cost <= trip_fee * 3: return bk * 2 + trip_fee * 2 - min(bk, cost / 2).\n- Else if bk < floor_b and cost > trip_fee * 3: return bk + cost / 3 + floor_b.\n- Else: return bk + cap_b / 4 + cost / 5.\nTarget query: bank0 = 331, load0 = 312, steps = 9, floor_b = 142, rail_b = 369, flux_in = 233, unit_pen = 22, trip_fee = 38, cap_b = 768.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c3_e05"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer deepsea desalination dispatch score using exact integer division.\nGiven integer inputs: brine0, demand0, steps, low_res, peak_res, intake_base, rate_k, fault_fee, tank_max.\nRule:\nStart with res = brine0, dm = demand0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- feed = intake_base + (i % 4) * 11\n- If res >= peak_res and feed >= dm:\n  - surplus = feed - dm\n  - res = min(tank_max, res + surplus / 4)\n  - pen = max(0, pen - surplus / 3)\n- Else if res < low_res or dm > feed + res:\n  - gap = max(0, dm - feed)\n  - pen = pen + (gap * rate_k) / 9 + fault_fee\n  - res = min(tank_max, res + low_res / 2 + 4)\n- Else:\n  - If feed >= dm:\n    - res = min(tank_max, res + feed - dm)\n    - pen = max(0, pen - (feed - dm) / 5)\n  - Else:\n    - pull = min(res, dm - feed)\n    - res = res - pull\n    - pen = pen + ((dm - feed - pull) * rate_k) / 9\n- dm = max(14, dm + (res % 12) - 5)\nAfter all steps finish:\n- If res >= low_res and pen <= fault_fee * 2: return res * 2 + fault_fee * 3 - min(res, pen / 2).\n- Else if res < low_res and pen > fault_fee * 2: return res + pen / 2 + low_res.\n- Else: return res + tank_max / 5 + pen / 4.\nTarget query: brine0 = 372, demand0 = 132, steps = 8, low_res = 165, peak_res = 511, intake_base = 115, rate_k = 32, fault_fee = 55, tank_max = 880.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c3_e06"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer rail freight allocator score using exact integer division.\nGiven integer inputs: engines0, cars0, steps, rail_cap, shift_add, min_eng, spill_lim, wait_wt, bonus.\nRule:\nStart with eng = engines0, crs = cars0, and moved = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 13 + crs) % 21 + 11\n- eng = min(rail_cap, eng + shift_add)\n- crs = crs + arr\n- If eng >= min_eng and not (crs < min_eng):\n  - haul = min(eng, min(crs, rail_cap / 3))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\n- Else if crs > spill_lim or eng == 0:\n  - divert = crs / 4 + 5\n  - crs = max(0, crs - divert)\n- Else:\n  - haul = min(eng, min(crs, shift_add / 2))\n  - eng = eng - haul\n  - crs = crs - haul\n  - moved = moved + haul\nAfter all steps finish:\n- If crs <= spill_lim and moved >= rail_cap: return moved + eng * 2 + bonus.\n- Else if crs > spill_lim or moved == 0: return moved + (crs * wait_wt) / 10 + eng / 2.\n- Else: return moved + eng / 3 + bonus / 2.\nTarget query: engines0 = 238, cars0 = 217, steps = 13, rail_cap = 368, shift_add = 124, min_eng = 78, spill_lim = 287, wait_wt = 20, bonus = 87.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v5_c3_e07"
+    }
+  ],
+  "total_episodes": 32
+}

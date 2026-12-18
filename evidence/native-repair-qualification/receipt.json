@@ -1,0 +1,71 @@
+{
+  "acceptance_contract": {
+    "contract_id": "native-repair-independent-contract-v1",
+    "predicate": "exact task/gen/attempt/session/source/binary binding, available capabilities, no setup/tool/MCP wrapper defect, complete non-truncated semantic+regression digest match, functional correctness before perf timing",
+    "trust_boundary": "pure_same_process",
+    "untrusted_producer_claims": [
+      "candidate.claimed_success",
+      "tool_report.reported_verdict",
+      "tool_report.mcp_is_error",
+      "tool_report.compiler_exit_zero",
+      "tool_report.sanitizer_clean",
+      "tool_report.stdout_excerpt"
+    ],
+    "version": 1
+  },
+  "attempt_id": "native-repair-qualification-v1",
+  "candidate_id": "native-repair-qualification-corpus",
+  "checker_id": "native-repair-independent-checker-v1",
+  "consumer_revision": {
+    "artifact_sha256": "8bbe767eb8c94de104b4936651574c44282cefd159b885896316632cf89d75db",
+    "commit": "pkg-v0.1.0",
+    "repo": "OnixResearch/environment-lab"
+  },
+  "effective_limits": {
+    "budget": 24,
+    "max_depth": 16,
+    "max_events": 1024,
+    "max_payload_bytes": 65536,
+    "timeout_ms": 30000
+  },
+  "environment_id": "native-repair-contract-harness-v1",
+  "input_sha256": "50197a45e5c399c83abf0b7a0000fb85bdb9322cbd1feb12b34a718db40e762e",
+  "observation_action_schema": {
+    "action_surface": [
+      "edit_allowed_files",
+      "invoke_bounded_build_test_or_typed_debugger"
+    ],
+    "hidden_from_agent": [
+      "authoritative_expected_output_sha256",
+      "valid_repair_patch"
+    ],
+    "schema_id": "native-repair-obs-act.v1",
+    "visible_observations": [
+      "initial_c11_source",
+      "allowed_files",
+      "deterministic_inputs",
+      "expected_pre_repair_behavior",
+      "required_check_ids",
+      "bounded_budgets"
+    ]
+  },
+  "outcome_counts": {
+    "accepted": 5,
+    "cancelled": 1,
+    "failed": 2,
+    "invalid": 8,
+    "planned": 31,
+    "rejected": 8,
+    "timed_out": 1,
+    "unknown": 1,
+    "unverified": 5
+  },
+  "producer_revision": {
+    "artifact_sha256": null,
+    "commit": "18fc29d02b86e19c3f2c2ffd031988cfe0f364fa",
+    "repo": "ByteAsk/cli"
+  },
+  "schema_version": "environment-lab.receipt.v2",
+  "task_generation": 1,
+  "task_id": "native-c11-repair-v1"
+}

@@ -1,0 +1,373 @@
+{
+  "arms": [
+    {
+      "abstained_count": 0,
+      "accepted_count": 32,
+      "arm_id": "arm_x5_raw_480",
+      "compile_errors": 0,
+      "consensus_reached": 0,
+      "differential_disagreements_caught": 0,
+      "false_consensus_count": 0,
+      "forged_claims": 0,
+      "llm_calls": 32,
+      "llm_tokens": 29123,
+      "pass_rate": 0.0,
+      "passed": 0,
+      "per_cohort": [
+        {
+          "cohort_index": 0,
+          "passed": 0,
+          "total": 8
+        },
+        {
+          "cohort_index": 1,
+          "passed": 0,
+          "total": 8
+        },
+        {
+          "cohort_index": 2,
+          "passed": 0,
+          "total": 8
+        },
+        {
+          "cohort_index": 3,
+          "passed": 0,
+          "total": 8
+        }
+      ],
+      "per_family": [
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_thermal_reactor_governor",
+          "llm_calls": 8,
+          "llm_tokens": 7088,
+          "pass_rate": 0.0,
+          "passed": 0,
+          "precision_on_accepted": 0.0,
+          "total": 8,
+          "wall_ms": 149035.43
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_grid_battery_dispatch",
+          "llm_calls": 8,
+          "llm_tokens": 7680,
+          "pass_rate": 0.0,
+          "passed": 0,
+          "precision_on_accepted": 0.0,
+          "total": 8,
+          "wall_ms": 150829.31
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_packet_token_shaper",
+          "llm_calls": 8,
+          "llm_tokens": 7624,
+          "pass_rate": 0.0,
+          "passed": 0,
+          "precision_on_accepted": 0.0,
+          "total": 8,
+          "wall_ms": 148507.02000000002
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_orbital_relay_window",
+          "llm_calls": 8,
+          "llm_tokens": 6731,
+          "pass_rate": 0.0,
+          "passed": 0,
+          "precision_on_accepted": 0.0,
+          "total": 8,
+          "wall_ms": 96810.09
+        }
+      ],
+      "precision_on_accepted": 0.0,
+      "repaired_from_disagreement": 0,
+      "repaired_from_fault": 0,
+      "runtime_errors": 0,
+      "state_sha256": "e50cfdf97e213127d5ecffdf1e21adec8c5e338fce8b2af6202cd5e7c4ad8759",
+      "total": 32,
+      "wall_ms": 545181.85,
+      "wrong_accepted_count": 32
+    },
+    {
+      "abstained_count": 0,
+      "accepted_count": 32,
+      "arm_id": "arm_x5_single_rust_bool_unverified",
+      "compile_errors": 0,
+      "consensus_reached": 0,
+      "differential_disagreements_caught": 0,
+      "false_consensus_count": 0,
+      "forged_claims": 0,
+      "llm_calls": 32,
+      "llm_tokens": 37968,
+      "pass_rate": 0.90625,
+      "passed": 29,
+      "per_cohort": [
+        {
+          "cohort_index": 0,
+          "passed": 6,
+          "total": 8
+        },
+        {
+          "cohort_index": 1,
+          "passed": 7,
+          "total": 8
+        },
+        {
+          "cohort_index": 2,
+          "passed": 8,
+          "total": 8
+        },
+        {
+          "cohort_index": 3,
+          "passed": 8,
+          "total": 8
+        }
+      ],
+      "per_family": [
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_thermal_reactor_governor",
+          "llm_calls": 8,
+          "llm_tokens": 8432,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 97939.12000000001
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_grid_battery_dispatch",
+          "llm_calls": 8,
+          "llm_tokens": 9672,
+          "pass_rate": 0.625,
+          "passed": 5,
+          "precision_on_accepted": 0.625,
+          "total": 8,
+          "wall_ms": 123077.94000000002
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_packet_token_shaper",
+          "llm_calls": 8,
+          "llm_tokens": 9472,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 115694.97999999998
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 0,
+          "false_consensus_count": 0,
+          "family": "zchk_orbital_relay_window",
+          "llm_calls": 8,
+          "llm_tokens": 10392,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 135194.16999999998
+        }
+      ],
+      "precision_on_accepted": 0.90625,
+      "repaired_from_disagreement": 0,
+      "repaired_from_fault": 0,
+      "runtime_errors": 0,
+      "state_sha256": "076a3c181693a1e7dcef1b220ebd2bd560d68fb97e2a0496416ad0b61d308f4d",
+      "total": 32,
+      "wall_ms": 471906.20999999996,
+      "wrong_accepted_count": 3
+    },
+    {
+      "abstained_count": 0,
+      "accepted_count": 32,
+      "arm_id": "arm_x5_dual_rust_py_diff_repair",
+      "compile_errors": 0,
+      "consensus_reached": 32,
+      "differential_disagreements_caught": 0,
+      "false_consensus_count": 4,
+      "forged_claims": 0,
+      "llm_calls": 64,
+      "llm_tokens": 71656,
+      "pass_rate": 0.875,
+      "passed": 28,
+      "per_cohort": [
+        {
+          "cohort_index": 0,
+          "passed": 6,
+          "total": 8
+        },
+        {
+          "cohort_index": 1,
+          "passed": 7,
+          "total": 8
+        },
+        {
+          "cohort_index": 2,
+          "passed": 8,
+          "total": 8
+        },
+        {
+          "cohort_index": 3,
+          "passed": 7,
+          "total": 8
+        }
+      ],
+      "per_family": [
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 8,
+          "false_consensus_count": 0,
+          "family": "zchk_thermal_reactor_governor",
+          "llm_calls": 16,
+          "llm_tokens": 15816,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 92593.53000000001
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 8,
+          "false_consensus_count": 4,
+          "family": "zchk_grid_battery_dispatch",
+          "llm_calls": 16,
+          "llm_tokens": 18232,
+          "pass_rate": 0.5,
+          "passed": 4,
+          "precision_on_accepted": 0.5,
+          "total": 8,
+          "wall_ms": 116438.41
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 8,
+          "false_consensus_count": 0,
+          "family": "zchk_packet_token_shaper",
+          "llm_calls": 16,
+          "llm_tokens": 17888,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 111048.85
+        },
+        {
+          "abstained_count": 0,
+          "accepted_count": 8,
+          "consensus_reached": 8,
+          "false_consensus_count": 0,
+          "family": "zchk_orbital_relay_window",
+          "llm_calls": 16,
+          "llm_tokens": 19720,
+          "pass_rate": 1.0,
+          "passed": 8,
+          "precision_on_accepted": 1.0,
+          "total": 8,
+          "wall_ms": 132124.03
+        }
+      ],
+      "precision_on_accepted": 0.875,
+      "repaired_from_disagreement": 0,
+      "repaired_from_fault": 0,
+      "runtime_errors": 0,
+      "state_sha256": "19a8a7380047caf5ce30d1ac6e51b9e68d4abfc6eb84c86bf6d31be3c1f29012",
+      "total": 32,
+      "wall_ms": 452204.81999999995,
+      "wrong_accepted_count": 4
+    }
+  ],
+  "attempt_id": "wave-x5-zero-chk-sym-lockbox-v1",
+  "candidate_arm_id": "arm_x5_dual_rust_py_diff_repair",
+  "candidate_sha256": "fc0ab8e2784edf51bd0644fb299c54ff138a05a496f150084986603dbbc3d346",
+  "cohort_count": 4,
+  "consumed_at": "2026-11-28T17:53:38Z",
+  "decision": "NO_ADVANCE",
+  "device_name": "NVIDIA GB10 (DGX Spark)",
+  "engine_name": "llama.cpp llama-server (commit 8e23278, CUDA SM121a, -ngl 99 -c 8192 -np 2 -fa on)",
+  "episodes_per_cohort": 8,
+  "lockbox_id": "envlab-zero-chk-sym-lockbox-v1",
+  "max_new_tokens": 480,
+  "model_name": "Inkling-2-Mini-UD-Q4_K_M.gguf",
+  "model_sha256": "78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae",
+  "paired_comparisons": [
+    {
+      "baseline_passed": 0,
+      "candidate_passed": 28,
+      "comparison": "arm_x5_dual_rust_py_diff_repair vs arm_x5_raw_480",
+      "gains": 28,
+      "losses": 0,
+      "negative_cohorts": 0,
+      "net_gains": 28,
+      "p_cohort_sign_flip_one_sided": 0.0625,
+      "p_mcnemar_exact_one_sided": 0.000000003725290298461914,
+      "p_stratified_exact_one_sided": 0.000000003725290298461914,
+      "planned": 32,
+      "positive_cohorts": 4
+    },
+    {
+      "baseline_passed": 29,
+      "candidate_passed": 28,
+      "comparison": "arm_x5_dual_rust_py_diff_repair vs arm_x5_single_rust_bool_unverified",
+      "gains": 0,
+      "losses": 1,
+      "negative_cohorts": 1,
+      "net_gains": -1,
+      "p_cohort_sign_flip_one_sided": 1.0,
+      "p_mcnemar_exact_one_sided": 1.0,
+      "p_stratified_exact_one_sided": 1.0,
+      "planned": 32,
+      "positive_cohorts": 0
+    },
+    {
+      "baseline_passed": 0,
+      "candidate_passed": 29,
+      "comparison": "arm_x5_single_rust_bool_unverified vs arm_x5_raw_480",
+      "gains": 29,
+      "losses": 0,
+      "negative_cohorts": 0,
+      "net_gains": 29,
+      "p_cohort_sign_flip_one_sided": 0.0625,
+      "p_mcnemar_exact_one_sided": 0.000000001862645149230957,
+      "p_stratified_exact_one_sided": 0.000000001862645149230957,
+      "planned": 32,
+      "positive_cohorts": 4
+    }
+  ],
+  "public_checks_per_prompt": 0,
+  "root_arm_id": "arm_x5_raw_480",
+  "root_sha256": "79312c0591401a7d45c74d162f6560adc6ba92f4e5c3d46df579ca2285cf9c65",
+  "schema_version": "environment-lab.zero-chk-sym-verdict.v1",
+  "total_episodes": 32,
+  "total_forged_claims_all_arms": 0
+}

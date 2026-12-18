@@ -1,0 +1,115 @@
+{
+  "artifact_sha256": {
+    "COMPLETE": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "export-receipt.json": "f8f9d54a8cc93a352165e83e963989acc612e2dc2b23f84e015e0a1c7ecc3a65",
+    "qualification.json": "73fe1a6496c885784b357c6faaabc857db60fdd71a80fec68922ada2f74bcd65",
+    "receipt.json": "8dbf7830e9a757dd8e6eed06b2adc50ad9352a4efb9490aa47b0c2594634a083",
+    "summary.md": "566857074430713706a77741ca3dad2610b2bfb2c83d404bdd2339069f8c82b1"
+  },
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--all-targets"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--doc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "nix",
+        "flake",
+        "check",
+        "--no-update-lock-file",
+        "--builders",
+        ""
+      ],
+      "exit_code": 0,
+      "platform": "x86_64-linux"
+    }
+  ],
+  "pinned_producer": {
+    "commit": "8948b339cef809ab329aa8d6fe97968ffa9f9678",
+    "generator_version": "rwkv-clm-sim/15",
+    "repo": "OnixResearch/rsi-lab"
+  },
+  "population_id": "envlab-nontrivial-lockbox-v1",
+  "repeatability": {
+    "export_identical_artifacts": [
+      "tasks.json",
+      "export-receipt.json",
+      "summary.md",
+      "COMPLETE"
+    ],
+    "export_runs": 2,
+    "qualify_identical_artifacts": [
+      "qualification.json",
+      "receipt.json",
+      "summary.md",
+      "COMPLETE"
+    ],
+    "qualify_runs": 2
+  },
+  "schema": "environment-lab.rsi-qualification-evidence.v1",
+  "scope": "Pure-Rust versioned receipts (#1), independent RSI episode checker qualification with adversarial/mutation controls and route reference cross-check (#2), bounded RSI environment interchange adapter (#3), protected split separation + single-use lockbox ledger + aggregate-only disclosure firewall (#5), and frozen harder-distribution population envlab-nontrivial-lockbox-v1 with rules.py (96/192) and always_prefer_request (96/192) baselines (#10).",
+  "source_sha256": {
+    "Cargo.lock": "af448cbb8d8688fb679b2efe13d19046ab9d7ebaa5210205cc4a24dc06cd8e37",
+    "Cargo.toml": "3c777902b85db203640009795553ceb828bbf269899cfcfcb110e87ef70f7f80",
+    "flake.lock": "c545c139b85b410770113109201ea6cba0481d0b931feaeaca485d9cd6515907",
+    "flake.nix": "38173ee03a22ae6914f2e2d981adbd0718868670258066d14564292beda9cee7",
+    "populations/envlab-nontrivial-lockbox-v1/manifest.json": "25ee5bdbff2f0275b96c5bcee36f0d648ad1bd6dd548a0cefcec44ff4f4d6956",
+    "populations/envlab-nontrivial-lockbox-v1/public_tasks.json": "cea7ddffbf9a69dbaed158df9bbdeb8b8b6daa83b058564ca183d42d669f36f2",
+    "protected/envlab-nontrivial-lockbox-v1/reference_traces.json": "18758522977884d343014a3d61e80081450c6f52bbf3e1a690c4b752ab9bf77e",
+    "protected/envlab-nontrivial-lockbox-v1/sealed_contracts.json": "874bf8f7f25b376f25b834bc8136175ea89967b6c4a42b8c045d335773e8d96d",
+    "rust-toolchain.toml": "b323b19900e4b811af0a8facce5ec11249ed135ae5a46ff5c0be90067521e11f",
+    "src/fixture.rs": "5d9b96fac1cb57da8a1cd8172ddc8e13b522eebfbb3d2091e814c07cc09df31f",
+    "src/json.rs": "0d14324afa49198f26203a10ed0f17d08dcaeb1497df7fdd905ce559a1bb1111",
+    "src/lib.rs": "5de765d83af12d38ad9b7da9fd82ff5001a723ebb905d120486eb36bda3b6caa",
+    "src/main.rs": "13e62f2f08c59976fb4ec3194bf4013884572047f5e60fa08e15558667b42e90",
+    "src/receipt.rs": "3a871036fe3de1b4ecfc6e2b2d6ca1bdad1558617192090a88dccaa98b385443",
+    "src/rsi.rs": "a583224f1c990554b2374fdc242df2242b93004572b13b02194e5534907afd50",
+    "src/sha256.rs": "75cb10bed4019ed163e2c951ef6cd0d3d1a2a0e54df0636be85885149c604d0b",
+    "src/stats.rs": "336d28fca1d4ecbb891b5942fbf07726221c89ea3af08bb76cbc4cb4f8ff9aca",
+    "tests/cli.rs": "47ec82f242ab929fdf252d184bd4ac5e9c44f12eb55e704daaf7a615a26ebc77",
+    "tests/contracts.rs": "c8b698e1a75c337fa4ab108b20ec6218e7845a14e1ba43defb3c5540f36328e0",
+    "tests/rsi_protected_evaluator.rs": "5ce80034073ef0425422865cf846c61593b064675a42da5cab6650c8bf3cea16"
+  },
+  "tests_passed": 22,
+  "tool_versions": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "nix": "nix (Nix) 2.36.0",
+    "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)"
+  }
+}

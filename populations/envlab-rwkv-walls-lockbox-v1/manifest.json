@@ -1,0 +1,11 @@
+{
+  "cohort_count": 8,
+  "episodes_per_cohort": 16,
+  "lockbox_id": "envlab-rwkv-walls-lockbox-v1",
+  "population_id": "envlab-rwkv-walls-lockbox-v1",
+  "public_tasks_sha256": "40afcd84fd3d619be78d4e5ddaeddc5ee31df314c18a4cf7493793c1c644b31e",
+  "schema_version": "environment-lab.rwkv-walls-manifest.v1",
+  "sealed_contracts_sha256": "8f950d8ab4218ad7a662e3650847d301730ce36cf5aa48c35f220004326bbddd",
+  "seed": 16247615428537810945,
+  "total_episodes": 128
+}

@@ -1,0 +1,848 @@
+{
+  "corpus_id": "two-consumer-nontrivial-v1",
+  "receipt_schema_version": "environment-lab.receipt.v2",
+  "receipts": [
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-python-sim",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "outcome.all_correct",
+          "outcome.roots"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-r1-val-python-sim:root:multi",
+      "candidate_id": "root(model:2e3ca8ce1b02)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "3e7cf47cc59d14bad3a9cf33a4679f7a428111a83a6ba1ca05c22704615837ef",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 1000
+      },
+      "environment_id": "rsi-python-sim:world:wave_e_val_192:multi",
+      "input_sha256": "a5e6b23da6d62e5b9524cbd5fb961c220ceef45c2c3e970966bd9ebd58660e7c",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-sim-world-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 74,
+        "cancelled": 0,
+        "failed": 24,
+        "invalid": 0,
+        "planned": 192,
+        "rejected": 0,
+        "timed_out": 94,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:wave_e_val_192:multi"
+    },
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-python-sim",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "outcome.all_correct",
+          "outcome.roots"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-r1-val-python-sim:root:solo",
+      "candidate_id": "root(model:2e3ca8ce1b02)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "3e7cf47cc59d14bad3a9cf33a4679f7a428111a83a6ba1ca05c22704615837ef",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 1000
+      },
+      "environment_id": "rsi-python-sim:world:wave_e_val_192:solo",
+      "input_sha256": "a5e6b23da6d62e5b9524cbd5fb961c220ceef45c2c3e970966bd9ebd58660e7c",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-sim-world-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 146,
+        "cancelled": 0,
+        "failed": 43,
+        "invalid": 0,
+        "planned": 192,
+        "rejected": 0,
+        "timed_out": 3,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:wave_e_val_192:solo"
+    },
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-python-sim",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "outcome.all_correct",
+          "outcome.roots"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-r1-val-python-sim:binary_child_1:multi",
+      "candidate_id": "binary_child_1(residual:0836057f1356)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "3e7cf47cc59d14bad3a9cf33a4679f7a428111a83a6ba1ca05c22704615837ef",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 1000
+      },
+      "environment_id": "rsi-python-sim:world:wave_e_val_192:multi",
+      "input_sha256": "a5e6b23da6d62e5b9524cbd5fb961c220ceef45c2c3e970966bd9ebd58660e7c",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-sim-world-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 140,
+        "cancelled": 0,
+        "failed": 26,
+        "invalid": 0,
+        "planned": 192,
+        "rejected": 0,
+        "timed_out": 26,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:wave_e_val_192:multi"
+    },
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-python-sim",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "outcome.all_correct",
+          "outcome.roots"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-r1-val-python-sim:binary_child_1:solo",
+      "candidate_id": "binary_child_1(residual:0836057f1356)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "3e7cf47cc59d14bad3a9cf33a4679f7a428111a83a6ba1ca05c22704615837ef",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 1000
+      },
+      "environment_id": "rsi-python-sim:world:wave_e_val_192:solo",
+      "input_sha256": "a5e6b23da6d62e5b9524cbd5fb961c220ceef45c2c3e970966bd9ebd58660e7c",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-sim-world-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 146,
+        "cancelled": 0,
+        "failed": 43,
+        "invalid": 0,
+        "planned": 192,
+        "rejected": 0,
+        "timed_out": 3,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:wave_e_val_192:solo"
+    },
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-live-rust-eval",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "eval.success",
+          "eval.tasks_correct"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-4b-live-rust-det:root:multi",
+      "candidate_id": "root(bundle:5c2461cffcfb)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "0958dffbd539984f38b119e585b83b1b2c56fa13a4f5ce2f1e50bede58f55832",
+        "commit": "0736fdc688bba666522b8135b129aca359d468bb",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 1000
+      },
+      "environment_id": "rsi-live-rust-eval:swarm:live_rust_4b_det_16:multi",
+      "input_sha256": "8552662423472907550356b30c419ef9c45e32943bb5972cbda5068d996dcf45",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-live-rust-eval-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 0,
+        "cancelled": 0,
+        "failed": 2,
+        "invalid": 0,
+        "planned": 16,
+        "rejected": 0,
+        "timed_out": 14,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:live_rust_4b_det_16:multi"
+    },
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-live-rust-eval",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "eval.success",
+          "eval.tasks_correct"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-4b-live-rust-det:root:solo",
+      "candidate_id": "root(bundle:5c2461cffcfb)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "0958dffbd539984f38b119e585b83b1b2c56fa13a4f5ce2f1e50bede58f55832",
+        "commit": "0736fdc688bba666522b8135b129aca359d468bb",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 1000
+      },
+      "environment_id": "rsi-live-rust-eval:swarm:live_rust_4b_det_16:solo",
+      "input_sha256": "8552662423472907550356b30c419ef9c45e32943bb5972cbda5068d996dcf45",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-live-rust-eval-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 7,
+        "cancelled": 0,
+        "failed": 8,
+        "invalid": 0,
+        "planned": 16,
+        "rejected": 1,
+        "timed_out": 0,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:live_rust_4b_det_16:solo"
+    },
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-live-rust-eval",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "eval.success",
+          "eval.tasks_correct"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-4b-live-rust-det:binary_child_1:multi",
+      "candidate_id": "binary_child_1(bundle:9ecd9f13bcf2)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "0958dffbd539984f38b119e585b83b1b2c56fa13a4f5ce2f1e50bede58f55832",
+        "commit": "0736fdc688bba666522b8135b129aca359d468bb",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 1000
+      },
+      "environment_id": "rsi-live-rust-eval:swarm:live_rust_4b_det_16:multi",
+      "input_sha256": "8552662423472907550356b30c419ef9c45e32943bb5972cbda5068d996dcf45",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-live-rust-eval-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 0,
+        "cancelled": 0,
+        "failed": 1,
+        "invalid": 0,
+        "planned": 16,
+        "rejected": 0,
+        "timed_out": 15,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:live_rust_4b_det_16:multi"
+    },
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-live-rust-eval",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "eval.success",
+          "eval.tasks_correct"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-4b-live-rust-det:binary_child_1:solo",
+      "candidate_id": "binary_child_1(bundle:9ecd9f13bcf2)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "0958dffbd539984f38b119e585b83b1b2c56fa13a4f5ce2f1e50bede58f55832",
+        "commit": "0736fdc688bba666522b8135b129aca359d468bb",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 1000
+      },
+      "environment_id": "rsi-live-rust-eval:swarm:live_rust_4b_det_16:solo",
+      "input_sha256": "8552662423472907550356b30c419ef9c45e32943bb5972cbda5068d996dcf45",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-live-rust-eval-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 9,
+        "cancelled": 0,
+        "failed": 5,
+        "invalid": 0,
+        "planned": 16,
+        "rejected": 1,
+        "timed_out": 1,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:live_rust_4b_det_16:solo"
+    },
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-live-rust-eval",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "eval.success",
+          "eval.tasks_correct"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-4c-live-rust-prod:root:multi",
+      "candidate_id": "root(bundle:5c2461cffcfb)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "0958dffbd539984f38b119e585b83b1b2c56fa13a4f5ce2f1e50bede58f55832",
+        "commit": "0736fdc688bba666522b8135b129aca359d468bb",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 120000
+      },
+      "environment_id": "rsi-live-rust-eval:swarm:live_rust_4c_prod_16:multi",
+      "input_sha256": "eb16d10e97c6c88c8ed0cbe3a552be1d8d195015a813e05cf57d2965bb2272e7",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-live-rust-eval-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 14,
+        "cancelled": 0,
+        "failed": 2,
+        "invalid": 0,
+        "planned": 16,
+        "rejected": 0,
+        "timed_out": 0,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:live_rust_4c_prod_16:multi"
+    },
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-live-rust-eval",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "eval.success",
+          "eval.tasks_correct"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-4c-live-rust-prod:root:solo",
+      "candidate_id": "root(bundle:5c2461cffcfb)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "0958dffbd539984f38b119e585b83b1b2c56fa13a4f5ce2f1e50bede58f55832",
+        "commit": "0736fdc688bba666522b8135b129aca359d468bb",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 120000
+      },
+      "environment_id": "rsi-live-rust-eval:swarm:live_rust_4c_prod_16:solo",
+      "input_sha256": "eb16d10e97c6c88c8ed0cbe3a552be1d8d195015a813e05cf57d2965bb2272e7",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-live-rust-eval-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 10,
+        "cancelled": 0,
+        "failed": 6,
+        "invalid": 0,
+        "planned": 16,
+        "rejected": 0,
+        "timed_out": 0,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:live_rust_4c_prod_16:solo"
+    },
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-live-rust-eval",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "eval.success",
+          "eval.tasks_correct"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-4c-live-rust-prod:binary_child_1:multi",
+      "candidate_id": "binary_child_1(bundle:9ecd9f13bcf2)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "0958dffbd539984f38b119e585b83b1b2c56fa13a4f5ce2f1e50bede58f55832",
+        "commit": "0736fdc688bba666522b8135b129aca359d468bb",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 120000
+      },
+      "environment_id": "rsi-live-rust-eval:swarm:live_rust_4c_prod_16:multi",
+      "input_sha256": "eb16d10e97c6c88c8ed0cbe3a552be1d8d195015a813e05cf57d2965bb2272e7",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-live-rust-eval-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 14,
+        "cancelled": 0,
+        "failed": 2,
+        "invalid": 0,
+        "planned": 16,
+        "rejected": 0,
+        "timed_out": 0,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:live_rust_4c_prod_16:multi"
+    },
+    {
+      "acceptance_contract": {
+        "contract_id": "nontrivial-local-vs-remote-independent-v1:rsi-live-rust-eval",
+        "predicate": "exact scenario/task/assignee identity, within effective budget & timeout limits, !budget_exhausted, !event_cap_hit, !cancelled, completions >= 1, and rendered answer contains every expected fact value",
+        "trust_boundary": "owner_receipt_source_bound",
+        "untrusted_producer_claims": [
+          "eval.success",
+          "eval.tasks_correct"
+        ],
+        "version": 1
+      },
+      "attempt_id": "wave-e-4c-live-rust-prod:binary_child_1:solo",
+      "candidate_id": "binary_child_1(bundle:9ecd9f13bcf2)",
+      "checker_id": "environment-lab-rsi-independent-checker-v1",
+      "consumer_revision": {
+        "artifact_sha256": "0958dffbd539984f38b119e585b83b1b2c56fa13a4f5ce2f1e50bede58f55832",
+        "commit": "0736fdc688bba666522b8135b129aca359d468bb",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "effective_limits": {
+        "budget": 58,
+        "max_depth": 16,
+        "max_events": 4096,
+        "max_payload_bytes": 4194304,
+        "timeout_ms": 120000
+      },
+      "environment_id": "rsi-live-rust-eval:swarm:live_rust_4c_prod_16:solo",
+      "input_sha256": "eb16d10e97c6c88c8ed0cbe3a552be1d8d195015a813e05cf57d2965bb2272e7",
+      "observation_action_schema": {
+        "action_surface": [
+          "search_local",
+          "fetch_evidence",
+          "request_information",
+          "wait",
+          "defer",
+          "complete"
+        ],
+        "hidden_from_agent": [
+          "tasks[*].expected",
+          "subregime_label",
+          "sealed_checker_oracle"
+        ],
+        "schema_id": "rwkv-clm-live-rust-eval-obs-act.v1",
+        "visible_observations": [
+          "task.question",
+          "task.facts",
+          "local_shard.documents",
+          "peer_messages"
+        ]
+      },
+      "outcome_counts": {
+        "accepted": 10,
+        "cancelled": 0,
+        "failed": 6,
+        "invalid": 0,
+        "planned": 16,
+        "rejected": 0,
+        "timed_out": 0,
+        "unknown": 0,
+        "unverified": 0
+      },
+      "producer_revision": {
+        "artifact_sha256": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+        "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+        "repo": "OnixResearch/rsi-lab"
+      },
+      "schema_version": "environment-lab.receipt.v2",
+      "task_generation": 1,
+      "task_id": "nontrivial_local_vs_remote:live_rust_4c_prod_16:solo"
+    }
+  ],
+  "round_trip_verified": true,
+  "schema_version": "environment-lab.two-consumer-receipts.v1"
+}

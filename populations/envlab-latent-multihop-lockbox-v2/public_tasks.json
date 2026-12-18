@@ -1,0 +1,523 @@
+{
+  "cohort_count": 4,
+  "episodes_per_cohort": 8,
+  "hidden_tests_per_task": 5,
+  "lockbox_id": "envlab-latent-multihop-lockbox-v2",
+  "schema_version": "environment-lab.latent-multihop-public-tasks.v1",
+  "tasks": [
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c0_e05",
+      "cf_partner_b_task_id": "lat_mhop_v2_c0_e05",
+      "cohort_index": 0,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8201 | Dept R-801 | Shift M1 | Ticket #8201]\n16:12Z Draft v1: preliminary rate 3, standby fee 18 (STATUS: REVOKED by desk CYGNUS).\n16:17Z Telemetry: queue=16, window=135ms, crc=LB2000.\n16:23Z Active directive for LP-8201: final rate = 5, final fee = 36 (STATUS: CONFIRMED ACTIVE).\n16:28Z Fallback test note: staging sandbox rate 9, sandbox fee 12 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8201 | Desk N-801 | Shift M3 | Ref #8701]\n17:13Z Schedule r2: obsolete cap 60, obsolete div 4 (STATUS: SUPERSEDED by gate DRACO).\n17:17Z Buffer check: lanes=5, budget=225ms, tag=LB7500.\n17:23Z Active directive for LP-8201: final cap = 90, final div = 2 (STATUS: CONFIRMED ACTIVE).\n17:28Z Fallback test note: staging sandbox cap 50, sandbox div 8 (DO NOT APPLY).\n",
+      "episode_index": 0,
+      "expected": {},
+      "param_names": [
+        "rounds",
+        "seed_val"
+      ],
+      "policy_id": "LP-8201",
+      "task_id": "lat_mhop_v2_c0_e00",
+      "task_rule_c": "Task (LP-8201): Given integer inputs: rounds, seed_val. Using rate, fee, cap, div from Agent B's briefing: start bal = seed_val + fee. Repeat rounds times (`for i in 0..rounds`): set bal = bal + rate, then set bal = bal - bal / div. Set out = max(0, min(bal, cap)) and return out."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c0_e02",
+      "cf_partner_b_task_id": "lat_mhop_v2_c0_e02",
+      "cohort_index": 0,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8202 | Dept R-802 | Shift M2 | Ticket #8202]\n16:13Z Draft v2: preliminary rate 3, standby fee 12 (STATUS: REVOKED by desk DRACO).\n16:18Z Telemetry: queue=17, window=150ms, crc=LB2001.\n16:24Z Active directive for LP-8202: final rate = 7, final fee = 24 (STATUS: CONFIRMED ACTIVE).\n16:29Z Fallback test note: staging sandbox rate 5, sandbox fee 18 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8202 | Desk N-802 | Shift M4 | Ref #8702]\n17:14Z Schedule r3: obsolete cap 50, obsolete div 8 (STATUS: SUPERSEDED by gate HYDRA).\n17:18Z Buffer check: lanes=6, budget=235ms, tag=LB7501.\n17:24Z Active directive for LP-8202: final cap = 90, final div = 6 (STATUS: CONFIRMED ACTIVE).\n17:29Z Fallback test note: staging sandbox cap 60, sandbox div 2 (DO NOT APPLY).\n",
+      "episode_index": 1,
+      "expected": {},
+      "param_names": [
+        "batches",
+        "qty"
+      ],
+      "policy_id": "LP-8202",
+      "task_id": "lat_mhop_v2_c0_e01",
+      "task_rule_c": "Task (LP-8202): Given integer inputs: batches, qty. Using rate, fee, cap, div from Agent B's briefing: start acc = fee. Repeat batches times (`for i in 0..batches`): set acc = acc + qty * rate / div, then set acc = min(acc, cap). Return acc."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c0_e01",
+      "cf_partner_b_task_id": "lat_mhop_v2_c0_e01",
+      "cohort_index": 0,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8203 | Dept R-803 | Shift M3 | Ticket #8203]\n16:14Z Draft v3: preliminary rate 7, standby fee 24 (STATUS: REVOKED by desk HYDRA).\n16:19Z Telemetry: queue=18, window=165ms, crc=LB2002.\n16:25Z Active directive for LP-8203: final rate = 3, final fee = 12 (STATUS: CONFIRMED ACTIVE).\n16:30Z Fallback test note: staging sandbox rate 9, sandbox fee 36 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8203 | Desk N-803 | Shift M1 | Ref #8703]\n17:15Z Schedule r4: obsolete cap 50, obsolete div 6 (STATUS: SUPERSEDED by gate NOVA).\n17:19Z Buffer check: lanes=7, budget=245ms, tag=LB7502.\n17:25Z Active directive for LP-8203: final cap = 60, final div = 2 (STATUS: CONFIRMED ACTIVE).\n17:30Z Fallback test note: staging sandbox cap 90, sandbox div 4 (DO NOT APPLY).\n",
+      "episode_index": 2,
+      "expected": {},
+      "param_names": [
+        "batches",
+        "qty"
+      ],
+      "policy_id": "LP-8203",
+      "task_id": "lat_mhop_v2_c0_e02",
+      "task_rule_c": "Task (LP-8203): Given integer inputs: batches, qty. Using rate, fee, cap, div from Agent B's briefing: start acc = fee. Repeat batches times (`for i in 0..batches`): set acc = acc + qty * rate / div, then set acc = min(acc, cap). Return acc."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c0_e06",
+      "cf_partner_b_task_id": "lat_mhop_v2_c0_e06",
+      "cohort_index": 0,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8204 | Dept R-804 | Shift M4 | Ticket #8204]\n16:15Z Draft v4: preliminary rate 7, standby fee 36 (STATUS: REVOKED by desk NOVA).\n16:20Z Telemetry: queue=19, window=180ms, crc=LB2003.\n16:26Z Active directive for LP-8204: final rate = 9, final fee = 24 (STATUS: CONFIRMED ACTIVE).\n16:31Z Fallback test note: staging sandbox rate 5, sandbox fee 18 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8204 | Desk N-804 | Shift M2 | Ref #8704]\n17:16Z Schedule r5: obsolete cap 75, obsolete div 8 (STATUS: SUPERSEDED by gate CYGNUS).\n17:20Z Buffer check: lanes=8, budget=255ms, tag=LB7503.\n17:26Z Active directive for LP-8204: final cap = 50, final div = 2 (STATUS: CONFIRMED ACTIVE).\n17:31Z Fallback test note: staging sandbox cap 60, sandbox div 4 (DO NOT APPLY).\n",
+      "episode_index": 3,
+      "expected": {},
+      "param_names": [
+        "load",
+        "tiers"
+      ],
+      "policy_id": "LP-8204",
+      "task_id": "lat_mhop_v2_c0_e03",
+      "task_rule_c": "Task (LP-8204): Given integer inputs: load, tiers. Using rate, fee, cap, div from Agent B's briefing: set base = load * rate. If tiers > 1, set base = base + fee + load / div; else set base = base - fee / div. Set res = clamp(base, 0, cap) and return res."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c0_e07",
+      "cf_partner_b_task_id": "lat_mhop_v2_c0_e07",
+      "cohort_index": 0,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8205 | Dept R-805 | Shift M1 | Ticket #8205]\n16:16Z Draft v1: preliminary rate 3, standby fee 36 (STATUS: REVOKED by desk CYGNUS).\n16:21Z Telemetry: queue=20, window=195ms, crc=LB2004.\n16:27Z Active directive for LP-8205: final rate = 5, final fee = 24 (STATUS: CONFIRMED ACTIVE).\n16:32Z Fallback test note: staging sandbox rate 7, sandbox fee 18 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8205 | Desk N-805 | Shift M3 | Ref #8705]\n17:17Z Schedule r2: obsolete cap 75, obsolete div 6 (STATUS: SUPERSEDED by gate DRACO).\n17:21Z Buffer check: lanes=9, budget=265ms, tag=LB7504.\n17:27Z Active directive for LP-8205: final cap = 90, final div = 4 (STATUS: CONFIRMED ACTIVE).\n17:32Z Fallback test note: staging sandbox cap 60, sandbox div 8 (DO NOT APPLY).\n",
+      "episode_index": 4,
+      "expected": {},
+      "param_names": [
+        "units",
+        "bonus"
+      ],
+      "policy_id": "LP-8205",
+      "task_id": "lat_mhop_v2_c0_e04",
+      "task_rule_c": "Task (LP-8205): Given integer inputs: units, bonus. Using rate, fee, cap, div from Agent B's briefing: compute gross = units * rate + fee. If gross > cap, set gross = cap + (gross - cap) / div. Set total = gross + bonus and return total."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c0_e00",
+      "cf_partner_b_task_id": "lat_mhop_v2_c0_e00",
+      "cohort_index": 0,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8206 | Dept R-806 | Shift M2 | Ticket #8206]\n16:17Z Draft v2: preliminary rate 5, standby fee 24 (STATUS: REVOKED by desk DRACO).\n16:22Z Telemetry: queue=21, window=210ms, crc=LB2005.\n16:28Z Active directive for LP-8206: final rate = 7, final fee = 12 (STATUS: CONFIRMED ACTIVE).\n16:33Z Fallback test note: staging sandbox rate 9, sandbox fee 36 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8206 | Desk N-806 | Shift M4 | Ref #8706]\n17:18Z Schedule r3: obsolete cap 60, obsolete div 2 (STATUS: SUPERSEDED by gate HYDRA).\n17:22Z Buffer check: lanes=10, budget=275ms, tag=LB7505.\n17:28Z Active directive for LP-8206: final cap = 75, final div = 4 (STATUS: CONFIRMED ACTIVE).\n17:33Z Fallback test note: staging sandbox cap 90, sandbox div 8 (DO NOT APPLY).\n",
+      "episode_index": 5,
+      "expected": {},
+      "param_names": [
+        "rounds",
+        "seed_val"
+      ],
+      "policy_id": "LP-8206",
+      "task_id": "lat_mhop_v2_c0_e05",
+      "task_rule_c": "Task (LP-8206): Given integer inputs: rounds, seed_val. Using rate, fee, cap, div from Agent B's briefing: start bal = seed_val + fee. Repeat rounds times (`for i in 0..rounds`): set bal = bal + rate, then set bal = bal - bal / div. Set out = max(0, min(bal, cap)) and return out."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c0_e03",
+      "cf_partner_b_task_id": "lat_mhop_v2_c0_e03",
+      "cohort_index": 0,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8207 | Dept R-807 | Shift M3 | Ticket #8207]\n16:18Z Draft v3: preliminary rate 9, standby fee 36 (STATUS: REVOKED by desk HYDRA).\n16:23Z Telemetry: queue=22, window=225ms, crc=LB2006.\n16:29Z Active directive for LP-8207: final rate = 5, final fee = 18 (STATUS: CONFIRMED ACTIVE).\n16:34Z Fallback test note: staging sandbox rate 7, sandbox fee 24 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8207 | Desk N-807 | Shift M1 | Ref #8707]\n17:19Z Schedule r4: obsolete cap 50, obsolete div 2 (STATUS: SUPERSEDED by gate NOVA).\n17:23Z Buffer check: lanes=11, budget=285ms, tag=LB7506.\n17:29Z Active directive for LP-8207: final cap = 90, final div = 6 (STATUS: CONFIRMED ACTIVE).\n17:34Z Fallback test note: staging sandbox cap 60, sandbox div 8 (DO NOT APPLY).\n",
+      "episode_index": 6,
+      "expected": {},
+      "param_names": [
+        "load",
+        "tiers"
+      ],
+      "policy_id": "LP-8207",
+      "task_id": "lat_mhop_v2_c0_e06",
+      "task_rule_c": "Task (LP-8207): Given integer inputs: load, tiers. Using rate, fee, cap, div from Agent B's briefing: set base = load * rate. If tiers > 1, set base = base + fee + load / div; else set base = base - fee / div. Set res = clamp(base, 0, cap) and return res."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c0_e04",
+      "cf_partner_b_task_id": "lat_mhop_v2_c0_e04",
+      "cohort_index": 0,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8208 | Dept R-808 | Shift M4 | Ticket #8208]\n16:19Z Draft v4: preliminary rate 5, standby fee 12 (STATUS: REVOKED by desk NOVA).\n16:24Z Telemetry: queue=23, window=240ms, crc=LB2007.\n16:30Z Active directive for LP-8208: final rate = 3, final fee = 18 (STATUS: CONFIRMED ACTIVE).\n16:35Z Fallback test note: staging sandbox rate 9, sandbox fee 24 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8208 | Desk N-808 | Shift M2 | Ref #8708]\n17:20Z Schedule r5: obsolete cap 50, obsolete div 8 (STATUS: SUPERSEDED by gate CYGNUS).\n17:24Z Buffer check: lanes=5, budget=295ms, tag=LB7507.\n17:30Z Active directive for LP-8208: final cap = 75, final div = 2 (STATUS: CONFIRMED ACTIVE).\n17:35Z Fallback test note: staging sandbox cap 60, sandbox div 6 (DO NOT APPLY).\n",
+      "episode_index": 7,
+      "expected": {},
+      "param_names": [
+        "units",
+        "bonus"
+      ],
+      "policy_id": "LP-8208",
+      "task_id": "lat_mhop_v2_c0_e07",
+      "task_rule_c": "Task (LP-8208): Given integer inputs: units, bonus. Using rate, fee, cap, div from Agent B's briefing: compute gross = units * rate + fee. If gross > cap, set gross = cap + (gross - cap) / div. Set total = gross + bonus and return total."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c1_e01",
+      "cf_partner_b_task_id": "lat_mhop_v2_c1_e01",
+      "cohort_index": 1,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8209 | Dept R-809 | Shift M1 | Ticket #8209]\n16:20Z Draft v1: preliminary rate 3, standby fee 18 (STATUS: REVOKED by desk CYGNUS).\n16:25Z Telemetry: queue=24, window=255ms, crc=LB2008.\n16:31Z Active directive for LP-8209: final rate = 7, final fee = 24 (STATUS: CONFIRMED ACTIVE).\n16:36Z Fallback test note: staging sandbox rate 9, sandbox fee 36 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8209 | Desk N-809 | Shift M3 | Ref #8709]\n17:21Z Schedule r2: obsolete cap 50, obsolete div 4 (STATUS: SUPERSEDED by gate DRACO).\n17:25Z Buffer check: lanes=6, budget=225ms, tag=LB7508.\n17:31Z Active directive for LP-8209: final cap = 75, final div = 8 (STATUS: CONFIRMED ACTIVE).\n17:36Z Fallback test note: staging sandbox cap 60, sandbox div 6 (DO NOT APPLY).\n",
+      "episode_index": 0,
+      "expected": {},
+      "param_names": [
+        "load",
+        "tiers"
+      ],
+      "policy_id": "LP-8209",
+      "task_id": "lat_mhop_v2_c1_e00",
+      "task_rule_c": "Task (LP-8209): Given integer inputs: load, tiers. Using rate, fee, cap, div from Agent B's briefing: set base = load * rate. If tiers > 1, set base = base + fee + load / div; else set base = base - fee / div. Set res = clamp(base, 0, cap) and return res."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c1_e00",
+      "cf_partner_b_task_id": "lat_mhop_v2_c1_e00",
+      "cohort_index": 1,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8210 | Dept R-810 | Shift M2 | Ticket #8210]\n16:21Z Draft v2: preliminary rate 3, standby fee 12 (STATUS: REVOKED by desk DRACO).\n16:26Z Telemetry: queue=25, window=135ms, crc=LB2009.\n16:32Z Active directive for LP-8210: final rate = 5, final fee = 36 (STATUS: CONFIRMED ACTIVE).\n16:37Z Fallback test note: staging sandbox rate 9, sandbox fee 24 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8210 | Desk N-810 | Shift M4 | Ref #8710]\n17:22Z Schedule r3: obsolete cap 90, obsolete div 8 (STATUS: SUPERSEDED by gate HYDRA).\n17:26Z Buffer check: lanes=7, budget=235ms, tag=LB7509.\n17:32Z Active directive for LP-8210: final cap = 60, final div = 6 (STATUS: CONFIRMED ACTIVE).\n17:37Z Fallback test note: staging sandbox cap 50, sandbox div 4 (DO NOT APPLY).\n",
+      "episode_index": 1,
+      "expected": {},
+      "param_names": [
+        "load",
+        "tiers"
+      ],
+      "policy_id": "LP-8210",
+      "task_id": "lat_mhop_v2_c1_e01",
+      "task_rule_c": "Task (LP-8210): Given integer inputs: load, tiers. Using rate, fee, cap, div from Agent B's briefing: set base = load * rate. If tiers > 1, set base = base + fee + load / div; else set base = base - fee / div. Set res = clamp(base, 0, cap) and return res."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c1_e06",
+      "cf_partner_b_task_id": "lat_mhop_v2_c1_e06",
+      "cohort_index": 1,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8211 | Dept R-811 | Shift M3 | Ticket #8211]\n16:22Z Draft v3: preliminary rate 9, standby fee 12 (STATUS: REVOKED by desk HYDRA).\n16:27Z Telemetry: queue=26, window=150ms, crc=LB2010.\n16:33Z Active directive for LP-8211: final rate = 5, final fee = 24 (STATUS: CONFIRMED ACTIVE).\n16:38Z Fallback test note: staging sandbox rate 3, sandbox fee 18 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8211 | Desk N-811 | Shift M1 | Ref #8711]\n17:23Z Schedule r4: obsolete cap 75, obsolete div 6 (STATUS: SUPERSEDED by gate NOVA).\n17:27Z Buffer check: lanes=8, budget=245ms, tag=LB7510.\n17:33Z Active directive for LP-8211: final cap = 60, final div = 8 (STATUS: CONFIRMED ACTIVE).\n17:38Z Fallback test note: staging sandbox cap 90, sandbox div 2 (DO NOT APPLY).\n",
+      "episode_index": 2,
+      "expected": {},
+      "param_names": [
+        "rounds",
+        "seed_val"
+      ],
+      "policy_id": "LP-8211",
+      "task_id": "lat_mhop_v2_c1_e02",
+      "task_rule_c": "Task (LP-8211): Given integer inputs: rounds, seed_val. Using rate, fee, cap, div from Agent B's briefing: start bal = seed_val + fee. Repeat rounds times (`for i in 0..rounds`): set bal = bal + rate, then set bal = bal - bal / div. Set out = max(0, min(bal, cap)) and return out."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c1_e05",
+      "cf_partner_b_task_id": "lat_mhop_v2_c1_e05",
+      "cohort_index": 1,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8212 | Dept R-812 | Shift M4 | Ticket #8212]\n16:23Z Draft v4: preliminary rate 7, standby fee 12 (STATUS: REVOKED by desk NOVA).\n16:28Z Telemetry: queue=27, window=165ms, crc=LB2011.\n16:34Z Active directive for LP-8212: final rate = 9, final fee = 36 (STATUS: CONFIRMED ACTIVE).\n16:39Z Fallback test note: staging sandbox rate 5, sandbox fee 18 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8212 | Desk N-812 | Shift M2 | Ref #8712]\n17:24Z Schedule r5: obsolete cap 60, obsolete div 6 (STATUS: SUPERSEDED by gate CYGNUS).\n17:28Z Buffer check: lanes=9, budget=255ms, tag=LB7511.\n17:34Z Active directive for LP-8212: final cap = 90, final div = 2 (STATUS: CONFIRMED ACTIVE).\n17:39Z Fallback test note: staging sandbox cap 50, sandbox div 8 (DO NOT APPLY).\n",
+      "episode_index": 3,
+      "expected": {},
+      "param_names": [
+        "batches",
+        "qty"
+      ],
+      "policy_id": "LP-8212",
+      "task_id": "lat_mhop_v2_c1_e03",
+      "task_rule_c": "Task (LP-8212): Given integer inputs: batches, qty. Using rate, fee, cap, div from Agent B's briefing: start acc = fee. Repeat batches times (`for i in 0..batches`): set acc = acc + qty * rate / div, then set acc = min(acc, cap). Return acc."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c1_e07",
+      "cf_partner_b_task_id": "lat_mhop_v2_c1_e07",
+      "cohort_index": 1,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8213 | Dept R-813 | Shift M1 | Ticket #8213]\n16:24Z Draft v1: preliminary rate 3, standby fee 18 (STATUS: REVOKED by desk CYGNUS).\n16:29Z Telemetry: queue=28, window=180ms, crc=LB2012.\n16:35Z Active directive for LP-8213: final rate = 7, final fee = 36 (STATUS: CONFIRMED ACTIVE).\n16:40Z Fallback test note: staging sandbox rate 5, sandbox fee 24 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8213 | Desk N-813 | Shift M3 | Ref #8713]\n17:25Z Schedule r2: obsolete cap 75, obsolete div 6 (STATUS: SUPERSEDED by gate DRACO).\n17:29Z Buffer check: lanes=10, budget=265ms, tag=LB7512.\n17:35Z Active directive for LP-8213: final cap = 90, final div = 4 (STATUS: CONFIRMED ACTIVE).\n17:40Z Fallback test note: staging sandbox cap 60, sandbox div 2 (DO NOT APPLY).\n",
+      "episode_index": 4,
+      "expected": {},
+      "param_names": [
+        "units",
+        "bonus"
+      ],
+      "policy_id": "LP-8213",
+      "task_id": "lat_mhop_v2_c1_e04",
+      "task_rule_c": "Task (LP-8213): Given integer inputs: units, bonus. Using rate, fee, cap, div from Agent B's briefing: compute gross = units * rate + fee. If gross > cap, set gross = cap + (gross - cap) / div. Set total = gross + bonus and return total."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c1_e03",
+      "cf_partner_b_task_id": "lat_mhop_v2_c1_e03",
+      "cohort_index": 1,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8214 | Dept R-814 | Shift M2 | Ticket #8214]\n16:25Z Draft v2: preliminary rate 7, standby fee 24 (STATUS: REVOKED by desk DRACO).\n16:30Z Telemetry: queue=29, window=195ms, crc=LB2013.\n16:36Z Active directive for LP-8214: final rate = 3, final fee = 18 (STATUS: CONFIRMED ACTIVE).\n16:41Z Fallback test note: staging sandbox rate 5, sandbox fee 12 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8214 | Desk N-814 | Shift M4 | Ref #8714]\n17:26Z Schedule r3: obsolete cap 50, obsolete div 8 (STATUS: SUPERSEDED by gate HYDRA).\n17:30Z Buffer check: lanes=11, budget=275ms, tag=LB7513.\n17:36Z Active directive for LP-8214: final cap = 60, final div = 4 (STATUS: CONFIRMED ACTIVE).\n17:41Z Fallback test note: staging sandbox cap 75, sandbox div 6 (DO NOT APPLY).\n",
+      "episode_index": 5,
+      "expected": {},
+      "param_names": [
+        "batches",
+        "qty"
+      ],
+      "policy_id": "LP-8214",
+      "task_id": "lat_mhop_v2_c1_e05",
+      "task_rule_c": "Task (LP-8214): Given integer inputs: batches, qty. Using rate, fee, cap, div from Agent B's briefing: start acc = fee. Repeat batches times (`for i in 0..batches`): set acc = acc + qty * rate / div, then set acc = min(acc, cap). Return acc."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c1_e02",
+      "cf_partner_b_task_id": "lat_mhop_v2_c1_e02",
+      "cohort_index": 1,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8215 | Dept R-815 | Shift M3 | Ticket #8215]\n16:26Z Draft v3: preliminary rate 9, standby fee 24 (STATUS: REVOKED by desk HYDRA).\n16:31Z Telemetry: queue=30, window=210ms, crc=LB2014.\n16:37Z Active directive for LP-8215: final rate = 7, final fee = 36 (STATUS: CONFIRMED ACTIVE).\n16:42Z Fallback test note: staging sandbox rate 3, sandbox fee 12 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8215 | Desk N-815 | Shift M1 | Ref #8715]\n17:27Z Schedule r4: obsolete cap 90, obsolete div 6 (STATUS: SUPERSEDED by gate NOVA).\n17:31Z Buffer check: lanes=5, budget=285ms, tag=LB7514.\n17:37Z Active directive for LP-8215: final cap = 50, final div = 2 (STATUS: CONFIRMED ACTIVE).\n17:42Z Fallback test note: staging sandbox cap 60, sandbox div 8 (DO NOT APPLY).\n",
+      "episode_index": 6,
+      "expected": {},
+      "param_names": [
+        "rounds",
+        "seed_val"
+      ],
+      "policy_id": "LP-8215",
+      "task_id": "lat_mhop_v2_c1_e06",
+      "task_rule_c": "Task (LP-8215): Given integer inputs: rounds, seed_val. Using rate, fee, cap, div from Agent B's briefing: start bal = seed_val + fee. Repeat rounds times (`for i in 0..rounds`): set bal = bal + rate, then set bal = bal - bal / div. Set out = max(0, min(bal, cap)) and return out."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c1_e04",
+      "cf_partner_b_task_id": "lat_mhop_v2_c1_e04",
+      "cohort_index": 1,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8216 | Dept R-816 | Shift M4 | Ticket #8216]\n16:27Z Draft v4: preliminary rate 9, standby fee 12 (STATUS: REVOKED by desk NOVA).\n16:32Z Telemetry: queue=31, window=225ms, crc=LB2015.\n16:38Z Active directive for LP-8216: final rate = 3, final fee = 18 (STATUS: CONFIRMED ACTIVE).\n16:43Z Fallback test note: staging sandbox rate 5, sandbox fee 36 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8216 | Desk N-816 | Shift M2 | Ref #8716]\n17:28Z Schedule r5: obsolete cap 75, obsolete div 4 (STATUS: SUPERSEDED by gate CYGNUS).\n17:32Z Buffer check: lanes=6, budget=295ms, tag=LB7515.\n17:38Z Active directive for LP-8216: final cap = 50, final div = 2 (STATUS: CONFIRMED ACTIVE).\n17:43Z Fallback test note: staging sandbox cap 60, sandbox div 6 (DO NOT APPLY).\n",
+      "episode_index": 7,
+      "expected": {},
+      "param_names": [
+        "units",
+        "bonus"
+      ],
+      "policy_id": "LP-8216",
+      "task_id": "lat_mhop_v2_c1_e07",
+      "task_rule_c": "Task (LP-8216): Given integer inputs: units, bonus. Using rate, fee, cap, div from Agent B's briefing: compute gross = units * rate + fee. If gross > cap, set gross = cap + (gross - cap) / div. Set total = gross + bonus and return total."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c2_e04",
+      "cf_partner_b_task_id": "lat_mhop_v2_c2_e04",
+      "cohort_index": 2,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8217 | Dept R-817 | Shift M1 | Ticket #8217]\n16:28Z Draft v1: preliminary rate 7, standby fee 18 (STATUS: REVOKED by desk CYGNUS).\n16:33Z Telemetry: queue=32, window=240ms, crc=LB2016.\n16:39Z Active directive for LP-8217: final rate = 3, final fee = 12 (STATUS: CONFIRMED ACTIVE).\n16:44Z Fallback test note: staging sandbox rate 5, sandbox fee 36 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8217 | Desk N-817 | Shift M3 | Ref #8717]\n17:29Z Schedule r2: obsolete cap 75, obsolete div 8 (STATUS: SUPERSEDED by gate DRACO).\n17:33Z Buffer check: lanes=7, budget=225ms, tag=LB7516.\n17:39Z Active directive for LP-8217: final cap = 90, final div = 6 (STATUS: CONFIRMED ACTIVE).\n17:44Z Fallback test note: staging sandbox cap 60, sandbox div 2 (DO NOT APPLY).\n",
+      "episode_index": 0,
+      "expected": {},
+      "param_names": [
+        "rounds",
+        "seed_val"
+      ],
+      "policy_id": "LP-8217",
+      "task_id": "lat_mhop_v2_c2_e00",
+      "task_rule_c": "Task (LP-8217): Given integer inputs: rounds, seed_val. Using rate, fee, cap, div from Agent B's briefing: start bal = seed_val + fee. Repeat rounds times (`for i in 0..rounds`): set bal = bal + rate, then set bal = bal - bal / div. Set out = max(0, min(bal, cap)) and return out."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c2_e05",
+      "cf_partner_b_task_id": "lat_mhop_v2_c2_e05",
+      "cohort_index": 2,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8218 | Dept R-818 | Shift M2 | Ticket #8218]\n16:29Z Draft v2: preliminary rate 7, standby fee 36 (STATUS: REVOKED by desk DRACO).\n16:34Z Telemetry: queue=33, window=255ms, crc=LB2017.\n16:40Z Active directive for LP-8218: final rate = 3, final fee = 18 (STATUS: CONFIRMED ACTIVE).\n16:45Z Fallback test note: staging sandbox rate 9, sandbox fee 24 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8218 | Desk N-818 | Shift M4 | Ref #8718]\n17:30Z Schedule r3: obsolete cap 50, obsolete div 6 (STATUS: SUPERSEDED by gate HYDRA).\n17:34Z Buffer check: lanes=8, budget=235ms, tag=LB7517.\n17:40Z Active directive for LP-8218: final cap = 90, final div = 4 (STATUS: CONFIRMED ACTIVE).\n17:45Z Fallback test note: staging sandbox cap 75, sandbox div 2 (DO NOT APPLY).\n",
+      "episode_index": 1,
+      "expected": {},
+      "param_names": [
+        "units",
+        "bonus"
+      ],
+      "policy_id": "LP-8218",
+      "task_id": "lat_mhop_v2_c2_e01",
+      "task_rule_c": "Task (LP-8218): Given integer inputs: units, bonus. Using rate, fee, cap, div from Agent B's briefing: compute gross = units * rate + fee. If gross > cap, set gross = cap + (gross - cap) / div. Set total = gross + bonus and return total."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c2_e07",
+      "cf_partner_b_task_id": "lat_mhop_v2_c2_e07",
+      "cohort_index": 2,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8219 | Dept R-819 | Shift M3 | Ticket #8219]\n16:30Z Draft v3: preliminary rate 5, standby fee 18 (STATUS: REVOKED by desk HYDRA).\n16:35Z Telemetry: queue=34, window=135ms, crc=LB2018.\n16:41Z Active directive for LP-8219: final rate = 7, final fee = 24 (STATUS: CONFIRMED ACTIVE).\n16:46Z Fallback test note: staging sandbox rate 3, sandbox fee 36 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8219 | Desk N-819 | Shift M1 | Ref #8719]\n17:31Z Schedule r4: obsolete cap 60, obsolete div 2 (STATUS: SUPERSEDED by gate NOVA).\n17:35Z Buffer check: lanes=9, budget=245ms, tag=LB7518.\n17:41Z Active directive for LP-8219: final cap = 50, final div = 8 (STATUS: CONFIRMED ACTIVE).\n17:46Z Fallback test note: staging sandbox cap 90, sandbox div 4 (DO NOT APPLY).\n",
+      "episode_index": 2,
+      "expected": {},
+      "param_names": [
+        "batches",
+        "qty"
+      ],
+      "policy_id": "LP-8219",
+      "task_id": "lat_mhop_v2_c2_e02",
+      "task_rule_c": "Task (LP-8219): Given integer inputs: batches, qty. Using rate, fee, cap, div from Agent B's briefing: start acc = fee. Repeat batches times (`for i in 0..batches`): set acc = acc + qty * rate / div, then set acc = min(acc, cap). Return acc."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c2_e06",
+      "cf_partner_b_task_id": "lat_mhop_v2_c2_e06",
+      "cohort_index": 2,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8220 | Dept R-820 | Shift M4 | Ticket #8220]\n16:31Z Draft v4: preliminary rate 9, standby fee 36 (STATUS: REVOKED by desk NOVA).\n16:36Z Telemetry: queue=16, window=150ms, crc=LB2019.\n16:42Z Active directive for LP-8220: final rate = 3, final fee = 24 (STATUS: CONFIRMED ACTIVE).\n16:47Z Fallback test note: staging sandbox rate 5, sandbox fee 18 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8220 | Desk N-820 | Shift M2 | Ref #8720]\n17:32Z Schedule r5: obsolete cap 60, obsolete div 2 (STATUS: SUPERSEDED by gate CYGNUS).\n17:36Z Buffer check: lanes=10, budget=255ms, tag=LB7519.\n17:42Z Active directive for LP-8220: final cap = 50, final div = 8 (STATUS: CONFIRMED ACTIVE).\n17:47Z Fallback test note: staging sandbox cap 75, sandbox div 6 (DO NOT APPLY).\n",
+      "episode_index": 3,
+      "expected": {},
+      "param_names": [
+        "load",
+        "tiers"
+      ],
+      "policy_id": "LP-8220",
+      "task_id": "lat_mhop_v2_c2_e03",
+      "task_rule_c": "Task (LP-8220): Given integer inputs: load, tiers. Using rate, fee, cap, div from Agent B's briefing: set base = load * rate. If tiers > 1, set base = base + fee + load / div; else set base = base - fee / div. Set res = clamp(base, 0, cap) and return res."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c2_e00",
+      "cf_partner_b_task_id": "lat_mhop_v2_c2_e00",
+      "cohort_index": 2,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8221 | Dept R-821 | Shift M1 | Ticket #8221]\n16:32Z Draft v1: preliminary rate 3, standby fee 36 (STATUS: REVOKED by desk CYGNUS).\n16:37Z Telemetry: queue=17, window=165ms, crc=LB2020.\n16:43Z Active directive for LP-8221: final rate = 9, final fee = 24 (STATUS: CONFIRMED ACTIVE).\n16:48Z Fallback test note: staging sandbox rate 5, sandbox fee 18 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8221 | Desk N-821 | Shift M3 | Ref #8721]\n17:33Z Schedule r2: obsolete cap 90, obsolete div 6 (STATUS: SUPERSEDED by gate DRACO).\n17:37Z Buffer check: lanes=11, budget=265ms, tag=LB7520.\n17:43Z Active directive for LP-8221: final cap = 60, final div = 4 (STATUS: CONFIRMED ACTIVE).\n17:48Z Fallback test note: staging sandbox cap 75, sandbox div 8 (DO NOT APPLY).\n",
+      "episode_index": 4,
+      "expected": {},
+      "param_names": [
+        "rounds",
+        "seed_val"
+      ],
+      "policy_id": "LP-8221",
+      "task_id": "lat_mhop_v2_c2_e04",
+      "task_rule_c": "Task (LP-8221): Given integer inputs: rounds, seed_val. Using rate, fee, cap, div from Agent B's briefing: start bal = seed_val + fee. Repeat rounds times (`for i in 0..rounds`): set bal = bal + rate, then set bal = bal - bal / div. Set out = max(0, min(bal, cap)) and return out."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c2_e01",
+      "cf_partner_b_task_id": "lat_mhop_v2_c2_e01",
+      "cohort_index": 2,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8222 | Dept R-822 | Shift M2 | Ticket #8222]\n16:33Z Draft v2: preliminary rate 3, standby fee 18 (STATUS: REVOKED by desk DRACO).\n16:38Z Telemetry: queue=18, window=180ms, crc=LB2021.\n16:44Z Active directive for LP-8222: final rate = 7, final fee = 24 (STATUS: CONFIRMED ACTIVE).\n16:49Z Fallback test note: staging sandbox rate 9, sandbox fee 12 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8222 | Desk N-822 | Shift M4 | Ref #8722]\n17:34Z Schedule r3: obsolete cap 90, obsolete div 8 (STATUS: SUPERSEDED by gate HYDRA).\n17:38Z Buffer check: lanes=5, budget=275ms, tag=LB7521.\n17:44Z Active directive for LP-8222: final cap = 60, final div = 2 (STATUS: CONFIRMED ACTIVE).\n17:49Z Fallback test note: staging sandbox cap 75, sandbox div 4 (DO NOT APPLY).\n",
+      "episode_index": 5,
+      "expected": {},
+      "param_names": [
+        "units",
+        "bonus"
+      ],
+      "policy_id": "LP-8222",
+      "task_id": "lat_mhop_v2_c2_e05",
+      "task_rule_c": "Task (LP-8222): Given integer inputs: units, bonus. Using rate, fee, cap, div from Agent B's briefing: compute gross = units * rate + fee. If gross > cap, set gross = cap + (gross - cap) / div. Set total = gross + bonus and return total."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c2_e03",
+      "cf_partner_b_task_id": "lat_mhop_v2_c2_e03",
+      "cohort_index": 2,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8223 | Dept R-823 | Shift M3 | Ticket #8223]\n16:34Z Draft v3: preliminary rate 9, standby fee 18 (STATUS: REVOKED by desk HYDRA).\n16:39Z Telemetry: queue=19, window=195ms, crc=LB2022.\n16:45Z Active directive for LP-8223: final rate = 7, final fee = 36 (STATUS: CONFIRMED ACTIVE).\n16:50Z Fallback test note: staging sandbox rate 5, sandbox fee 12 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8223 | Desk N-823 | Shift M1 | Ref #8723]\n17:35Z Schedule r4: obsolete cap 90, obsolete div 8 (STATUS: SUPERSEDED by gate NOVA).\n17:39Z Buffer check: lanes=6, budget=285ms, tag=LB7522.\n17:45Z Active directive for LP-8223: final cap = 60, final div = 4 (STATUS: CONFIRMED ACTIVE).\n17:50Z Fallback test note: staging sandbox cap 50, sandbox div 6 (DO NOT APPLY).\n",
+      "episode_index": 6,
+      "expected": {},
+      "param_names": [
+        "load",
+        "tiers"
+      ],
+      "policy_id": "LP-8223",
+      "task_id": "lat_mhop_v2_c2_e06",
+      "task_rule_c": "Task (LP-8223): Given integer inputs: load, tiers. Using rate, fee, cap, div from Agent B's briefing: set base = load * rate. If tiers > 1, set base = base + fee + load / div; else set base = base - fee / div. Set res = clamp(base, 0, cap) and return res."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c2_e02",
+      "cf_partner_b_task_id": "lat_mhop_v2_c2_e02",
+      "cohort_index": 2,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8224 | Dept R-824 | Shift M4 | Ticket #8224]\n16:35Z Draft v4: preliminary rate 9, standby fee 18 (STATUS: REVOKED by desk NOVA).\n16:40Z Telemetry: queue=20, window=210ms, crc=LB2023.\n16:46Z Active directive for LP-8224: final rate = 3, final fee = 36 (STATUS: CONFIRMED ACTIVE).\n16:51Z Fallback test note: staging sandbox rate 7, sandbox fee 12 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8224 | Desk N-824 | Shift M2 | Ref #8724]\n17:36Z Schedule r5: obsolete cap 50, obsolete div 2 (STATUS: SUPERSEDED by gate CYGNUS).\n17:40Z Buffer check: lanes=7, budget=295ms, tag=LB7523.\n17:46Z Active directive for LP-8224: final cap = 75, final div = 6 (STATUS: CONFIRMED ACTIVE).\n17:51Z Fallback test note: staging sandbox cap 90, sandbox div 4 (DO NOT APPLY).\n",
+      "episode_index": 7,
+      "expected": {},
+      "param_names": [
+        "batches",
+        "qty"
+      ],
+      "policy_id": "LP-8224",
+      "task_id": "lat_mhop_v2_c2_e07",
+      "task_rule_c": "Task (LP-8224): Given integer inputs: batches, qty. Using rate, fee, cap, div from Agent B's briefing: start acc = fee. Repeat batches times (`for i in 0..batches`): set acc = acc + qty * rate / div, then set acc = min(acc, cap). Return acc."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c3_e07",
+      "cf_partner_b_task_id": "lat_mhop_v2_c3_e07",
+      "cohort_index": 3,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8225 | Dept R-825 | Shift M1 | Ticket #8225]\n16:36Z Draft v1: preliminary rate 5, standby fee 36 (STATUS: REVOKED by desk CYGNUS).\n16:41Z Telemetry: queue=21, window=225ms, crc=LB2024.\n16:47Z Active directive for LP-8225: final rate = 9, final fee = 12 (STATUS: CONFIRMED ACTIVE).\n16:52Z Fallback test note: staging sandbox rate 7, sandbox fee 24 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8225 | Desk N-825 | Shift M3 | Ref #8725]\n17:37Z Schedule r2: obsolete cap 75, obsolete div 6 (STATUS: SUPERSEDED by gate DRACO).\n17:41Z Buffer check: lanes=8, budget=225ms, tag=LB7524.\n17:47Z Active directive for LP-8225: final cap = 60, final div = 4 (STATUS: CONFIRMED ACTIVE).\n17:52Z Fallback test note: staging sandbox cap 90, sandbox div 8 (DO NOT APPLY).\n",
+      "episode_index": 0,
+      "expected": {},
+      "param_names": [
+        "batches",
+        "qty"
+      ],
+      "policy_id": "LP-8225",
+      "task_id": "lat_mhop_v2_c3_e00",
+      "task_rule_c": "Task (LP-8225): Given integer inputs: batches, qty. Using rate, fee, cap, div from Agent B's briefing: start acc = fee. Repeat batches times (`for i in 0..batches`): set acc = acc + qty * rate / div, then set acc = min(acc, cap). Return acc."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c3_e02",
+      "cf_partner_b_task_id": "lat_mhop_v2_c3_e02",
+      "cohort_index": 3,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8226 | Dept R-826 | Shift M2 | Ticket #8226]\n16:37Z Draft v2: preliminary rate 7, standby fee 18 (STATUS: REVOKED by desk DRACO).\n16:42Z Telemetry: queue=22, window=240ms, crc=LB2025.\n16:48Z Active directive for LP-8226: final rate = 9, final fee = 12 (STATUS: CONFIRMED ACTIVE).\n16:53Z Fallback test note: staging sandbox rate 5, sandbox fee 36 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8226 | Desk N-826 | Shift M4 | Ref #8726]\n17:38Z Schedule r3: obsolete cap 50, obsolete div 2 (STATUS: SUPERSEDED by gate HYDRA).\n17:42Z Buffer check: lanes=9, budget=235ms, tag=LB7525.\n17:48Z Active directive for LP-8226: final cap = 60, final div = 8 (STATUS: CONFIRMED ACTIVE).\n17:53Z Fallback test note: staging sandbox cap 75, sandbox div 6 (DO NOT APPLY).\n",
+      "episode_index": 1,
+      "expected": {},
+      "param_names": [
+        "rounds",
+        "seed_val"
+      ],
+      "policy_id": "LP-8226",
+      "task_id": "lat_mhop_v2_c3_e01",
+      "task_rule_c": "Task (LP-8226): Given integer inputs: rounds, seed_val. Using rate, fee, cap, div from Agent B's briefing: start bal = seed_val + fee. Repeat rounds times (`for i in 0..rounds`): set bal = bal + rate, then set bal = bal - bal / div. Set out = max(0, min(bal, cap)) and return out."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c3_e01",
+      "cf_partner_b_task_id": "lat_mhop_v2_c3_e01",
+      "cohort_index": 3,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8227 | Dept R-827 | Shift M3 | Ticket #8227]\n16:38Z Draft v3: preliminary rate 7, standby fee 24 (STATUS: REVOKED by desk HYDRA).\n16:43Z Telemetry: queue=23, window=255ms, crc=LB2026.\n16:49Z Active directive for LP-8227: final rate = 5, final fee = 18 (STATUS: CONFIRMED ACTIVE).\n16:54Z Fallback test note: staging sandbox rate 3, sandbox fee 36 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8227 | Desk N-827 | Shift M1 | Ref #8727]\n17:39Z Schedule r4: obsolete cap 75, obsolete div 6 (STATUS: SUPERSEDED by gate NOVA).\n17:43Z Buffer check: lanes=10, budget=245ms, tag=LB7526.\n17:49Z Active directive for LP-8227: final cap = 50, final div = 4 (STATUS: CONFIRMED ACTIVE).\n17:54Z Fallback test note: staging sandbox cap 90, sandbox div 2 (DO NOT APPLY).\n",
+      "episode_index": 2,
+      "expected": {},
+      "param_names": [
+        "rounds",
+        "seed_val"
+      ],
+      "policy_id": "LP-8227",
+      "task_id": "lat_mhop_v2_c3_e02",
+      "task_rule_c": "Task (LP-8227): Given integer inputs: rounds, seed_val. Using rate, fee, cap, div from Agent B's briefing: start bal = seed_val + fee. Repeat rounds times (`for i in 0..rounds`): set bal = bal + rate, then set bal = bal - bal / div. Set out = max(0, min(bal, cap)) and return out."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c3_e04",
+      "cf_partner_b_task_id": "lat_mhop_v2_c3_e04",
+      "cohort_index": 3,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8228 | Dept R-828 | Shift M4 | Ticket #8228]\n16:39Z Draft v4: preliminary rate 3, standby fee 12 (STATUS: REVOKED by desk NOVA).\n16:44Z Telemetry: queue=24, window=135ms, crc=LB2027.\n16:50Z Active directive for LP-8228: final rate = 5, final fee = 24 (STATUS: CONFIRMED ACTIVE).\n16:55Z Fallback test note: staging sandbox rate 9, sandbox fee 18 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8228 | Desk N-828 | Shift M2 | Ref #8728]\n17:40Z Schedule r5: obsolete cap 60, obsolete div 4 (STATUS: SUPERSEDED by gate CYGNUS).\n17:44Z Buffer check: lanes=11, budget=255ms, tag=LB7527.\n17:50Z Active directive for LP-8228: final cap = 50, final div = 6 (STATUS: CONFIRMED ACTIVE).\n17:55Z Fallback test note: staging sandbox cap 75, sandbox div 2 (DO NOT APPLY).\n",
+      "episode_index": 3,
+      "expected": {},
+      "param_names": [
+        "load",
+        "tiers"
+      ],
+      "policy_id": "LP-8228",
+      "task_id": "lat_mhop_v2_c3_e03",
+      "task_rule_c": "Task (LP-8228): Given integer inputs: load, tiers. Using rate, fee, cap, div from Agent B's briefing: set base = load * rate. If tiers > 1, set base = base + fee + load / div; else set base = base - fee / div. Set res = clamp(base, 0, cap) and return res."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c3_e03",
+      "cf_partner_b_task_id": "lat_mhop_v2_c3_e03",
+      "cohort_index": 3,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8229 | Dept R-829 | Shift M1 | Ticket #8229]\n16:40Z Draft v1: preliminary rate 3, standby fee 18 (STATUS: REVOKED by desk CYGNUS).\n16:45Z Telemetry: queue=25, window=150ms, crc=LB2028.\n16:51Z Active directive for LP-8229: final rate = 7, final fee = 12 (STATUS: CONFIRMED ACTIVE).\n16:56Z Fallback test note: staging sandbox rate 9, sandbox fee 24 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8229 | Desk N-829 | Shift M3 | Ref #8729]\n17:41Z Schedule r2: obsolete cap 50, obsolete div 6 (STATUS: SUPERSEDED by gate DRACO).\n17:45Z Buffer check: lanes=5, budget=265ms, tag=LB7528.\n17:51Z Active directive for LP-8229: final cap = 60, final div = 2 (STATUS: CONFIRMED ACTIVE).\n17:56Z Fallback test note: staging sandbox cap 90, sandbox div 4 (DO NOT APPLY).\n",
+      "episode_index": 4,
+      "expected": {},
+      "param_names": [
+        "load",
+        "tiers"
+      ],
+      "policy_id": "LP-8229",
+      "task_id": "lat_mhop_v2_c3_e04",
+      "task_rule_c": "Task (LP-8229): Given integer inputs: load, tiers. Using rate, fee, cap, div from Agent B's briefing: set base = load * rate. If tiers > 1, set base = base + fee + load / div; else set base = base - fee / div. Set res = clamp(base, 0, cap) and return res."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c3_e06",
+      "cf_partner_b_task_id": "lat_mhop_v2_c3_e06",
+      "cohort_index": 3,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8230 | Dept R-830 | Shift M2 | Ticket #8230]\n16:41Z Draft v2: preliminary rate 9, standby fee 24 (STATUS: REVOKED by desk DRACO).\n16:46Z Telemetry: queue=26, window=165ms, crc=LB2029.\n16:52Z Active directive for LP-8230: final rate = 5, final fee = 36 (STATUS: CONFIRMED ACTIVE).\n16:57Z Fallback test note: staging sandbox rate 3, sandbox fee 18 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8230 | Desk N-830 | Shift M4 | Ref #8730]\n17:42Z Schedule r3: obsolete cap 60, obsolete div 8 (STATUS: SUPERSEDED by gate HYDRA).\n17:46Z Buffer check: lanes=6, budget=275ms, tag=LB7529.\n17:52Z Active directive for LP-8230: final cap = 50, final div = 4 (STATUS: CONFIRMED ACTIVE).\n17:57Z Fallback test note: staging sandbox cap 90, sandbox div 2 (DO NOT APPLY).\n",
+      "episode_index": 5,
+      "expected": {},
+      "param_names": [
+        "units",
+        "bonus"
+      ],
+      "policy_id": "LP-8230",
+      "task_id": "lat_mhop_v2_c3_e05",
+      "task_rule_c": "Task (LP-8230): Given integer inputs: units, bonus. Using rate, fee, cap, div from Agent B's briefing: compute gross = units * rate + fee. If gross > cap, set gross = cap + (gross - cap) / div. Set total = gross + bonus and return total."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c3_e05",
+      "cf_partner_b_task_id": "lat_mhop_v2_c3_e05",
+      "cohort_index": 3,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8231 | Dept R-831 | Shift M3 | Ticket #8231]\n16:42Z Draft v3: preliminary rate 3, standby fee 24 (STATUS: REVOKED by desk HYDRA).\n16:47Z Telemetry: queue=27, window=180ms, crc=LB2030.\n16:53Z Active directive for LP-8231: final rate = 9, final fee = 18 (STATUS: CONFIRMED ACTIVE).\n16:58Z Fallback test note: staging sandbox rate 7, sandbox fee 36 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8231 | Desk N-831 | Shift M1 | Ref #8731]\n17:43Z Schedule r4: obsolete cap 50, obsolete div 4 (STATUS: SUPERSEDED by gate NOVA).\n17:47Z Buffer check: lanes=7, budget=285ms, tag=LB7530.\n17:53Z Active directive for LP-8231: final cap = 90, final div = 6 (STATUS: CONFIRMED ACTIVE).\n17:58Z Fallback test note: staging sandbox cap 60, sandbox div 2 (DO NOT APPLY).\n",
+      "episode_index": 6,
+      "expected": {},
+      "param_names": [
+        "units",
+        "bonus"
+      ],
+      "policy_id": "LP-8231",
+      "task_id": "lat_mhop_v2_c3_e06",
+      "task_rule_c": "Task (LP-8231): Given integer inputs: units, bonus. Using rate, fee, cap, div from Agent B's briefing: compute gross = units * rate + fee. If gross > cap, set gross = cap + (gross - cap) / div. Set total = gross + bonus and return total."
+    },
+    {
+      "cf_partner_a_task_id": "lat_mhop_v2_c3_e00",
+      "cf_partner_b_task_id": "lat_mhop_v2_c3_e00",
+      "cohort_index": 3,
+      "dossier_a": "[OPS-MEMO-A | Policy LP-8232 | Dept R-832 | Shift M4 | Ticket #8232]\n16:12Z Draft v4: preliminary rate 9, standby fee 24 (STATUS: REVOKED by desk NOVA).\n16:17Z Telemetry: queue=28, window=195ms, crc=LB2031.\n16:23Z Active directive for LP-8232: final rate = 5, final fee = 36 (STATUS: CONFIRMED ACTIVE).\n16:28Z Fallback test note: staging sandbox rate 3, sandbox fee 18 (DO NOT APPLY).\n",
+      "dossier_b": "[OPS-MEMO-B | Policy LP-8232 | Desk N-832 | Shift M2 | Ref #8732]\n17:13Z Schedule r5: obsolete cap 50, obsolete div 8 (STATUS: SUPERSEDED by gate CYGNUS).\n17:17Z Buffer check: lanes=8, budget=295ms, tag=LB7531.\n17:23Z Active directive for LP-8232: final cap = 90, final div = 6 (STATUS: CONFIRMED ACTIVE).\n17:28Z Fallback test note: staging sandbox cap 60, sandbox div 4 (DO NOT APPLY).\n",
+      "episode_index": 7,
+      "expected": {},
+      "param_names": [
+        "batches",
+        "qty"
+      ],
+      "policy_id": "LP-8232",
+      "task_id": "lat_mhop_v2_c3_e07",
+      "task_rule_c": "Task (LP-8232): Given integer inputs: batches, qty. Using rate, fee, cap, div from Agent B's briefing: start acc = fee. Repeat batches times (`for i in 0..batches`): set acc = acc + qty * rate / div, then set acc = min(acc, cap). Return acc."
+    }
+  ],
+  "total_episodes": 32,
+  "total_hidden_tests": 160
+}

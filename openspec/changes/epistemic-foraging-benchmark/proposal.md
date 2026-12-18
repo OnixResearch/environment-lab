@@ -1,0 +1,26 @@
+# Epistemic-Foraging Benchmark with Uncertainty Budgets and Anti-Dark-Room Stagnation Check (`#14`)
+
+## Why
+
+Goal-directed agency in partially observable task environments requires taking explicit, costly information-gathering actions to reduce uncertainty before executing an irreversible commit action—without collapsing into the **Dark Room** failure mode (avoiding commit risk by looping passive wait or redundant zero-information query actions indefinitely).
+
+This generalizes the hidden-context structure that proved decisive in `OnixResearch/rsi-lab`'s `nontrivial_local_vs_remote` lockbox benchmark (`populations/envlab-nontrivial-lockbox-v1` and `v2`), where blind or static policies cap at `<= 50%` because the correct action depends on latent state that must be queried before committing. In addition, external-memory systems such as `OnixResearch/mneme` require agents to respect retraction and supersession semantics rather than blindly trusting stale entries. Environment Lab owns task contracts, observable/hidden state splits, explicit action/uncertainty budgets, stripped public-task exports (`expected: {}`), single-use lockbox ledgers, and independent locked checkers.
+
+## Hypothesis and Comparison Structure
+
+- **Hypothesis**: Defining a deterministic, seeded, hidden-state epistemic-foraging task family (`epistemic-foraging-v1`) with strict step, query, and uncertainty budgets, `mneme`-style retractable memory distractors, stripped public-task exports (`expected: {}`), single-use lockbox enforcement, and an independent pure-Rust checker with an explicit anti-Dark-Room stagnation check will cleanly separate:
+  1. `blind_commit_baseline` (never queries -> caps at `<= 50%`, specifically `12/48 = 25.0%` on the 4-way balanced held-out split);
+  2. `dark_room_stagnation_control` (loops passive `Wait` or redundant repeat-query actions to avoid commit risk -> scored `0/48` on accepted tasks AND explicitly flagged `dark_room_stagnation: true` on `48/48` episodes);
+  3. `over_query_budget_exhaustion_control` (queries exhaustively past the step/query/uncertainty cap -> rejected `0/48` with `48/48` budget violations even when committing the right decision);
+  4. `stale_retracted_trap_control` (blindly trusts a `Retracted` or `Superseded` memory entry without honoring retraction status -> rejected `0/48` with `48/48` retraction-trap failures);
+  5. `epistemic_forager_oracle` (queries selectively via `QueryPeer`, `QueryMemory`, and conditional `ProbeTool` fallback on unreplaced retractions, honors retractions, and commits within budget -> `48/48 = 100%` accepted, `dark_room_stagnation: false`, `0` budget violations, `0` retraction-trap failures).
+- **Baseline**: `blind_commit_baseline` (zero-query immediate commit) paired against `epistemic_forager_oracle` across 4 held-out cohorts (`48` episodes total) using exact paired statistics (`McNemar`, within-cohort stratified convolution, and cohort sign-flip permutation).
+- **Common inputs**: Deterministically generated, zero-overlap development (`epistemic-foraging-dev-v1`, `4 x 8 = 32` episodes) and sealed held-out (`epistemic-foraging-heldout-v1`, `4 x 12 = 48` episodes) splits with exact balanced 4-way latent targets (`LocalityState x RiskState`) and exact 50/50 retraction-trap modes (`SupersededByActive` vs. `RetractedNoReplacement`).
+- **Changed factor**: Addition of pure-Rust module `src/epistemic_foraging.rs`, independent locked checker with anti-Dark-Room stagnation detection and retraction enforcement, stripped public-task export (`expected: {}`) + zero-leak firewall, single-use lockbox ledger verification, CLI subcommand `qualify-epistemic-foraging --out NEW_DIRECTORY`, 21 adversarial & boundary controls covering all 8 `environment-lab.receipt.v2` outcome states, and 9 killed checker mutants.
+
+## Metric Meanings, Bounds, and Limitations
+
+- **Engineering agency benchmark only (`phenomenal_consciousness_claim = false`)**: All metrics measure task-contract compliance, information-gathering efficiency, budget adherence, retraction handling, and anti-stagnation behavior. This benchmark makes zero claims regarding phenomenal consciousness, sentience, or biological active inference.
+- **Exact denominators & nullable conditional means**: Accepted-task rate, dark-room stagnation rate, budget violation rate, and retraction-trap failure rate always expose exact numerator/denominator counts over the full planned population (`48` held-out episodes per policy). `mean_epistemic_queries_per_solved` is strictly `Option<f64>` (`None` / JSON `null` whenever `accepted == 0`) so zero-accepted controls never divide by zero or report fabricated means.
+- **Execution mode boundary**: Pure-Rust qualification runs in `bounded_contract_harness` mode (`unsafe_code = "forbid"`, zero external dependencies, zero filesystem/clock/network calls in core). Live external `mneme` / peer / tool service integration is explicitly recorded as `unavailable_external_runtime` (`OutcomeKind::Unknown`) and never fabricated or collapsed to `accepted` or `0`.
+- **Single-use lockbox boundary**: Same-process sealed contracts and `LockboxLedger` enforcement demonstrate artifact/API separation and single-use replay refusal; physical secrecy requires holding sealed contracts on an evaluator-only host.

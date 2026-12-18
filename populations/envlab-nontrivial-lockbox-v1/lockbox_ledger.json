@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "envlab-nontrivial-lockbox-v1": {
+      "attempt_id": "wave-f-champion-binary-child-1-0836057f",
+      "candidate_sha256": "2e3ca8ce1b02e16b0a3b6270ba34ae38347d47d8af8c6f7ee2acee6d0f7fbdca",
+      "consumed_at": "2026-11-23T06:23:53Z",
+      "lockbox_id": "envlab-nontrivial-lockbox-v1",
+      "population_id": "envlab-nontrivial-lockbox-v1",
+      "root_sha256": "2e3ca8ce1b02e16b0a3b6270ba34ae38347d47d8af8c6f7ee2acee6d0f7fbdca",
+      "status": "consumed",
+      "verdict_receipt_sha256": "7e70517aaa253a317d2fe653ab201a61df11a8423fc1023cc1c96f32297a28e3"
+    }
+  },
+  "schema_version": "environment-lab.lockbox-ledger.v1"
+}

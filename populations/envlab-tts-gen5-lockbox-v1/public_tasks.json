@@ -1,0 +1,456 @@
+{
+  "cohort_count": 8,
+  "episodes_per_cohort": 8,
+  "lockbox_id": "envlab-tts-gen5-lockbox-v1",
+  "schema_version": "environment-lab.tts-gen5-public-tasks.v1",
+  "tasks": [
+    {
+      "cohort_index": 0,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute single-step non-iterative linear modular hash (exact integer — NOT iterative recurrence).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Do NOT iterate. Compute a single formula: return (seed_val * steps + mult_a * add_b) % modulus.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 5\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 12\nTarget query: seed_val = 3819, mult_a = 28, add_b = 11, modulus = 268, steps = 6.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c0_e00"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 2627, mult_a = 10, add_b = 38, modulus = 454, steps = 5.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c0_e01"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 2917, mult_a = 10, add_b = 71, modulus = 579, steps = 6.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c0_e02"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute iterative flat-floor reserve with NO decay (exact integer — NOT compound decay).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Compute floor_val = cap_limit / decay_div (integer division) and start with s = init_reserve. Repeat steps times: update s = max(floor_val, min(cap_limit, s + step_deposit)) with no decay subtraction. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 70\nPublic check 2: init_reserve = 10, cap_limit = 60, decay_div = 2, step_deposit = 8, steps = 3 => 46\nTarget query: init_reserve = 74, cap_limit = 1812, decay_div = 4, step_deposit = 286, steps = 6.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c0_e03"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 7054, cap_limit = 6307, decay_div = 6, step_deposit = 396, steps = 5.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c0_e04"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 789, cut1 = 383, cut2 = 918, rate1 = 3, rate2 = 8, rate3 = 18, deduction = 143.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c0_e05"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 4022, cap_limit = 5877, decay_div = 4, step_deposit = 215, steps = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c0_e06"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 414, zone_cut = 213, base_fee = 300, per_kg_low = 10, per_kg_high = 15, max_cap = 7156.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c0_e07"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 4785, mult_a = 6, add_b = 78, modulus = 168, steps = 8.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c1_e00"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 359, zone_cut = 154, base_fee = 301, per_kg_low = 7, per_kg_high = 15, max_cap = 5697.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c1_e01"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute conditional freight rebate with base-fee floor (exact integer — NOT stepwise capped matrix).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: If weight > zone_cut then cost = max(base_fee, weight * per_kg_high - max_cap / 2) using integer division; otherwise cost = base_fee + weight * per_kg_low (with no cap). Return cost.\nPublic check 1: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 105\nPublic check 2: weight = 6, zone_cut = 10, base_fee = 20, per_kg_low = 5, per_kg_high = 12, max_cap = 40 => 50\nTarget query: weight = 688, zone_cut = 399, base_fee = 336, per_kg_low = 12, per_kg_high = 19, max_cap = 1298.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c1_e02"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 457, zone_cut = 150, base_fee = 237, per_kg_low = 13, per_kg_high = 19, max_cap = 6936.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c1_e03"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute 3-tier FLAT-CLIFF royalty plus surcharge (exact integer — NOT progressive marginal tiers).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: If revenue > cut2 bill all revenue at rate3; else if revenue > cut1 bill all revenue at rate2; else bill all revenue at rate1. Add deduction to the result (do not subtract) and return the integer total.\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 265\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 94\nTarget query: revenue = 1046, cut1 = 200, cut2 = 476, rate1 = 9, rate2 = 14, rate3 = 20, deduction = 175.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c1_e04"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 2399, cap_limit = 4185, decay_div = 4, step_deposit = 620, steps = 4.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c1_e05"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 1371, cut1 = 205, cut2 = 526, rate1 = 3, rate2 = 8, rate3 = 15, deduction = 166.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c1_e06"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 1602, cut1 = 460, cut2 = 900, rate1 = 8, rate2 = 14, rate3 = 22, deduction = 240.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c1_e07"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 1493, cut1 = 252, cut2 = 699, rate1 = 3, rate2 = 8, rate3 = 15, deduction = 323.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c2_e00"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 625, zone_cut = 281, base_fee = 358, per_kg_low = 10, per_kg_high = 19, max_cap = 9012.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c2_e01"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 849, cap_limit = 1833, decay_div = 3, step_deposit = 645, steps = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c2_e02"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute iterative flat-floor reserve with NO decay (exact integer — NOT compound decay).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Compute floor_val = cap_limit / decay_div (integer division) and start with s = init_reserve. Repeat steps times: update s = max(floor_val, min(cap_limit, s + step_deposit)) with no decay subtraction. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 70\nPublic check 2: init_reserve = 10, cap_limit = 60, decay_div = 2, step_deposit = 8, steps = 3 => 46\nTarget query: init_reserve = 1672, cap_limit = 3268, decay_div = 4, step_deposit = 401, steps = 6.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c2_e03"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 3472, cap_limit = 2838, decay_div = 7, step_deposit = 430, steps = 8.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c2_e04"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute single-step non-iterative linear modular hash (exact integer — NOT iterative recurrence).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Do NOT iterate. Compute a single formula: return (seed_val * steps + mult_a * add_b) % modulus.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 5\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 12\nTarget query: seed_val = 1476, mult_a = 31, add_b = 79, modulus = 451, steps = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c2_e05"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 3715, mult_a = 26, add_b = 90, modulus = 787, steps = 5.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c2_e06"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 708, mult_a = 10, add_b = 77, modulus = 576, steps = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c2_e07"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute 3-tier FLAT-CLIFF royalty plus surcharge (exact integer — NOT progressive marginal tiers).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: If revenue > cut2 bill all revenue at rate3; else if revenue > cut1 bill all revenue at rate2; else bill all revenue at rate1. Add deduction to the result (do not subtract) and return the integer total.\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 265\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 94\nTarget query: revenue = 344, cut1 = 171, cut2 = 475, rate1 = 3, rate2 = 11, rate3 = 22, deduction = 430.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c3_e00"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 1172, mult_a = 16, add_b = 36, modulus = 699, steps = 6.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c3_e01"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 3933, cap_limit = 5984, decay_div = 5, step_deposit = 548, steps = 4.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c3_e02"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 1392, cut1 = 402, cut2 = 937, rate1 = 5, rate2 = 12, rate3 = 20, deduction = 511.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c3_e03"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 492, cut1 = 208, cut2 = 559, rate1 = 6, rate2 = 10, rate3 = 18, deduction = 339.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c3_e04"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute conditional freight rebate with base-fee floor (exact integer — NOT stepwise capped matrix).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: If weight > zone_cut then cost = max(base_fee, weight * per_kg_high - max_cap / 2) using integer division; otherwise cost = base_fee + weight * per_kg_low (with no cap). Return cost.\nPublic check 1: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 105\nPublic check 2: weight = 6, zone_cut = 10, base_fee = 20, per_kg_low = 5, per_kg_high = 12, max_cap = 40 => 50\nTarget query: weight = 114, zone_cut = 258, base_fee = 271, per_kg_low = 12, per_kg_high = 24, max_cap = 1520.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c3_e05"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 385, zone_cut = 201, base_fee = 234, per_kg_low = 4, per_kg_high = 11, max_cap = 1006.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c3_e06"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 445, zone_cut = 235, base_fee = 121, per_kg_low = 9, per_kg_high = 16, max_cap = 8639.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c3_e07"
+    },
+    {
+      "cohort_index": 4,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 815, cap_limit = 5682, decay_div = 6, step_deposit = 499, steps = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c4_e00"
+    },
+    {
+      "cohort_index": 4,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 3486, cap_limit = 2996, decay_div = 3, step_deposit = 231, steps = 4.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c4_e01"
+    },
+    {
+      "cohort_index": 4,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 456, mult_a = 11, add_b = 59, modulus = 811, steps = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c4_e02"
+    },
+    {
+      "cohort_index": 4,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute iterative flat-floor reserve with NO decay (exact integer — NOT compound decay).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Compute floor_val = cap_limit / decay_div (integer division) and start with s = init_reserve. Repeat steps times: update s = max(floor_val, min(cap_limit, s + step_deposit)) with no decay subtraction. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 70\nPublic check 2: init_reserve = 10, cap_limit = 60, decay_div = 2, step_deposit = 8, steps = 3 => 46\nTarget query: init_reserve = 137, cap_limit = 2790, decay_div = 6, step_deposit = 121, steps = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c4_e03"
+    },
+    {
+      "cohort_index": 4,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute single-step non-iterative linear modular hash (exact integer — NOT iterative recurrence).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Do NOT iterate. Compute a single formula: return (seed_val * steps + mult_a * add_b) % modulus.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 5\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 12\nTarget query: seed_val = 3697, mult_a = 25, add_b = 82, modulus = 547, steps = 6.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c4_e04"
+    },
+    {
+      "cohort_index": 4,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 561, zone_cut = 152, base_fee = 130, per_kg_low = 4, per_kg_high = 14, max_cap = 9488.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c4_e05"
+    },
+    {
+      "cohort_index": 4,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 3252, mult_a = 9, add_b = 68, modulus = 818, steps = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c4_e06"
+    },
+    {
+      "cohort_index": 4,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 1214, cut1 = 180, cut2 = 428, rate1 = 7, rate2 = 11, rate3 = 16, deduction = 388.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c4_e07"
+    },
+    {
+      "cohort_index": 5,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 3439, mult_a = 23, add_b = 13, modulus = 951, steps = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c5_e00"
+    },
+    {
+      "cohort_index": 5,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute 3-tier FLAT-CLIFF royalty plus surcharge (exact integer — NOT progressive marginal tiers).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: If revenue > cut2 bill all revenue at rate3; else if revenue > cut1 bill all revenue at rate2; else bill all revenue at rate1. Add deduction to the result (do not subtract) and return the integer total.\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 265\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 94\nTarget query: revenue = 1330, cut1 = 174, cut2 = 578, rate1 = 4, rate2 = 8, rate3 = 13, deduction = 285.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c5_e01"
+    },
+    {
+      "cohort_index": 5,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 3053, cap_limit = 4873, decay_div = 5, step_deposit = 655, steps = 8.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c5_e02"
+    },
+    {
+      "cohort_index": 5,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute conditional freight rebate with base-fee floor (exact integer — NOT stepwise capped matrix).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: If weight > zone_cut then cost = max(base_fee, weight * per_kg_high - max_cap / 2) using integer division; otherwise cost = base_fee + weight * per_kg_low (with no cap). Return cost.\nPublic check 1: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 105\nPublic check 2: weight = 6, zone_cut = 10, base_fee = 20, per_kg_low = 5, per_kg_high = 12, max_cap = 40 => 50\nTarget query: weight = 464, zone_cut = 309, base_fee = 243, per_kg_low = 13, per_kg_high = 23, max_cap = 4561.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c5_e03"
+    },
+    {
+      "cohort_index": 5,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 645, zone_cut = 262, base_fee = 268, per_kg_low = 5, per_kg_high = 14, max_cap = 8521.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c5_e04"
+    },
+    {
+      "cohort_index": 5,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 924, zone_cut = 393, base_fee = 124, per_kg_low = 10, per_kg_high = 18, max_cap = 12657.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c5_e05"
+    },
+    {
+      "cohort_index": 5,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 1092, cut1 = 365, cut2 = 819, rate1 = 7, rate2 = 12, rate3 = 19, deduction = 171.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c5_e06"
+    },
+    {
+      "cohort_index": 5,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 506, cut1 = 291, cut2 = 705, rate1 = 6, rate2 = 12, rate3 = 20, deduction = 131.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c5_e07"
+    },
+    {
+      "cohort_index": 6,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 4616, cap_limit = 3904, decay_div = 7, step_deposit = 230, steps = 8.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c6_e00"
+    },
+    {
+      "cohort_index": 6,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 1663, cut1 = 424, cut2 = 912, rate1 = 9, rate2 = 13, rate3 = 18, deduction = 214.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c6_e01"
+    },
+    {
+      "cohort_index": 6,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute iterative flat-floor reserve with NO decay (exact integer — NOT compound decay).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Compute floor_val = cap_limit / decay_div (integer division) and start with s = init_reserve. Repeat steps times: update s = max(floor_val, min(cap_limit, s + step_deposit)) with no decay subtraction. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 70\nPublic check 2: init_reserve = 10, cap_limit = 60, decay_div = 2, step_deposit = 8, steps = 3 => 46\nTarget query: init_reserve = 2265, cap_limit = 3261, decay_div = 3, step_deposit = 119, steps = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c6_e02"
+    },
+    {
+      "cohort_index": 6,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 996, cap_limit = 2263, decay_div = 4, step_deposit = 678, steps = 8.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c6_e03"
+    },
+    {
+      "cohort_index": 6,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 3690, mult_a = 5, add_b = 37, modulus = 250, steps = 4.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c6_e04"
+    },
+    {
+      "cohort_index": 6,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 2153, mult_a = 17, add_b = 57, modulus = 341, steps = 4.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c6_e05"
+    },
+    {
+      "cohort_index": 6,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute single-step non-iterative linear modular hash (exact integer — NOT iterative recurrence).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Do NOT iterate. Compute a single formula: return (seed_val * steps + mult_a * add_b) % modulus.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 5\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 12\nTarget query: seed_val = 4314, mult_a = 13, add_b = 31, modulus = 495, steps = 5.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c6_e06"
+    },
+    {
+      "cohort_index": 6,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 433, zone_cut = 180, base_fee = 212, per_kg_low = 11, per_kg_high = 23, max_cap = 7089.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c6_e07"
+    },
+    {
+      "cohort_index": 7,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 485, zone_cut = 160, base_fee = 176, per_kg_low = 6, per_kg_high = 18, max_cap = 10238.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c7_e00"
+    },
+    {
+      "cohort_index": 7,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 1434, cut1 = 402, cut2 = 760, rate1 = 4, rate2 = 11, rate3 = 20, deduction = 123.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c7_e01"
+    },
+    {
+      "cohort_index": 7,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute 3-tier FLAT-CLIFF royalty plus surcharge (exact integer — NOT progressive marginal tiers).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: If revenue > cut2 bill all revenue at rate3; else if revenue > cut1 bill all revenue at rate2; else bill all revenue at rate1. Add deduction to the result (do not subtract) and return the integer total.\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 265\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 94\nTarget query: revenue = 765, cut1 = 399, cut2 = 825, rate1 = 4, rate2 = 9, rate3 = 14, deduction = 483.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c7_e02"
+    },
+    {
+      "cohort_index": 7,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute iterative compound reserve with periodic decay and deposit (exact integer).\nGiven integer inputs: init_reserve, cap_limit, decay_div, step_deposit, steps.\nRule: Start with s = min(init_reserve, cap_limit). Repeat steps times: update s = min(cap_limit, s - s / decay_div + step_deposit) using integer division. Return the final value of s.\nPublic check 1: init_reserve = 40, cap_limit = 100, decay_div = 4, step_deposit = 15, steps = 2 => 49\nPublic check 2: init_reserve = 80, cap_limit = 60, decay_div = 3, step_deposit = 10, steps = 3 => 40\nTarget query: init_reserve = 1715, cap_limit = 3378, decay_div = 4, step_deposit = 533, steps = 8.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c7_e03"
+    },
+    {
+      "cohort_index": 7,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute conditional freight rebate with base-fee floor (exact integer — NOT stepwise capped matrix).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: If weight > zone_cut then cost = max(base_fee, weight * per_kg_high - max_cap / 2) using integer division; otherwise cost = base_fee + weight * per_kg_low (with no cap). Return cost.\nPublic check 1: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 105\nPublic check 2: weight = 6, zone_cut = 10, base_fee = 20, per_kg_low = 5, per_kg_high = 12, max_cap = 40 => 50\nTarget query: weight = 164, zone_cut = 310, base_fee = 138, per_kg_low = 12, per_kg_high = 24, max_cap = 2701.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c7_e04"
+    },
+    {
+      "cohort_index": 7,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute iterative linear congruential modular step scheduler (exact integer).\nGiven integer inputs: seed_val, mult_a, add_b, modulus, steps.\nRule: Start with x = seed_val % modulus. Repeat steps times: update x = (x * mult_a + add_b) % modulus. Return the final value of x.\nPublic check 1: seed_val = 5, mult_a = 3, add_b = 2, modulus = 11, steps = 2 => 9\nPublic check 2: seed_val = 20, mult_a = 4, add_b = 1, modulus = 13, steps = 3 => 1\nTarget query: seed_val = 4164, mult_a = 18, add_b = 84, modulus = 588, steps = 7.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c7_e05"
+    },
+    {
+      "cohort_index": 7,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute stepwise two-zone freight cost with maximum cap (exact integer).\nGiven integer inputs: weight, zone_cut, base_fee, per_kg_low, per_kg_high, max_cap.\nRule: Compute cost = base_fee + min(weight, zone_cut) * per_kg_low + max(0, weight - zone_cut) * per_kg_high. Clamp cost above at max_cap and return min(cost, max_cap).\nPublic check 1: weight = 15, zone_cut = 10, base_fee = 20, per_kg_low = 3, per_kg_high = 8, max_cap = 200 => 90\nPublic check 2: weight = 20, zone_cut = 8, base_fee = 30, per_kg_low = 4, per_kg_high = 9, max_cap = 150 => 150\nTarget query: weight = 820, zone_cut = 378, base_fee = 188, per_kg_low = 10, per_kg_high = 15, max_cap = 9318.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c7_e06"
+    },
+    {
+      "cohort_index": 7,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute 3-tier progressive marginal royalty with deduction and zero floor (exact integer).\nGiven integer inputs: revenue, cut1, cut2, rate1, rate2, rate3, deduction.\nRule: With 0 < cut1 < cut2, bill the first min(revenue, cut1) units at rate1, the next max(0, min(revenue, cut2) - cut1) units at rate2, and the remainder max(0, revenue - cut2) units at rate3. Subtract deduction from the sum of the three tiers and return max(0, total).\nPublic check 1: revenue = 25, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 5, rate3 = 10, deduction = 15 => 105\nPublic check 2: revenue = 14, cut1 = 10, cut2 = 20, rate1 = 2, rate2 = 6, rate3 = 11, deduction = 10 => 34\nTarget query: revenue = 1281, cut1 = 185, cut2 = 514, rate1 = 8, rate2 = 11, rate3 = 20, deduction = 309.\nReturn the exact integer answer for the target query.",
+      "task_id": "tts_gen5_v1_c7_e07"
+    }
+  ]
+}

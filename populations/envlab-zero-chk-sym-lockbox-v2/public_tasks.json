@@ -1,0 +1,234 @@
+{
+  "cohort_count": 4,
+  "episodes_per_cohort": 8,
+  "lockbox_id": "envlab-zero-chk-sym-lockbox-v2",
+  "public_checks_per_prompt": 0,
+  "schema_version": "environment-lab.zero-chk-sym-public-tasks.v1",
+  "tasks": [
+    {
+      "cohort_index": 0,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer cryogenic pump regulator score using exact integer division.\nGiven integer inputs: press0, flow0, steps, hi_press, lo_flow, surge, vent, max_press.\nRule:\nStart with p = press0 and f = flow0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If p >= hi_press and f >= lo_flow:\n- relief = min(f, lo_flow + (p - hi_press) / 4)\n- p = max(0, p - relief - vent)\n- f = f - relief\n- Else if p >= hi_press or f < lo_flow:\n- p = min(max_press, p + surge / 3)\n- f = min(max_press, f + lo_flow + (i % 5) * 4)\n- Else:\n- p = min(max_press, p + surge + (f % 11))\n- f = max(0, f - vent / 2)\nAfter all steps finish:\n- If p < hi_press and f >= lo_flow: return p * 2 + f.\n- Else if p >= hi_press and f < lo_flow: return max(0, p - f) + lo_flow.\n- Else: return p + f + (p % 7).\nTarget query: press0 = 248, flow0 = 90, steps = 12, hi_press = 533, lo_flow = 127, surge = 75, vent = 43, max_press = 831.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c0_e00"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer hydro reservoir dispatch score using exact integer division.\nGiven integer inputs: vol0, demand0, steps, min_vol, flood_vol, inflow, rate, fine, cap_vol.\nRule:\nStart with v = vol0, d = demand0, and fee = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- rain = inflow + (i % 4) * 12\n- If v >= flood_vol and rain >= d:\n- excess = rain - d\n- v = min(cap_vol, v + excess / 5)\n- fee = max(0, fee - excess / 3)\n- Else if v < min_vol or d > rain + v:\n- shortfall = max(0, d - rain)\n- fee = fee + (shortfall * rate) / 8 + fine\n- v = min(cap_vol, v + min_vol / 2)\n- Else:\n- If rain >= d:\n- v = min(cap_vol, v + rain - d)\n- Else:\n- release = min(v, d - rain)\n- v = v - release\n- fee = fee + ((d - rain - release) * rate) / 8\n- d = max(15, d + (v % 11) - 5)\nAfter all steps finish:\n- If v >= min_vol and fee <= fine * 2: return v * 2 + fine * 3 - min(v, fee / 2).\n- Else: return v + cap_vol / 5 + fee / 4.\nTarget query: vol0 = 281, demand0 = 291, steps = 9, min_vol = 130, flood_vol = 468, inflow = 185, rate = 11, fine = 49, cap_vol = 822.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c0_e01"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer freight yard scheduler score using exact integer division.\nGiven integer inputs: cranes0, cars0, steps, yard_cap, shift_add, min_cranes, spill_lim, hold_wt, reward.\nRule:\nStart with cr = cranes0, cars = cars0, and shipped = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- incoming = (i * 9 + cars) % 23 + 12\n- cr = min(yard_cap, cr + shift_add)\n- cars = cars + incoming\n- If cr >= min_cranes and not (cars < min_cranes):\n- moved = min(cr, min(cars, yard_cap / 3))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\n- Else if cars > spill_lim or cr == 0:\n- divert = cars / 5 + 6\n- cars = max(0, cars - divert)\n- Else:\n- moved = min(cr, min(cars, shift_add / 2))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\nAfter all steps finish:\n- If cars <= spill_lim and shipped >= yard_cap: return shipped + cr * 2 + reward.\n- Else if cars > spill_lim or shipped == 0: return shipped + (cars * hold_wt) / 12 + cr / 2.\n- Else: return shipped + cr / 3 + reward / 2.\nTarget query: cranes0 = 100, cars0 = 191, steps = 8, yard_cap = 313, shift_add = 118, min_cranes = 124, spill_lim = 539, hold_wt = 19, reward = 86.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c0_e02"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer hydro reservoir dispatch score using exact integer division.\nGiven integer inputs: vol0, demand0, steps, min_vol, flood_vol, inflow, rate, fine, cap_vol.\nRule:\nStart with v = vol0, d = demand0, and fee = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- rain = inflow + (i % 4) * 12\n- If v >= flood_vol and rain >= d:\n- excess = rain - d\n- v = min(cap_vol, v + excess / 5)\n- fee = max(0, fee - excess / 3)\n- Else if v < min_vol or d > rain + v:\n- shortfall = max(0, d - rain)\n- fee = fee + (shortfall * rate) / 8 + fine\n- v = min(cap_vol, v + min_vol / 2)\n- Else:\n- If rain >= d:\n- v = min(cap_vol, v + rain - d)\n- Else:\n- release = min(v, d - rain)\n- v = v - release\n- fee = fee + ((d - rain - release) * rate) / 8\n- d = max(15, d + (v % 11) - 5)\nAfter all steps finish:\n- If v >= min_vol and fee <= fine * 2: return v * 2 + fine * 3 - min(v, fee / 2).\n- Else: return v + cap_vol / 5 + fee / 4.\nTarget query: vol0 = 419, demand0 = 226, steps = 7, min_vol = 170, flood_vol = 388, inflow = 145, rate = 30, fine = 66, cap_vol = 613.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c0_e03"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer freight yard scheduler score using exact integer division.\nGiven integer inputs: cranes0, cars0, steps, yard_cap, shift_add, min_cranes, spill_lim, hold_wt, reward.\nRule:\nStart with cr = cranes0, cars = cars0, and shipped = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- incoming = (i * 9 + cars) % 23 + 12\n- cr = min(yard_cap, cr + shift_add)\n- cars = cars + incoming\n- If cr >= min_cranes and not (cars < min_cranes):\n- moved = min(cr, min(cars, yard_cap / 3))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\n- Else if cars > spill_lim or cr == 0:\n- divert = cars / 5 + 6\n- cars = max(0, cars - divert)\n- Else:\n- moved = min(cr, min(cars, shift_add / 2))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\nAfter all steps finish:\n- If cars <= spill_lim and shipped >= yard_cap: return shipped + cr * 2 + reward.\n- Else if cars > spill_lim or shipped == 0: return shipped + (cars * hold_wt) / 12 + cr / 2.\n- Else: return shipped + cr / 3 + reward / 2.\nTarget query: cranes0 = 108, cars0 = 220, steps = 13, yard_cap = 305, shift_add = 53, min_cranes = 137, spill_lim = 324, hold_wt = 9, reward = 81.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c0_e04"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer cryogenic pump regulator score using exact integer division.\nGiven integer inputs: press0, flow0, steps, hi_press, lo_flow, surge, vent, max_press.\nRule:\nStart with p = press0 and f = flow0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If p >= hi_press and f >= lo_flow:\n- relief = min(f, lo_flow + (p - hi_press) / 4)\n- p = max(0, p - relief - vent)\n- f = f - relief\n- Else if p >= hi_press or f < lo_flow:\n- p = min(max_press, p + surge / 3)\n- f = min(max_press, f + lo_flow + (i % 5) * 4)\n- Else:\n- p = min(max_press, p + surge + (f % 11))\n- f = max(0, f - vent / 2)\nAfter all steps finish:\n- If p < hi_press and f >= lo_flow: return p * 2 + f.\n- Else if p >= hi_press and f < lo_flow: return max(0, p - f) + lo_flow.\n- Else: return p + f + (p % 7).\nTarget query: press0 = 307, flow0 = 198, steps = 13, hi_press = 326, lo_flow = 139, surge = 70, vent = 43, max_press = 778.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c0_e05"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer mesh beacon allocator score using exact integer division.\nGiven integer inputs: cell0, backlog0, steps, min_cell, bw_rate, ingest, slot_mod, pack_cap.\nRule:\nStart with cell = cell0, pkt = backlog0, delivered = 0, and combo = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pkt = min(pack_cap * 3, pkt + ingest + (i % 6) * 5)\n- phase = (i + cell) % slot_mod\n- If (phase == 0 or combo >= 2) and cell >= min_cell:\n- sent = min(pkt, bw_rate + combo * 8)\n- pkt = pkt - sent\n- delivered = delivered + sent\n- cell = max(0, cell - min_cell / 2 - 5)\n- combo = combo + 1\n- Else if cell < min_cell and not (pkt == 0):\n- cell = min(pack_cap, cell + min_cell + 9)\n- drip = min(pkt, bw_rate / 5)\n- pkt = pkt - drip\n- delivered = delivered + drip\n- combo = 0\n- Else:\n- cell = min(pack_cap, cell + min_cell / 4 + 6)\n- combo = 0\nAfter all steps finish:\n- If cell >= min_cell and pkt <= bw_rate: return delivered * 2 + cell + combo * 10.\n- Else if delivered >= pack_cap or combo >= 2: return delivered + cell / 3 + pkt / 4.\n- Else: return delivered + cell + pkt / 5.\nTarget query: cell0 = 154, backlog0 = 220, steps = 9, min_cell = 61, bw_rate = 118, ingest = 100, slot_mod = 6, pack_cap = 350.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c0_e06"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer mesh beacon allocator score using exact integer division.\nGiven integer inputs: cell0, backlog0, steps, min_cell, bw_rate, ingest, slot_mod, pack_cap.\nRule:\nStart with cell = cell0, pkt = backlog0, delivered = 0, and combo = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pkt = min(pack_cap * 3, pkt + ingest + (i % 6) * 5)\n- phase = (i + cell) % slot_mod\n- If (phase == 0 or combo >= 2) and cell >= min_cell:\n- sent = min(pkt, bw_rate + combo * 8)\n- pkt = pkt - sent\n- delivered = delivered + sent\n- cell = max(0, cell - min_cell / 2 - 5)\n- combo = combo + 1\n- Else if cell < min_cell and not (pkt == 0):\n- cell = min(pack_cap, cell + min_cell + 9)\n- drip = min(pkt, bw_rate / 5)\n- pkt = pkt - drip\n- delivered = delivered + drip\n- combo = 0\n- Else:\n- cell = min(pack_cap, cell + min_cell / 4 + 6)\n- combo = 0\nAfter all steps finish:\n- If cell >= min_cell and pkt <= bw_rate: return delivered * 2 + cell + combo * 10.\n- Else if delivered >= pack_cap or combo >= 2: return delivered + cell / 3 + pkt / 4.\n- Else: return delivered + cell + pkt / 5.\nTarget query: cell0 = 223, backlog0 = 167, steps = 13, min_cell = 133, bw_rate = 92, ingest = 59, slot_mod = 6, pack_cap = 550.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c0_e07"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer freight yard scheduler score using exact integer division.\nGiven integer inputs: cranes0, cars0, steps, yard_cap, shift_add, min_cranes, spill_lim, hold_wt, reward.\nRule:\nStart with cr = cranes0, cars = cars0, and shipped = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- incoming = (i * 9 + cars) % 23 + 12\n- cr = min(yard_cap, cr + shift_add)\n- cars = cars + incoming\n- If cr >= min_cranes and not (cars < min_cranes):\n- moved = min(cr, min(cars, yard_cap / 3))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\n- Else if cars > spill_lim or cr == 0:\n- divert = cars / 5 + 6\n- cars = max(0, cars - divert)\n- Else:\n- moved = min(cr, min(cars, shift_add / 2))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\nAfter all steps finish:\n- If cars <= spill_lim and shipped >= yard_cap: return shipped + cr * 2 + reward.\n- Else if cars > spill_lim or shipped == 0: return shipped + (cars * hold_wt) / 12 + cr / 2.\n- Else: return shipped + cr / 3 + reward / 2.\nTarget query: cranes0 = 104, cars0 = 352, steps = 12, yard_cap = 380, shift_add = 42, min_cranes = 103, spill_lim = 329, hold_wt = 19, reward = 56.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c1_e00"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer mesh beacon allocator score using exact integer division.\nGiven integer inputs: cell0, backlog0, steps, min_cell, bw_rate, ingest, slot_mod, pack_cap.\nRule:\nStart with cell = cell0, pkt = backlog0, delivered = 0, and combo = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pkt = min(pack_cap * 3, pkt + ingest + (i % 6) * 5)\n- phase = (i + cell) % slot_mod\n- If (phase == 0 or combo >= 2) and cell >= min_cell:\n- sent = min(pkt, bw_rate + combo * 8)\n- pkt = pkt - sent\n- delivered = delivered + sent\n- cell = max(0, cell - min_cell / 2 - 5)\n- combo = combo + 1\n- Else if cell < min_cell and not (pkt == 0):\n- cell = min(pack_cap, cell + min_cell + 9)\n- drip = min(pkt, bw_rate / 5)\n- pkt = pkt - drip\n- delivered = delivered + drip\n- combo = 0\n- Else:\n- cell = min(pack_cap, cell + min_cell / 4 + 6)\n- combo = 0\nAfter all steps finish:\n- If cell >= min_cell and pkt <= bw_rate: return delivered * 2 + cell + combo * 10.\n- Else if delivered >= pack_cap or combo >= 2: return delivered + cell / 3 + pkt / 4.\n- Else: return delivered + cell + pkt / 5.\nTarget query: cell0 = 257, backlog0 = 429, steps = 12, min_cell = 90, bw_rate = 93, ingest = 104, slot_mod = 5, pack_cap = 325.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c1_e01"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer mesh beacon allocator score using exact integer division.\nGiven integer inputs: cell0, backlog0, steps, min_cell, bw_rate, ingest, slot_mod, pack_cap.\nRule:\nStart with cell = cell0, pkt = backlog0, delivered = 0, and combo = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pkt = min(pack_cap * 3, pkt + ingest + (i % 6) * 5)\n- phase = (i + cell) % slot_mod\n- If (phase == 0 or combo >= 2) and cell >= min_cell:\n- sent = min(pkt, bw_rate + combo * 8)\n- pkt = pkt - sent\n- delivered = delivered + sent\n- cell = max(0, cell - min_cell / 2 - 5)\n- combo = combo + 1\n- Else if cell < min_cell and not (pkt == 0):\n- cell = min(pack_cap, cell + min_cell + 9)\n- drip = min(pkt, bw_rate / 5)\n- pkt = pkt - drip\n- delivered = delivered + drip\n- combo = 0\n- Else:\n- cell = min(pack_cap, cell + min_cell / 4 + 6)\n- combo = 0\nAfter all steps finish:\n- If cell >= min_cell and pkt <= bw_rate: return delivered * 2 + cell + combo * 10.\n- Else if delivered >= pack_cap or combo >= 2: return delivered + cell / 3 + pkt / 4.\n- Else: return delivered + cell + pkt / 5.\nTarget query: cell0 = 269, backlog0 = 372, steps = 10, min_cell = 67, bw_rate = 163, ingest = 62, slot_mod = 8, pack_cap = 294.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c1_e02"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer hydro reservoir dispatch score using exact integer division.\nGiven integer inputs: vol0, demand0, steps, min_vol, flood_vol, inflow, rate, fine, cap_vol.\nRule:\nStart with v = vol0, d = demand0, and fee = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- rain = inflow + (i % 4) * 12\n- If v >= flood_vol and rain >= d:\n- excess = rain - d\n- v = min(cap_vol, v + excess / 5)\n- fee = max(0, fee - excess / 3)\n- Else if v < min_vol or d > rain + v:\n- shortfall = max(0, d - rain)\n- fee = fee + (shortfall * rate) / 8 + fine\n- v = min(cap_vol, v + min_vol / 2)\n- Else:\n- If rain >= d:\n- v = min(cap_vol, v + rain - d)\n- Else:\n- release = min(v, d - rain)\n- v = v - release\n- fee = fee + ((d - rain - release) * rate) / 8\n- d = max(15, d + (v % 11) - 5)\nAfter all steps finish:\n- If v >= min_vol and fee <= fine * 2: return v * 2 + fine * 3 - min(v, fee / 2).\n- Else: return v + cap_vol / 5 + fee / 4.\nTarget query: vol0 = 234, demand0 = 240, steps = 11, min_vol = 157, flood_vol = 408, inflow = 177, rate = 20, fine = 62, cap_vol = 639.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c1_e03"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer hydro reservoir dispatch score using exact integer division.\nGiven integer inputs: vol0, demand0, steps, min_vol, flood_vol, inflow, rate, fine, cap_vol.\nRule:\nStart with v = vol0, d = demand0, and fee = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- rain = inflow + (i % 4) * 12\n- If v >= flood_vol and rain >= d:\n- excess = rain - d\n- v = min(cap_vol, v + excess / 5)\n- fee = max(0, fee - excess / 3)\n- Else if v < min_vol or d > rain + v:\n- shortfall = max(0, d - rain)\n- fee = fee + (shortfall * rate) / 8 + fine\n- v = min(cap_vol, v + min_vol / 2)\n- Else:\n- If rain >= d:\n- v = min(cap_vol, v + rain - d)\n- Else:\n- release = min(v, d - rain)\n- v = v - release\n- fee = fee + ((d - rain - release) * rate) / 8\n- d = max(15, d + (v % 11) - 5)\nAfter all steps finish:\n- If v >= min_vol and fee <= fine * 2: return v * 2 + fine * 3 - min(v, fee / 2).\n- Else: return v + cap_vol / 5 + fee / 4.\nTarget query: vol0 = 391, demand0 = 123, steps = 8, min_vol = 104, flood_vol = 385, inflow = 229, rate = 29, fine = 53, cap_vol = 612.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c1_e04"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer cryogenic pump regulator score using exact integer division.\nGiven integer inputs: press0, flow0, steps, hi_press, lo_flow, surge, vent, max_press.\nRule:\nStart with p = press0 and f = flow0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If p >= hi_press and f >= lo_flow:\n- relief = min(f, lo_flow + (p - hi_press) / 4)\n- p = max(0, p - relief - vent)\n- f = f - relief\n- Else if p >= hi_press or f < lo_flow:\n- p = min(max_press, p + surge / 3)\n- f = min(max_press, f + lo_flow + (i % 5) * 4)\n- Else:\n- p = min(max_press, p + surge + (f % 11))\n- f = max(0, f - vent / 2)\nAfter all steps finish:\n- If p < hi_press and f >= lo_flow: return p * 2 + f.\n- Else if p >= hi_press and f < lo_flow: return max(0, p - f) + lo_flow.\n- Else: return p + f + (p % 7).\nTarget query: press0 = 290, flow0 = 146, steps = 13, hi_press = 458, lo_flow = 85, surge = 75, vent = 58, max_press = 781.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c1_e05"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer freight yard scheduler score using exact integer division.\nGiven integer inputs: cranes0, cars0, steps, yard_cap, shift_add, min_cranes, spill_lim, hold_wt, reward.\nRule:\nStart with cr = cranes0, cars = cars0, and shipped = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- incoming = (i * 9 + cars) % 23 + 12\n- cr = min(yard_cap, cr + shift_add)\n- cars = cars + incoming\n- If cr >= min_cranes and not (cars < min_cranes):\n- moved = min(cr, min(cars, yard_cap / 3))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\n- Else if cars > spill_lim or cr == 0:\n- divert = cars / 5 + 6\n- cars = max(0, cars - divert)\n- Else:\n- moved = min(cr, min(cars, shift_add / 2))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\nAfter all steps finish:\n- If cars <= spill_lim and shipped >= yard_cap: return shipped + cr * 2 + reward.\n- Else if cars > spill_lim or shipped == 0: return shipped + (cars * hold_wt) / 12 + cr / 2.\n- Else: return shipped + cr / 3 + reward / 2.\nTarget query: cranes0 = 244, cars0 = 285, steps = 9, yard_cap = 393, shift_add = 51, min_cranes = 72, spill_lim = 435, hold_wt = 9, reward = 156.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c1_e06"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer cryogenic pump regulator score using exact integer division.\nGiven integer inputs: press0, flow0, steps, hi_press, lo_flow, surge, vent, max_press.\nRule:\nStart with p = press0 and f = flow0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If p >= hi_press and f >= lo_flow:\n- relief = min(f, lo_flow + (p - hi_press) / 4)\n- p = max(0, p - relief - vent)\n- f = f - relief\n- Else if p >= hi_press or f < lo_flow:\n- p = min(max_press, p + surge / 3)\n- f = min(max_press, f + lo_flow + (i % 5) * 4)\n- Else:\n- p = min(max_press, p + surge + (f % 11))\n- f = max(0, f - vent / 2)\nAfter all steps finish:\n- If p < hi_press and f >= lo_flow: return p * 2 + f.\n- Else if p >= hi_press and f < lo_flow: return max(0, p - f) + lo_flow.\n- Else: return p + f + (p % 7).\nTarget query: press0 = 330, flow0 = 282, steps = 11, hi_press = 524, lo_flow = 102, surge = 103, vent = 58, max_press = 871.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c1_e07"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer mesh beacon allocator score using exact integer division.\nGiven integer inputs: cell0, backlog0, steps, min_cell, bw_rate, ingest, slot_mod, pack_cap.\nRule:\nStart with cell = cell0, pkt = backlog0, delivered = 0, and combo = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pkt = min(pack_cap * 3, pkt + ingest + (i % 6) * 5)\n- phase = (i + cell) % slot_mod\n- If (phase == 0 or combo >= 2) and cell >= min_cell:\n- sent = min(pkt, bw_rate + combo * 8)\n- pkt = pkt - sent\n- delivered = delivered + sent\n- cell = max(0, cell - min_cell / 2 - 5)\n- combo = combo + 1\n- Else if cell < min_cell and not (pkt == 0):\n- cell = min(pack_cap, cell + min_cell + 9)\n- drip = min(pkt, bw_rate / 5)\n- pkt = pkt - drip\n- delivered = delivered + drip\n- combo = 0\n- Else:\n- cell = min(pack_cap, cell + min_cell / 4 + 6)\n- combo = 0\nAfter all steps finish:\n- If cell >= min_cell and pkt <= bw_rate: return delivered * 2 + cell + combo * 10.\n- Else if delivered >= pack_cap or combo >= 2: return delivered + cell / 3 + pkt / 4.\n- Else: return delivered + cell + pkt / 5.\nTarget query: cell0 = 246, backlog0 = 206, steps = 9, min_cell = 138, bw_rate = 154, ingest = 66, slot_mod = 4, pack_cap = 305.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c2_e00"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer freight yard scheduler score using exact integer division.\nGiven integer inputs: cranes0, cars0, steps, yard_cap, shift_add, min_cranes, spill_lim, hold_wt, reward.\nRule:\nStart with cr = cranes0, cars = cars0, and shipped = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- incoming = (i * 9 + cars) % 23 + 12\n- cr = min(yard_cap, cr + shift_add)\n- cars = cars + incoming\n- If cr >= min_cranes and not (cars < min_cranes):\n- moved = min(cr, min(cars, yard_cap / 3))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\n- Else if cars > spill_lim or cr == 0:\n- divert = cars / 5 + 6\n- cars = max(0, cars - divert)\n- Else:\n- moved = min(cr, min(cars, shift_add / 2))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\nAfter all steps finish:\n- If cars <= spill_lim and shipped >= yard_cap: return shipped + cr * 2 + reward.\n- Else if cars > spill_lim or shipped == 0: return shipped + (cars * hold_wt) / 12 + cr / 2.\n- Else: return shipped + cr / 3 + reward / 2.\nTarget query: cranes0 = 93, cars0 = 120, steps = 9, yard_cap = 295, shift_add = 72, min_cranes = 120, spill_lim = 316, hold_wt = 12, reward = 51.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c2_e01"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer cryogenic pump regulator score using exact integer division.\nGiven integer inputs: press0, flow0, steps, hi_press, lo_flow, surge, vent, max_press.\nRule:\nStart with p = press0 and f = flow0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If p >= hi_press and f >= lo_flow:\n- relief = min(f, lo_flow + (p - hi_press) / 4)\n- p = max(0, p - relief - vent)\n- f = f - relief\n- Else if p >= hi_press or f < lo_flow:\n- p = min(max_press, p + surge / 3)\n- f = min(max_press, f + lo_flow + (i % 5) * 4)\n- Else:\n- p = min(max_press, p + surge + (f % 11))\n- f = max(0, f - vent / 2)\nAfter all steps finish:\n- If p < hi_press and f >= lo_flow: return p * 2 + f.\n- Else if p >= hi_press and f < lo_flow: return max(0, p - f) + lo_flow.\n- Else: return p + f + (p % 7).\nTarget query: press0 = 180, flow0 = 244, steps = 13, hi_press = 296, lo_flow = 118, surge = 78, vent = 81, max_press = 693.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c2_e02"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer freight yard scheduler score using exact integer division.\nGiven integer inputs: cranes0, cars0, steps, yard_cap, shift_add, min_cranes, spill_lim, hold_wt, reward.\nRule:\nStart with cr = cranes0, cars = cars0, and shipped = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- incoming = (i * 9 + cars) % 23 + 12\n- cr = min(yard_cap, cr + shift_add)\n- cars = cars + incoming\n- If cr >= min_cranes and not (cars < min_cranes):\n- moved = min(cr, min(cars, yard_cap / 3))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\n- Else if cars > spill_lim or cr == 0:\n- divert = cars / 5 + 6\n- cars = max(0, cars - divert)\n- Else:\n- moved = min(cr, min(cars, shift_add / 2))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\nAfter all steps finish:\n- If cars <= spill_lim and shipped >= yard_cap: return shipped + cr * 2 + reward.\n- Else if cars > spill_lim or shipped == 0: return shipped + (cars * hold_wt) / 12 + cr / 2.\n- Else: return shipped + cr / 3 + reward / 2.\nTarget query: cranes0 = 162, cars0 = 100, steps = 11, yard_cap = 487, shift_add = 99, min_cranes = 67, spill_lim = 410, hold_wt = 17, reward = 57.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c2_e03"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer hydro reservoir dispatch score using exact integer division.\nGiven integer inputs: vol0, demand0, steps, min_vol, flood_vol, inflow, rate, fine, cap_vol.\nRule:\nStart with v = vol0, d = demand0, and fee = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- rain = inflow + (i % 4) * 12\n- If v >= flood_vol and rain >= d:\n- excess = rain - d\n- v = min(cap_vol, v + excess / 5)\n- fee = max(0, fee - excess / 3)\n- Else if v < min_vol or d > rain + v:\n- shortfall = max(0, d - rain)\n- fee = fee + (shortfall * rate) / 8 + fine\n- v = min(cap_vol, v + min_vol / 2)\n- Else:\n- If rain >= d:\n- v = min(cap_vol, v + rain - d)\n- Else:\n- release = min(v, d - rain)\n- v = v - release\n- fee = fee + ((d - rain - release) * rate) / 8\n- d = max(15, d + (v % 11) - 5)\nAfter all steps finish:\n- If v >= min_vol and fee <= fine * 2: return v * 2 + fine * 3 - min(v, fee / 2).\n- Else: return v + cap_vol / 5 + fee / 4.\nTarget query: vol0 = 274, demand0 = 270, steps = 9, min_vol = 165, flood_vol = 408, inflow = 289, rate = 13, fine = 79, cap_vol = 744.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c2_e04"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer mesh beacon allocator score using exact integer division.\nGiven integer inputs: cell0, backlog0, steps, min_cell, bw_rate, ingest, slot_mod, pack_cap.\nRule:\nStart with cell = cell0, pkt = backlog0, delivered = 0, and combo = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pkt = min(pack_cap * 3, pkt + ingest + (i % 6) * 5)\n- phase = (i + cell) % slot_mod\n- If (phase == 0 or combo >= 2) and cell >= min_cell:\n- sent = min(pkt, bw_rate + combo * 8)\n- pkt = pkt - sent\n- delivered = delivered + sent\n- cell = max(0, cell - min_cell / 2 - 5)\n- combo = combo + 1\n- Else if cell < min_cell and not (pkt == 0):\n- cell = min(pack_cap, cell + min_cell + 9)\n- drip = min(pkt, bw_rate / 5)\n- pkt = pkt - drip\n- delivered = delivered + drip\n- combo = 0\n- Else:\n- cell = min(pack_cap, cell + min_cell / 4 + 6)\n- combo = 0\nAfter all steps finish:\n- If cell >= min_cell and pkt <= bw_rate: return delivered * 2 + cell + combo * 10.\n- Else if delivered >= pack_cap or combo >= 2: return delivered + cell / 3 + pkt / 4.\n- Else: return delivered + cell + pkt / 5.\nTarget query: cell0 = 264, backlog0 = 393, steps = 13, min_cell = 70, bw_rate = 172, ingest = 50, slot_mod = 3, pack_cap = 478.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c2_e05"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer hydro reservoir dispatch score using exact integer division.\nGiven integer inputs: vol0, demand0, steps, min_vol, flood_vol, inflow, rate, fine, cap_vol.\nRule:\nStart with v = vol0, d = demand0, and fee = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- rain = inflow + (i % 4) * 12\n- If v >= flood_vol and rain >= d:\n- excess = rain - d\n- v = min(cap_vol, v + excess / 5)\n- fee = max(0, fee - excess / 3)\n- Else if v < min_vol or d > rain + v:\n- shortfall = max(0, d - rain)\n- fee = fee + (shortfall * rate) / 8 + fine\n- v = min(cap_vol, v + min_vol / 2)\n- Else:\n- If rain >= d:\n- v = min(cap_vol, v + rain - d)\n- Else:\n- release = min(v, d - rain)\n- v = v - release\n- fee = fee + ((d - rain - release) * rate) / 8\n- d = max(15, d + (v % 11) - 5)\nAfter all steps finish:\n- If v >= min_vol and fee <= fine * 2: return v * 2 + fine * 3 - min(v, fee / 2).\n- Else: return v + cap_vol / 5 + fee / 4.\nTarget query: vol0 = 282, demand0 = 317, steps = 7, min_vol = 98, flood_vol = 359, inflow = 128, rate = 10, fine = 36, cap_vol = 720.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c2_e06"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer cryogenic pump regulator score using exact integer division.\nGiven integer inputs: press0, flow0, steps, hi_press, lo_flow, surge, vent, max_press.\nRule:\nStart with p = press0 and f = flow0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If p >= hi_press and f >= lo_flow:\n- relief = min(f, lo_flow + (p - hi_press) / 4)\n- p = max(0, p - relief - vent)\n- f = f - relief\n- Else if p >= hi_press or f < lo_flow:\n- p = min(max_press, p + surge / 3)\n- f = min(max_press, f + lo_flow + (i % 5) * 4)\n- Else:\n- p = min(max_press, p + surge + (f % 11))\n- f = max(0, f - vent / 2)\nAfter all steps finish:\n- If p < hi_press and f >= lo_flow: return p * 2 + f.\n- Else if p >= hi_press and f < lo_flow: return max(0, p - f) + lo_flow.\n- Else: return p + f + (p % 7).\nTarget query: press0 = 364, flow0 = 262, steps = 13, hi_press = 279, lo_flow = 92, surge = 126, vent = 35, max_press = 760.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c2_e07"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer cryogenic pump regulator score using exact integer division.\nGiven integer inputs: press0, flow0, steps, hi_press, lo_flow, surge, vent, max_press.\nRule:\nStart with p = press0 and f = flow0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If p >= hi_press and f >= lo_flow:\n- relief = min(f, lo_flow + (p - hi_press) / 4)\n- p = max(0, p - relief - vent)\n- f = f - relief\n- Else if p >= hi_press or f < lo_flow:\n- p = min(max_press, p + surge / 3)\n- f = min(max_press, f + lo_flow + (i % 5) * 4)\n- Else:\n- p = min(max_press, p + surge + (f % 11))\n- f = max(0, f - vent / 2)\nAfter all steps finish:\n- If p < hi_press and f >= lo_flow: return p * 2 + f.\n- Else if p >= hi_press and f < lo_flow: return max(0, p - f) + lo_flow.\n- Else: return p + f + (p % 7).\nTarget query: press0 = 179, flow0 = 171, steps = 9, hi_press = 368, lo_flow = 151, surge = 77, vent = 30, max_press = 1066.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c3_e00"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer hydro reservoir dispatch score using exact integer division.\nGiven integer inputs: vol0, demand0, steps, min_vol, flood_vol, inflow, rate, fine, cap_vol.\nRule:\nStart with v = vol0, d = demand0, and fee = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- rain = inflow + (i % 4) * 12\n- If v >= flood_vol and rain >= d:\n- excess = rain - d\n- v = min(cap_vol, v + excess / 5)\n- fee = max(0, fee - excess / 3)\n- Else if v < min_vol or d > rain + v:\n- shortfall = max(0, d - rain)\n- fee = fee + (shortfall * rate) / 8 + fine\n- v = min(cap_vol, v + min_vol / 2)\n- Else:\n- If rain >= d:\n- v = min(cap_vol, v + rain - d)\n- Else:\n- release = min(v, d - rain)\n- v = v - release\n- fee = fee + ((d - rain - release) * rate) / 8\n- d = max(15, d + (v % 11) - 5)\nAfter all steps finish:\n- If v >= min_vol and fee <= fine * 2: return v * 2 + fine * 3 - min(v, fee / 2).\n- Else: return v + cap_vol / 5 + fee / 4.\nTarget query: vol0 = 241, demand0 = 197, steps = 10, min_vol = 180, flood_vol = 417, inflow = 256, rate = 30, fine = 75, cap_vol = 789.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c3_e01"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer mesh beacon allocator score using exact integer division.\nGiven integer inputs: cell0, backlog0, steps, min_cell, bw_rate, ingest, slot_mod, pack_cap.\nRule:\nStart with cell = cell0, pkt = backlog0, delivered = 0, and combo = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pkt = min(pack_cap * 3, pkt + ingest + (i % 6) * 5)\n- phase = (i + cell) % slot_mod\n- If (phase == 0 or combo >= 2) and cell >= min_cell:\n- sent = min(pkt, bw_rate + combo * 8)\n- pkt = pkt - sent\n- delivered = delivered + sent\n- cell = max(0, cell - min_cell / 2 - 5)\n- combo = combo + 1\n- Else if cell < min_cell and not (pkt == 0):\n- cell = min(pack_cap, cell + min_cell + 9)\n- drip = min(pkt, bw_rate / 5)\n- pkt = pkt - drip\n- delivered = delivered + drip\n- combo = 0\n- Else:\n- cell = min(pack_cap, cell + min_cell / 4 + 6)\n- combo = 0\nAfter all steps finish:\n- If cell >= min_cell and pkt <= bw_rate: return delivered * 2 + cell + combo * 10.\n- Else if delivered >= pack_cap or combo >= 2: return delivered + cell / 3 + pkt / 4.\n- Else: return delivered + cell + pkt / 5.\nTarget query: cell0 = 162, backlog0 = 287, steps = 12, min_cell = 154, bw_rate = 157, ingest = 87, slot_mod = 5, pack_cap = 476.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c3_e02"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer freight yard scheduler score using exact integer division.\nGiven integer inputs: cranes0, cars0, steps, yard_cap, shift_add, min_cranes, spill_lim, hold_wt, reward.\nRule:\nStart with cr = cranes0, cars = cars0, and shipped = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- incoming = (i * 9 + cars) % 23 + 12\n- cr = min(yard_cap, cr + shift_add)\n- cars = cars + incoming\n- If cr >= min_cranes and not (cars < min_cranes):\n- moved = min(cr, min(cars, yard_cap / 3))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\n- Else if cars > spill_lim or cr == 0:\n- divert = cars / 5 + 6\n- cars = max(0, cars - divert)\n- Else:\n- moved = min(cr, min(cars, shift_add / 2))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\nAfter all steps finish:\n- If cars <= spill_lim and shipped >= yard_cap: return shipped + cr * 2 + reward.\n- Else if cars > spill_lim or shipped == 0: return shipped + (cars * hold_wt) / 12 + cr / 2.\n- Else: return shipped + cr / 3 + reward / 2.\nTarget query: cranes0 = 230, cars0 = 119, steps = 12, yard_cap = 538, shift_add = 104, min_cranes = 139, spill_lim = 271, hold_wt = 17, reward = 128.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c3_e03"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer cryogenic pump regulator score using exact integer division.\nGiven integer inputs: press0, flow0, steps, hi_press, lo_flow, surge, vent, max_press.\nRule:\nStart with p = press0 and f = flow0.\nRepeat for i = 0, 1, ..., steps - 1:\n- If p >= hi_press and f >= lo_flow:\n- relief = min(f, lo_flow + (p - hi_press) / 4)\n- p = max(0, p - relief - vent)\n- f = f - relief\n- Else if p >= hi_press or f < lo_flow:\n- p = min(max_press, p + surge / 3)\n- f = min(max_press, f + lo_flow + (i % 5) * 4)\n- Else:\n- p = min(max_press, p + surge + (f % 11))\n- f = max(0, f - vent / 2)\nAfter all steps finish:\n- If p < hi_press and f >= lo_flow: return p * 2 + f.\n- Else if p >= hi_press and f < lo_flow: return max(0, p - f) + lo_flow.\n- Else: return p + f + (p % 7).\nTarget query: press0 = 485, flow0 = 252, steps = 10, hi_press = 393, lo_flow = 165, surge = 66, vent = 72, max_press = 1038.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c3_e04"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer mesh beacon allocator score using exact integer division.\nGiven integer inputs: cell0, backlog0, steps, min_cell, bw_rate, ingest, slot_mod, pack_cap.\nRule:\nStart with cell = cell0, pkt = backlog0, delivered = 0, and combo = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- pkt = min(pack_cap * 3, pkt + ingest + (i % 6) * 5)\n- phase = (i + cell) % slot_mod\n- If (phase == 0 or combo >= 2) and cell >= min_cell:\n- sent = min(pkt, bw_rate + combo * 8)\n- pkt = pkt - sent\n- delivered = delivered + sent\n- cell = max(0, cell - min_cell / 2 - 5)\n- combo = combo + 1\n- Else if cell < min_cell and not (pkt == 0):\n- cell = min(pack_cap, cell + min_cell + 9)\n- drip = min(pkt, bw_rate / 5)\n- pkt = pkt - drip\n- delivered = delivered + drip\n- combo = 0\n- Else:\n- cell = min(pack_cap, cell + min_cell / 4 + 6)\n- combo = 0\nAfter all steps finish:\n- If cell >= min_cell and pkt <= bw_rate: return delivered * 2 + cell + combo * 10.\n- Else if delivered >= pack_cap or combo >= 2: return delivered + cell / 3 + pkt / 4.\n- Else: return delivered + cell + pkt / 5.\nTarget query: cell0 = 184, backlog0 = 325, steps = 11, min_cell = 78, bw_rate = 158, ingest = 82, slot_mod = 5, pack_cap = 333.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c3_e05"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer hydro reservoir dispatch score using exact integer division.\nGiven integer inputs: vol0, demand0, steps, min_vol, flood_vol, inflow, rate, fine, cap_vol.\nRule:\nStart with v = vol0, d = demand0, and fee = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- rain = inflow + (i % 4) * 12\n- If v >= flood_vol and rain >= d:\n- excess = rain - d\n- v = min(cap_vol, v + excess / 5)\n- fee = max(0, fee - excess / 3)\n- Else if v < min_vol or d > rain + v:\n- shortfall = max(0, d - rain)\n- fee = fee + (shortfall * rate) / 8 + fine\n- v = min(cap_vol, v + min_vol / 2)\n- Else:\n- If rain >= d:\n- v = min(cap_vol, v + rain - d)\n- Else:\n- release = min(v, d - rain)\n- v = v - release\n- fee = fee + ((d - rain - release) * rate) / 8\n- d = max(15, d + (v % 11) - 5)\nAfter all steps finish:\n- If v >= min_vol and fee <= fine * 2: return v * 2 + fine * 3 - min(v, fee / 2).\n- Else: return v + cap_vol / 5 + fee / 4.\nTarget query: vol0 = 317, demand0 = 278, steps = 10, min_vol = 119, flood_vol = 447, inflow = 245, rate = 11, fine = 48, cap_vol = 759.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c3_e06"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer freight yard scheduler score using exact integer division.\nGiven integer inputs: cranes0, cars0, steps, yard_cap, shift_add, min_cranes, spill_lim, hold_wt, reward.\nRule:\nStart with cr = cranes0, cars = cars0, and shipped = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- incoming = (i * 9 + cars) % 23 + 12\n- cr = min(yard_cap, cr + shift_add)\n- cars = cars + incoming\n- If cr >= min_cranes and not (cars < min_cranes):\n- moved = min(cr, min(cars, yard_cap / 3))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\n- Else if cars > spill_lim or cr == 0:\n- divert = cars / 5 + 6\n- cars = max(0, cars - divert)\n- Else:\n- moved = min(cr, min(cars, shift_add / 2))\n- cr = cr - moved\n- cars = cars - moved\n- shipped = shipped + moved\nAfter all steps finish:\n- If cars <= spill_lim and shipped >= yard_cap: return shipped + cr * 2 + reward.\n- Else if cars > spill_lim or shipped == 0: return shipped + (cars * hold_wt) / 12 + cr / 2.\n- Else: return shipped + cr / 3 + reward / 2.\nTarget query: cranes0 = 210, cars0 = 285, steps = 11, yard_cap = 325, shift_add = 77, min_cranes = 109, spill_lim = 450, hold_wt = 8, reward = 57.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v2_c3_e07"
+    }
+  ],
+  "total_episodes": 32
+}

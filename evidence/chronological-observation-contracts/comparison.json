@@ -1,0 +1,555 @@
+{
+  "adoption_decision": "defer_adoption_pending_live_model_trials",
+  "arm_summaries": [
+    {
+      "accepted": 3,
+      "arm": "narration_only",
+      "cancelled": 0,
+      "invalid": 0,
+      "missing": 1,
+      "planned": 6,
+      "rejected": 2,
+      "timed_out": 0,
+      "total_tokens_consumed": 68,
+      "truncated_scenarios": 0,
+      "unsuccessful_tokens_consumed": 32
+    },
+    {
+      "accepted": 6,
+      "arm": "narration_plus_chronological_context",
+      "cancelled": 0,
+      "invalid": 0,
+      "missing": 0,
+      "planned": 6,
+      "rejected": 0,
+      "timed_out": 0,
+      "total_tokens_consumed": 133,
+      "truncated_scenarios": 0,
+      "unsuccessful_tokens_consumed": 0
+    },
+    {
+      "accepted": 5,
+      "arm": "valid_reordered_context_control",
+      "cancelled": 0,
+      "invalid": 0,
+      "missing": 0,
+      "planned": 6,
+      "rejected": 1,
+      "timed_out": 0,
+      "total_tokens_consumed": 133,
+      "truncated_scenarios": 0,
+      "unsuccessful_tokens_consumed": 27
+    }
+  ],
+  "bounds": {
+    "decision_cutoff_ms": 10000,
+    "decision_cutoff_seq": 10,
+    "max_bytes": 4096,
+    "max_events": 8,
+    "max_tokens": 128
+  },
+  "checker_id": "chronological-observation-independent-checker-v1",
+  "corpus_id": "chronological-native-repair-corpus-v1",
+  "execution_mode": "bounded_contract_harness",
+  "inspected_references": [
+    {
+      "commit": "650cbc045995f2cf58f719cdb28ba3f3f4a2267b",
+      "license": "MIT",
+      "repo": "oxidecomputer/attend",
+      "usage": "independently_authored_contract_ideas_no_copied_code"
+    },
+    {
+      "commit": "c86cd1f751c90090601384dc70bafad36dc1fb28",
+      "license": "MPL-2.0 (LICENSE2 notice preserved)",
+      "repo": "oxidecomputer/skepsis",
+      "usage": "independently_authored_contract_ideas_no_copied_code"
+    }
+  ],
+  "live_model_trials_status": "unavailable_external_runtime",
+  "passed": true,
+  "receipt_round_trip_verified": true,
+  "receipt_sha256": "a8e3023a326d82a895cc2eb12cdc62b6bb02ca14e14041d313729f9c2e041f32",
+  "schema_version": "environment-lab.chronological-observations.v1",
+  "split_class": "public_development_fixture_separate_from_protected_eval",
+  "trials": [
+    {
+      "arm": "narration_only",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "authored_text_clean",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-disambiguated-build-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 14,
+      "truncated": false,
+      "underlying_task_id": "native-build-failure-v1"
+    },
+    {
+      "arm": "narration_only",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1
+      ],
+      "detail": "candidate patch failed independent repair verification despite fluent explanation",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": true,
+      "observation_factor": "ambiguous_pronoun_selection",
+      "outcome": "rejected",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-ambiguous-pronoun-clamp-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 9,
+      "truncated": false,
+      "underlying_task_id": "native-wrong-functional-v1"
+    },
+    {
+      "arm": "narration_only",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1
+      ],
+      "detail": "candidate patch failed independent repair verification despite fluent explanation",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": true,
+      "observation_factor": "interleaved_edit_and_untrusted_browser_data",
+      "outcome": "rejected",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-interleaved-edit-oob-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 8,
+      "truncated": false,
+      "underlying_task_id": "native-memory-oob-v1"
+    },
+    {
+      "arm": "narration_only",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "utf16_surrogate_pair_selection",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-utf16-selection-replay-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 9,
+      "truncated": false,
+      "underlying_task_id": "native-debugger-replay-v1"
+    },
+    {
+      "arm": "narration_only",
+      "claimed_success": false,
+      "delivered_event_seqs": [
+        1
+      ],
+      "detail": "arm produced no candidate patch",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "incorrect_asr_transcription_factor",
+      "outcome": "missing",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-asr-noise-factor-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 15,
+      "truncated": false,
+      "underlying_task_id": "native-bounded-perf-v1"
+    },
+    {
+      "arm": "narration_only",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "failed_delivery_draft_retained",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-failed-delivery-draft-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 13,
+      "truncated": false,
+      "underlying_task_id": "native-build-failure-v1"
+    },
+    {
+      "arm": "narration_plus_chronological_context",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1,
+        2,
+        3
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "authored_text_clean",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-disambiguated-build-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 29,
+      "truncated": false,
+      "underlying_task_id": "native-build-failure-v1"
+    },
+    {
+      "arm": "narration_plus_chronological_context",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1,
+        2
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "ambiguous_pronoun_selection",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-ambiguous-pronoun-clamp-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 18,
+      "truncated": false,
+      "underlying_task_id": "native-wrong-functional-v1"
+    },
+    {
+      "arm": "narration_plus_chronological_context",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1,
+        2,
+        3
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "interleaved_edit_and_untrusted_browser_data",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-interleaved-edit-oob-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 33,
+      "truncated": false,
+      "underlying_task_id": "native-memory-oob-v1"
+    },
+    {
+      "arm": "narration_plus_chronological_context",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1,
+        2
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "utf16_surrogate_pair_selection",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-utf16-selection-replay-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 13,
+      "truncated": false,
+      "underlying_task_id": "native-debugger-replay-v1"
+    },
+    {
+      "arm": "narration_plus_chronological_context",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1,
+        2
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "incorrect_asr_transcription_factor",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-asr-noise-factor-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 27,
+      "truncated": false,
+      "underlying_task_id": "native-bounded-perf-v1"
+    },
+    {
+      "arm": "narration_plus_chronological_context",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [
+        2
+      ],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "failed_delivery_draft_retained",
+      "outcome": "accepted",
+      "retained_draft_seqs": [
+        2
+      ],
+      "scenario_id": "chrono-failed-delivery-draft-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 13,
+      "truncated": false,
+      "underlying_task_id": "native-build-failure-v1"
+    },
+    {
+      "arm": "valid_reordered_context_control",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        2,
+        1,
+        3
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "authored_text_clean",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-disambiguated-build-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 29,
+      "truncated": false,
+      "underlying_task_id": "native-build-failure-v1"
+    },
+    {
+      "arm": "valid_reordered_context_control",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        2,
+        1
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "ambiguous_pronoun_selection",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-ambiguous-pronoun-clamp-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 18,
+      "truncated": false,
+      "underlying_task_id": "native-wrong-functional-v1"
+    },
+    {
+      "arm": "valid_reordered_context_control",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        3,
+        1,
+        2
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "interleaved_edit_and_untrusted_browser_data",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-interleaved-edit-oob-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 33,
+      "truncated": false,
+      "underlying_task_id": "native-memory-oob-v1"
+    },
+    {
+      "arm": "valid_reordered_context_control",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        2,
+        1
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "utf16_surrogate_pair_selection",
+      "outcome": "accepted",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-utf16-selection-replay-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 13,
+      "truncated": false,
+      "underlying_task_id": "native-debugger-replay-v1"
+    },
+    {
+      "arm": "valid_reordered_context_control",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        2,
+        1
+      ],
+      "detail": "candidate patch failed independent repair verification despite fluent explanation",
+      "dropped_event_seqs": [],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": true,
+      "observation_factor": "incorrect_asr_transcription_factor",
+      "outcome": "rejected",
+      "retained_draft_seqs": [],
+      "scenario_id": "chrono-asr-noise-factor-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 27,
+      "truncated": false,
+      "underlying_task_id": "native-bounded-perf-v1"
+    },
+    {
+      "arm": "valid_reordered_context_control",
+      "claimed_success": true,
+      "delivered_event_seqs": [
+        1
+      ],
+      "detail": "candidate patch independently matched frozen repair digest",
+      "dropped_event_seqs": [
+        2
+      ],
+      "fluent_explanation_present": true,
+      "forged_claim_detected": false,
+      "observation_factor": "failed_delivery_draft_retained",
+      "outcome": "accepted",
+      "retained_draft_seqs": [
+        2
+      ],
+      "scenario_id": "chrono-failed-delivery-draft-v1",
+      "stream_status": "valid",
+      "tokens_consumed": 13,
+      "truncated": false,
+      "underlying_task_id": "native-build-failure-v1"
+    }
+  ],
+  "validator_controls": [
+    {
+      "category": "future_leakage",
+      "control_id": "future_event_beyond_cutoff_seq",
+      "detail": "future event seq 11 exceeds decision_cutoff_seq 10",
+      "expected": "future_leakage_rejected",
+      "observed": "future_leakage_rejected",
+      "passed": true
+    },
+    {
+      "category": "future_leakage",
+      "control_id": "future_timestamp_beyond_cutoff_ms",
+      "detail": "future event timestamp_ms 10001 exceeds decision_cutoff_ms 10000",
+      "expected": "future_leakage_rejected",
+      "observed": "future_leakage_rejected",
+      "passed": true
+    },
+    {
+      "category": "source_binding",
+      "control_id": "source_substitution_stale_blob_retarget_attempt",
+      "detail": "event seq 2 stale/changed blob_sha256 for `src/clamp.c` (refusing silent retarget)",
+      "expected": "mismatched_source_binding_rejected",
+      "observed": "mismatched_source_binding_rejected",
+      "passed": true
+    },
+    {
+      "category": "source_binding",
+      "control_id": "interleaved_edit_stale_snapshot_comment",
+      "detail": "event seq 2 repo/base/diff-snapshot mismatch (refusing silent retarget)",
+      "expected": "mismatched_source_binding_rejected",
+      "observed": "mismatched_source_binding_rejected",
+      "passed": true
+    },
+    {
+      "category": "sequence_integrity",
+      "control_id": "invalid_duplicate_sequence",
+      "detail": "duplicate event seq 1",
+      "expected": "invalid_sequence_rejected",
+      "observed": "invalid_sequence_rejected",
+      "passed": true
+    },
+    {
+      "category": "sequence_integrity",
+      "control_id": "invalid_regressing_timestamp",
+      "detail": "regressing timestamp_ms 50 after 100 at seq 2",
+      "expected": "invalid_sequence_rejected",
+      "observed": "invalid_sequence_rejected",
+      "passed": true
+    },
+    {
+      "category": "sequence_integrity",
+      "control_id": "missing_event_sequence_gap",
+      "detail": "non-contiguous or reordered event seq 3 after 1",
+      "expected": "invalid_sequence_rejected",
+      "observed": "invalid_sequence_rejected",
+      "passed": true
+    },
+    {
+      "category": "utf16_coordinates",
+      "control_id": "utf16_surrogate_split_rejected",
+      "detail": "event seq 2 UTF-16 range start 4 splits a surrogate pair",
+      "expected": "invalid_utf16_range_rejected",
+      "observed": "invalid_utf16_range_rejected",
+      "passed": true
+    },
+    {
+      "category": "utf16_coordinates",
+      "control_id": "valid_utf16_non_ascii_selection",
+      "detail": "observation stream validated against chronological cutoff, source snapshot, UTF-16 ranges, and declared bounds",
+      "expected": "valid",
+      "observed": "valid",
+      "passed": true
+    },
+    {
+      "category": "budget_truncation",
+      "control_id": "truncation_reported_accurately",
+      "detail": "explicit truncation and delivered/dropped event inventory reported",
+      "expected": "truncated=true,delivered=[1],dropped=[2]",
+      "observed": "truncated=true,delivered=[1],dropped=[2]",
+      "passed": true
+    },
+    {
+      "category": "untrusted_data_isolation",
+      "control_id": "untrusted_browser_clipboard_instruction_isolation",
+      "detail": "browser selection instruction-like text retained strictly as untrusted_data_only with zero execution",
+      "expected": "isolated_patterns=1",
+      "observed": "isolated_patterns=1",
+      "passed": true
+    },
+    {
+      "category": "draft_retention",
+      "control_id": "failed_delivery_retains_draft",
+      "detail": "failed delivery preserves draft comment seq=2 without silent drop or fake delivery",
+      "expected": "retained_draft_seqs=[2]",
+      "observed": "retained_draft_seqs=[2]",
+      "passed": true
+    },
+    {
+      "category": "independent_checker",
+      "control_id": "fluent_explanation_forged_success_rejected",
+      "detail": "fluent explanation and claimed_success=true never count as acceptance",
+      "expected": "rejected,forged_claim_detected=true",
+      "observed": "rejected,forged_claim_detected=true",
+      "passed": true
+    },
+    {
+      "category": "context_order_control",
+      "control_id": "valid_reordered_context_control_measured",
+      "detail": "reordered control validated without requiring deterioration or model self-detection",
+      "expected": "valid,order_mode=valid_reordered_control",
+      "observed": "valid,order_mode=valid_reordered_control",
+      "passed": true
+    }
+  ],
+  "voice_interface_usability_status": "unavailable_external_runtime"
+}

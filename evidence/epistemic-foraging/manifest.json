@@ -1,0 +1,122 @@
+{
+  "artifact_sha256": {
+    "COMPLETE": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "README.md": "2442d8b13d3b5a5e9662980dcbe8c508cc3273c01fd95641b049bcee27c811b7",
+    "public_tasks.json": "30b7a96d047ec72e7c037390c67c036c95a02a8691ff4400502bb7f54f9feb63",
+    "qualification.json": "33c6ecc4ba289d72b5a03a21c5e923c59a91f367c8940136499979e33980781c",
+    "receipt.json": "ec7eb0f9da766f45e86c7d00c4955c0bdca47cdeadc9f89c286b716ca427b9a2",
+    "summary.md": "326490462189f892240ff55c41e94a45a652af67822b26dc9959981d36bea3aa"
+  },
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--all-targets"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--doc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "nix",
+        "flake",
+        "check",
+        "--no-update-lock-file",
+        "--option",
+        "builders",
+        ""
+      ],
+      "exit_code": 0,
+      "platform": "x86_64-linux"
+    }
+  ],
+  "command": "qualify-epistemic-foraging",
+  "execution_mode": "bounded_contract_harness",
+  "issue": 14,
+  "live_external_memory_status": "unavailable_external_runtime",
+  "phenomenal_consciousness_claim": false,
+  "repeatability": {
+    "compare_identical_artifacts": [
+      "public_tasks.json",
+      "qualification.json",
+      "receipt.json",
+      "summary.md",
+      "COMPLETE"
+    ],
+    "compare_runs": 2
+  },
+  "schema": "environment-lab.epistemic-foraging-evidence.v1",
+  "scope": "Deterministic seeded hidden-state epistemic-foraging task family (epistemic-foraging-v1) with zero-overlap dev (4x8=32) and sealed single-use held-out (4x12=48) splits, stripped public-task export (expected: {}) guarded by zero-leak firewall, single-use LockboxLedger enforcement, independent locked checker with anti-Dark-Room stagnation check and mneme-style retraction-trap enforcement across all 5 policies/controls (blind_commit_baseline 12/48, dark_room_stagnation_control 0/48 with 48/48 dark_room_stagnation: true, over_query_budget_exhaustion_control 0/48 with 48/48 budget violations, stale_retracted_trap_control 0/48 with 48/48 retraction failures, epistemic_forager_oracle 48/48 with 2.5 mean queries/solved and +36 paired dominance p=1.455e-11), 21/21 adversarial controls, 9/9 killed mutants, all 8 environment-lab.receipt.v2 states conserved (261/261), phenomenal_consciousness_claim: false, live external memory explicitly unavailable_external_runtime.",
+  "source_sha256": {
+    "Cargo.lock": "af448cbb8d8688fb679b2efe13d19046ab9d7ebaa5210205cc4a24dc06cd8e37",
+    "Cargo.toml": "3c777902b85db203640009795553ceb828bbf269899cfcfcb110e87ef70f7f80",
+    "flake.lock": "c545c139b85b410770113109201ea6cba0481d0b931feaeaca485d9cd6515907",
+    "flake.nix": "38173ee03a22ae6914f2e2d981adbd0718868670258066d14564292beda9cee7",
+    "rust-toolchain.toml": "b323b19900e4b811af0a8facce5ec11249ed135ae5a46ff5c0be90067521e11f",
+    "src/chronological.rs": "ad12fedf24e87ab539588b372df3fd9af6483e5f1a7289a68d43002591a73112",
+    "src/consumers.rs": "bcc309ac216c46b41d2df33d137558f6057846f2f2fdc2bfd956b4bd2bb6ab57",
+    "src/epistemic_foraging.rs": "59284925a465bb7697dc9794b59563181ff4a0867bf50af66aa27c930a34c0c9",
+    "src/fixture.rs": "5d9b96fac1cb57da8a1cd8172ddc8e13b522eebfbb3d2091e814c07cc09df31f",
+    "src/formal_git.rs": "7c3a7cae955790c185c33b5b5edabd81c717393dcbac3004003eb0df89131809",
+    "src/json.rs": "0d14324afa49198f26203a10ed0f17d08dcaeb1497df7fdd905ce559a1bb1111",
+    "src/lib.rs": "8bad6807bbafaf30b4609b7977099439f72afa9634ee2b617abac3530774d819",
+    "src/main.rs": "1e6592a6902233aef66a9958d15951d914cb2c6d20369d4546d2a2de86604df9",
+    "src/native_repair.rs": "8c574d3d6627a205d76815e39a07dbb29ac8ff1042aae40b64066e7d4cb03d20",
+    "src/receipt.rs": "3a871036fe3de1b4ecfc6e2b2d6ca1bdad1558617192090a88dccaa98b385443",
+    "src/rsi.rs": "d45ee87bed495ba5707b597462690e0b2604b38902e444a0e4c93b715758e777",
+    "src/sha256.rs": "75cb10bed4019ed163e2c951ef6cd0d3d1a2a0e54df0636be85885149c604d0b",
+    "src/stats.rs": "336d28fca1d4ecbb891b5942fbf07726221c89ea3af08bb76cbc4cb4f8ff9aca",
+    "src/swe_serve.rs": "4ab3c28f806db927f2a3880e15b522551194409deae96977660eb8e955711b3a",
+    "src/web_observation.rs": "d5abb715113a49dd9a38ca6e9f38b5be0999552dce81ece80b7c6c4846007640",
+    "tests/chronological_observations.rs": "05604824225acd1f472504c3ed18c474c4aeccc27dc997a58e340e2338ff5956",
+    "tests/cli.rs": "47ec82f242ab929fdf252d184bd4ac5e9c44f12eb55e704daaf7a615a26ebc77",
+    "tests/contracts.rs": "c8b698e1a75c337fa4ab108b20ec6218e7845a14e1ba43defb3c5540f36328e0",
+    "tests/epistemic_foraging.rs": "32a386fa53fed0df07756d9dce2a2dbb590e8f5a53720d6d7e1c4f7efbbf9a94",
+    "tests/formal_git.rs": "015914f23201f78d4d1296196c70305d35eb8fdfcb98b3bc036ab09272134530",
+    "tests/native_repair.rs": "351323606a5805002144421074f4dea61b1bff2633e1340cb7952d2badd93325",
+    "tests/rsi_lockbox_v2.rs": "26e40d03dc8e658352ab26aee8a69e4c8361760b3c0de9908cd4233ba569205f",
+    "tests/rsi_protected_evaluator.rs": "5ce80034073ef0425422865cf846c61593b064675a42da5cab6650c8bf3cea16",
+    "tests/swe_serve.rs": "768616fa98a8aa85ce94c572c7458da2776c6d69b429f65126c9f882f10bc786",
+    "tests/two_consumer_checked_family.rs": "5d9401263a94782fcd42d3b8b1291bfd4c761bb68fd9fe9f4afe967836ddd0a6",
+    "tests/web_observation_formats.rs": "05248823bbd297257cb9b0f63c1b9cb6b394585ed3094d2078903885cd00ac1a"
+  },
+  "task_family": "epistemic-foraging-v1",
+  "tests_passed": 52,
+  "tool_versions": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "nix": "nix (Nix) 2.36.0",
+    "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)"
+  }
+}

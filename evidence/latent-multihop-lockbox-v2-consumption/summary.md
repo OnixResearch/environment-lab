@@ -1,0 +1,21 @@
+# Blind Single-Use Lockbox Verdict: `envlab-latent-multihop-lockbox-v2`
+
+- **Decision:** `ADVANCE_BLIND_LOCKBOX` (`text_fewshot_verdict = FEWSHOT_TEXT_HIGHER_ACCURACY`, `compounding_verdict = SLEEP_IMPROVES_OVER_FROZEN_24L`)
+- **Attempt:** `wave-z10-sleep-latent-lockbox-v2` | **Model:** `RWKV7-G1j-1.5B-20260831` | **Device:** `NVIDIA GB10`
+- **Pre-selected candidate arm:** `latent_z10_egglog_m3_sleep_26l_256b` (CF source: `latent_z10_egglog_m3_sleep_26l_256b`)
+- **Exact Task Pass Rates (`N = 32`, `160` hidden VM tests):**
+- `solo_no_comm`: 0/32 (0/160 tests)
+- `placebo_anchors`: 0/32 (0/160 tests)
+- `text_zeroshot_32tok`: 0/32 (1/160 tests, compose 263.6 ms)
+- `text_fewshot_structured_32tok`: 32/32 (160/160 tests, compose 349.4 ms)
+- `latent_z8_frozen_24l_256b`: 17/32 (116/160 tests, compose 223.6 ms)
+- `latent_z10_egglog_m3_sleep_26l_256b`: 18/32 (120/160 tests, compose 224.4 ms)
+- `latent_z10_cf_hop_a`: 18/32 exact CF-A flips (0/32 orig)
+- `latent_z10_cf_hop_b`: 18/32 exact CF-B flips (0/32 orig)
+- **Exact 1-Sided & 2-Sided Stratified / McNemar p-values:**
+- `latent_z10_egglog_m3_sleep_26l_256b` vs `solo_no_comm`: p_strat_1=3.815e-6 (2s=7.629e-6), p_mc_1=3.815e-6 (2s=7.629e-6)
+- `latent_z10_egglog_m3_sleep_26l_256b` vs `placebo_anchors`: p_strat_1=3.815e-6 (2s=7.629e-6), p_mc_1=3.815e-6 (2s=7.629e-6)
+- `latent_z10_egglog_m3_sleep_26l_256b` vs `text_zeroshot_32tok`: p_strat_1=3.815e-6 (2s=7.629e-6), p_mc_1=3.815e-6 (2s=7.629e-6)
+- `latent_z10_egglog_m3_sleep_26l_256b` vs `text_fewshot_structured_32tok`: net=-14, p_strat_1=1.000e0 (2s=1.221e-4), p_mc_1=1.000e0 (2s=1.221e-4)
+- `latent_z10_egglog_m3_sleep_26l_256b` vs `latent_z8_frozen_24l_256b`: net=+1, p_strat_1=5.000e-1 (2s=1.000e0), p_mc_1=5.000e-1 (2s=1.000e0)
+- `latent_z10_cf_hop_a` vs `placebo`: p_strat_1=3.815e-6 | `latent_z10_cf_hop_b` vs `placebo`: p_strat_1=3.815e-6

@@ -1,0 +1,14 @@
+{
+  "aggregate_verdict_sha256": "d1b585419d6babd6e02f74b7653c89adfdfd717455539081f646547c447b2689",
+  "attempt_id": "wave-z10-sleep-latent-lockbox-v2",
+  "compounding_verdict": "SLEEP_IMPROVES_OVER_FROZEN_24L",
+  "consumed_at": "2026-11-29T03:29:52Z",
+  "decision": "ADVANCE_BLIND_LOCKBOX",
+  "eval_suite_sha256": "cbe649e125b50e7876c119f9143191139233a6ebb7c36dbc5a862289affb8e77",
+  "lockbox_id": "envlab-latent-multihop-lockbox-v2",
+  "public_tasks_sha256": "5842e1fb9f9533185a39117470edffb23c1a80b27b3c93413b20208e4911ef0a",
+  "schema_version": "environment-lab.latent-multihop-receipt.v1",
+  "sealed_contracts_sha256": "d182989fbaa08abb7331582a0dd45cc639ed0acd15f51f8a477c1d321e41400b",
+  "submission_sha256": "fbb9724decea38d3c50c131fe2724d4aa5d4b0982e87a123701e40c77a868a08",
+  "text_fewshot_verdict": "FEWSHOT_TEXT_HIGHER_ACCURACY"
+}

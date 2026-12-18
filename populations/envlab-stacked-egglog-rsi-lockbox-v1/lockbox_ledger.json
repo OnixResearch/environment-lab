@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "envlab-stacked-egglog-rsi-lockbox-v1": {
+      "attempt_id": "wave-r1-stacked-egglog-rsi-v1",
+      "candidate_sha256": "bb8e922170d1a9c8bda47bca5047bf670fc5485ca9d30dbaa590574c0400383c",
+      "consumed_at": "2026-11-29T03:13:45Z",
+      "lockbox_id": "envlab-stacked-egglog-rsi-lockbox-v1",
+      "population_id": "envlab-stacked-egglog-rsi-lockbox-v1",
+      "root_sha256": "1128581971448e58c4b41435040dff0c10d1572a28c42b1c4e90e7ae60d2d7b4",
+      "status": "consumed",
+      "verdict_receipt_sha256": "255e5aa3c622d494f8894e8453a1d736a743c5480a6289f88ac11494066511f2"
+    }
+  },
+  "schema_version": "environment-lab.lockbox-ledger.v1"
+}

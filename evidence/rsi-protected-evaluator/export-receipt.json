@@ -1,0 +1,14 @@
+{
+  "disclosure_boundary": "public_tasks_only: expected answers stripped to {}, zero sealed contracts, zero checker internals",
+  "exported_episodes": 192,
+  "generator_version": "rwkv-clm-sim/15",
+  "lockbox_single_use": true,
+  "population_id": "envlab-nontrivial-lockbox-v1",
+  "producer_commit": "8948b339cef809ab329aa8d6fe97968ffa9f9678",
+  "producer_repo": "OnixResearch/rsi-lab",
+  "public_tasks_sha256": "cea7ddffbf9a69dbaed158df9bbdeb8b8b6daa83b058564ca183d42d669f36f2",
+  "schema_version": "environment-lab.rsi-task-export-receipt.v1",
+  "sealed_contracts_sha256": "874bf8f7f25b376f25b834bc8136175ea89967b6c4a42b8c045d335773e8d96d",
+  "split_class": "protected_single_use_lockbox",
+  "task_generation": 1
+}

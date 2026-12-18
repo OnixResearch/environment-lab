@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "envlab-epistemic-foraging-lockbox-v3": {
+      "attempt_id": "self-repair-r1c-ef-lockbox-v3",
+      "candidate_sha256": "ef30bf747e24ec69be1d302ab5894053aa3452f919ad8f0f82d79731b1300733",
+      "consumed_at": "2026-11-25T08:10:31Z",
+      "lockbox_id": "envlab-epistemic-foraging-lockbox-v3",
+      "population_id": "envlab-epistemic-foraging-lockbox-v3",
+      "root_sha256": "8a8b166643f7b0284d57c4dcd912ce01c972ee7039853573a4b4c84051100809",
+      "status": "consumed",
+      "verdict_receipt_sha256": "cbf271b43e7126c76207a9ede36d3475f1c3178016343308d465243e5d4d2adb"
+    }
+  },
+  "schema_version": "environment-lab.lockbox-ledger.v1"
+}

@@ -1,0 +1,135 @@
+{
+  "artifact_sha256": {
+    "COMPLETE": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "README.md": "2853562a906a4c477b348f3cdc5228d032f361d33dc2b065d7c606498571e35e",
+    "adapter-timing.json": "aa33811e4099990139d3f1ca4b949c167a725e3e3f9dc087f065c06aaf112595",
+    "comparison.json": "124485c1b0bacd3ec06dbe959156ccbb54e0546df230513e349ce7b3ef2a46ea",
+    "receipts.json": "a1d09934e8d612caba4fa2abb3cb3ec59496119a5bef28bd53b32dd9a1964678",
+    "summary.md": "9c247b4e9ee884da50525849d5635e0fae812082fe5774a13c32fcaae1a67296"
+  },
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--all-targets"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--doc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "nix",
+        "flake",
+        "check",
+        "--no-update-lock-file",
+        "--option",
+        "builders",
+        ""
+      ],
+      "exit_code": 0,
+      "platform": "x86_64-linux"
+    }
+  ],
+  "corpus_id": "two-consumer-nontrivial-v1",
+  "pinned_consumers": {
+    "rsi-live-rust-eval": {
+      "commit": "0736fdc688bba666522b8135b129aca359d468bb",
+      "det_run_id": "sealed_beyond_rules_r1_det_20261122",
+      "orchestrator_commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+      "prod_run_id": "sealed_beyond_rules_r1_prod_20261122",
+      "repo": "OnixResearch/rsi-lab",
+      "surface": "crates/swarm-core/src/eval.rs + python/scripts/sealed_runtime_eval.py",
+      "swarm_binary_sha256": "0958dffbd539984f38b119e585b83b1b2c56fa13a4f5ce2f1e50bede58f55832",
+      "triton_pin_manifest_sha256": "31b2b1ce3a96e81f3f552a9aeee6d4a9804c83e878dc7e3b8f36310006ca9fbd"
+    },
+    "rsi-python-sim": {
+      "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+      "repo": "OnixResearch/rsi-lab",
+      "run_id": "20261122-beyond-rules-r1-val",
+      "rust_parity_defer": true,
+      "surface": "rwkv_clm_adapter.sim.world.World",
+      "timeout_ms": 1000
+    }
+  },
+  "pinned_producer": {
+    "commit": "7034de13e8d8db01a24508e6336f1f3012225d6a",
+    "generator_version": "rwkv-clm-sim/15",
+    "repo": "OnixResearch/rsi-lab"
+  },
+  "repeatability": {
+    "compare_identical_artifacts": [
+      "comparison.json",
+      "receipts.json",
+      "summary.md",
+      "COMPLETE"
+    ],
+    "compare_runs": 2
+  },
+  "schema": "environment-lab.two-consumer-evidence.v1",
+  "scope": "Demonstrate ONE frozen nontrivial_local_vs_remote task family (224 contracts, 1,024 executed receipts) and ONE independent pure-Rust checker (src/rsi.rs) across two pinned executed RSI Lab consumer profiles (rsi-python-sim and rsi-live-rust-eval covering 4b 1000ms det and 4c 120000ms prod), retaining all disjoint outcome categories (accepted, rejected, failed, timed_out, cancelled, unsupported, inconclusive, invalid), catching 2 real Live-Rust 4b budget_exhausted claim disagreements, recording live monotonic adapter timing provenance, and keeping profile adapters local where semantics diverge (#4).",
+  "source_sha256": {
+    "Cargo.lock": "af448cbb8d8688fb679b2efe13d19046ab9d7ebaa5210205cc4a24dc06cd8e37",
+    "Cargo.toml": "3c777902b85db203640009795553ceb828bbf269899cfcfcb110e87ef70f7f80",
+    "flake.lock": "c545c139b85b410770113109201ea6cba0481d0b931feaeaca485d9cd6515907",
+    "flake.nix": "38173ee03a22ae6914f2e2d981adbd0718868670258066d14564292beda9cee7",
+    "populations/two-consumer-nontrivial-v1/live_rust_det_receipts.json": "8552662423472907550356b30c419ef9c45e32943bb5972cbda5068d996dcf45",
+    "populations/two-consumer-nontrivial-v1/live_rust_prod_receipts.json": "eb16d10e97c6c88c8ed0cbe3a552be1d8d195015a813e05cf57d2965bb2272e7",
+    "populations/two-consumer-nontrivial-v1/manifest.json": "deedcb10856e473e7241559a520d1a8f2c26dd4570007b616e59957baf85d6c0",
+    "populations/two-consumer-nontrivial-v1/python_sim_receipts.json": "a5e6b23da6d62e5b9524cbd5fb961c220ceef45c2c3e970966bd9ebd58660e7c",
+    "populations/two-consumer-nontrivial-v1/python_sim_shared_suite_receipts.json": "13a6e3b37f564c7647cb0b8502b570aabf86ccb5d572933888601ea97af28def",
+    "populations/two-consumer-nontrivial-v1/task_contracts.json": "d908490f2638deb77774dff84b18053b4543af61424fb2e0baf9c18c45fa7dc1",
+    "rust-toolchain.toml": "b323b19900e4b811af0a8facce5ec11249ed135ae5a46ff5c0be90067521e11f",
+    "src/consumers.rs": "bcc309ac216c46b41d2df33d137558f6057846f2f2fdc2bfd956b4bd2bb6ab57",
+    "src/fixture.rs": "5d9b96fac1cb57da8a1cd8172ddc8e13b522eebfbb3d2091e814c07cc09df31f",
+    "src/json.rs": "0d14324afa49198f26203a10ed0f17d08dcaeb1497df7fdd905ce559a1bb1111",
+    "src/lib.rs": "ce0066f929666d33bee2af228efed2734f502a125a3e30bcf77119811a675b59",
+    "src/main.rs": "da5f3b586036fd35ef0b03b3991ec88898053aa58e1883f57e8927692bdb8fd0",
+    "src/receipt.rs": "3a871036fe3de1b4ecfc6e2b2d6ca1bdad1558617192090a88dccaa98b385443",
+    "src/rsi.rs": "a583224f1c990554b2374fdc242df2242b93004572b13b02194e5534907afd50",
+    "src/sha256.rs": "75cb10bed4019ed163e2c951ef6cd0d3d1a2a0e54df0636be85885149c604d0b",
+    "src/stats.rs": "336d28fca1d4ecbb891b5942fbf07726221c89ea3af08bb76cbc4cb4f8ff9aca",
+    "tests/cli.rs": "47ec82f242ab929fdf252d184bd4ac5e9c44f12eb55e704daaf7a615a26ebc77",
+    "tests/contracts.rs": "c8b698e1a75c337fa4ab108b20ec6218e7845a14e1ba43defb3c5540f36328e0",
+    "tests/rsi_protected_evaluator.rs": "5ce80034073ef0425422865cf846c61593b064675a42da5cab6650c8bf3cea16",
+    "tests/two_consumer_checked_family.rs": "5d9401263a94782fcd42d3b8b1291bfd4c761bb68fd9fe9f4afe967836ddd0a6"
+  },
+  "task_family": "nontrivial_local_vs_remote",
+  "tests_passed": 28,
+  "tool_versions": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "nix": "nix (Nix) 2.36.0",
+    "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)"
+  }
+}

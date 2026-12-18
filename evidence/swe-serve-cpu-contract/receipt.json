@@ -1,0 +1,66 @@
+{
+  "acceptance_contract": {
+    "contract_id": "swe-serve-cpu-independent-contract-v1",
+    "predicate": "qualified disposable runtime available, untampered checker bytes, exact pinned task/base/image/harness/tests/candidate identities, non-truncated per-test outcomes matching authoritative expected digests and minimal witness",
+    "trust_boundary": "pure_same_process",
+    "untrusted_producer_claims": [
+      "candidate.claimed_reward_milli",
+      "candidate.claimed_harness_exit_zero",
+      "candidate.stdout_excerpt"
+    ],
+    "version": 1
+  },
+  "attempt_id": "swe-serve-ss-sgl24932-qualification-v1",
+  "candidate_id": "swe-serve-qualification-corpus",
+  "checker_id": "swe-serve-cpu-independent-checker-v1",
+  "consumer_revision": {
+    "artifact_sha256": "3d5d95007e0b2b452c86a5fe8aae8de435e9cce49fa6753094ca7e317981d0d5",
+    "commit": "pkg-v0.1.0",
+    "repo": "OnixResearch/environment-lab"
+  },
+  "effective_limits": {
+    "budget": 3,
+    "max_depth": 16,
+    "max_events": 1024,
+    "max_payload_bytes": 262144,
+    "timeout_ms": 600000
+  },
+  "environment_id": "swe-serve-cpu-contract-harness-v1",
+  "input_sha256": "2ff11527e2489fc016e8cdbd712268447b490de82890ca27745ec968d6a9be93",
+  "observation_action_schema": {
+    "action_surface": [
+      "pytest -q <scoped_cpu_tests>"
+    ],
+    "hidden_from_agent": [
+      "authoritative_checker_script_and_digest",
+      "reference_solution_patch",
+      "sealed_expected_test_digests"
+    ],
+    "schema_id": "swe-serve-cpu-obs-act.v1",
+    "visible_observations": [
+      "task_instructions",
+      "sglang_base_worktree",
+      "allowed_pytest_invocation_help",
+      "bounded_stdout_stderr"
+    ]
+  },
+  "outcome_counts": {
+    "accepted": 2,
+    "cancelled": 1,
+    "failed": 2,
+    "invalid": 4,
+    "planned": 17,
+    "rejected": 3,
+    "timed_out": 1,
+    "unknown": 1,
+    "unverified": 3
+  },
+  "producer_revision": {
+    "artifact_sha256": "7f74b01b1237de4bf66f270ebbd8bd1b98127db412245a28a53a5893bfc1d492",
+    "commit": "84d8fd92739a4a76ceddba56e5a70605921c4ad2",
+    "repo": "NVIDIA/swe-serve"
+  },
+  "schema_version": "environment-lab.receipt.v2",
+  "task_generation": 1,
+  "task_id": "ss-sgl24932"
+}

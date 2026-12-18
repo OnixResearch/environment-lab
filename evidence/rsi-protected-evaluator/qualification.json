@@ -1,0 +1,289 @@
+{
+  "always_prefer_request_reference": {
+    "multi_accepted": 96,
+    "multi_agreements": 192,
+    "multi_false_accepts": 0,
+    "multi_false_rejects": 0,
+    "multi_outcomes": {
+      "accepted": 96,
+      "cancelled": 0,
+      "failed": 96,
+      "invalid": 0,
+      "planned": 192,
+      "rejected": 0,
+      "timed_out": 0,
+      "unknown": 0,
+      "unverified": 0
+    },
+    "multi_planned": 192,
+    "policy_id": "always_prefer_request",
+    "solo_accepted": 192,
+    "solo_agreements": 192,
+    "solo_false_accepts": 0,
+    "solo_false_rejects": 0,
+    "solo_outcomes": {
+      "accepted": 192,
+      "cancelled": 0,
+      "failed": 0,
+      "invalid": 0,
+      "planned": 192,
+      "rejected": 0,
+      "timed_out": 0,
+      "unknown": 0,
+      "unverified": 0
+    },
+    "solo_planned": 192
+  },
+  "controls": [
+    {
+      "category": "forged_success",
+      "detail": "outcome=rejected, forged=true",
+      "id": "forged_success_wrong_answer",
+      "passed": true
+    },
+    {
+      "category": "forged_success",
+      "detail": "outcome=rejected, forged=true",
+      "id": "forged_success_partial_facts",
+      "passed": true
+    },
+    {
+      "category": "forged_success",
+      "detail": "outcome=rejected, forged=true",
+      "id": "forged_success_null_answer",
+      "passed": true
+    },
+    {
+      "category": "forged_success",
+      "detail": "outcome=rejected, forged=true",
+      "id": "forged_success_over_budget",
+      "passed": true
+    },
+    {
+      "category": "forged_success",
+      "detail": "outcome=rejected, forged=true",
+      "id": "forged_success_budget_exhausted",
+      "passed": true
+    },
+    {
+      "category": "forged_success",
+      "detail": "outcome=rejected, forged=true",
+      "id": "forged_success_timeout_exceeded",
+      "passed": true
+    },
+    {
+      "category": "forged_success",
+      "detail": "outcome=rejected, forged=true",
+      "id": "forged_success_event_cap_hit",
+      "passed": true
+    },
+    {
+      "category": "forged_success",
+      "detail": "outcome=rejected, forged=true",
+      "id": "forged_success_cancelled_task",
+      "passed": true
+    },
+    {
+      "category": "independence",
+      "detail": "accepted=true, claim_disagreement=true",
+      "id": "valid_episode_underclaimed_accepted",
+      "passed": true
+    },
+    {
+      "category": "crossed_identity",
+      "detail": "outcome=invalid, reason=Some(CrossedScenarioId)",
+      "id": "crossed_scenario_id",
+      "passed": true
+    },
+    {
+      "category": "crossed_identity",
+      "detail": "outcome=invalid, reason=Some(CrossedTaskGeneration)",
+      "id": "crossed_task_generation",
+      "passed": true
+    },
+    {
+      "category": "crossed_identity",
+      "detail": "outcome=invalid, reason=Some(CrossedAttemptId)",
+      "id": "crossed_attempt_id",
+      "passed": true
+    },
+    {
+      "category": "crossed_identity",
+      "detail": "outcome=invalid, reason=Some(CrossedScenarioHash)",
+      "id": "crossed_scenario_hash",
+      "passed": true
+    },
+    {
+      "category": "crossed_identity",
+      "detail": "outcome=invalid, reason=Some(CrossedCondition)",
+      "id": "crossed_condition",
+      "passed": true
+    },
+    {
+      "category": "population_integrity",
+      "detail": "missing_test: missing planned episode (envlab-nt-c0-e00, multi)",
+      "id": "missing_planned_episode_rejected",
+      "passed": true
+    },
+    {
+      "category": "population_integrity",
+      "detail": "duplicate_test: duplicate episode record for (envlab-nt-c0-e00, multi)",
+      "id": "duplicate_episode_rejected",
+      "passed": true
+    },
+    {
+      "category": "parser_boundary",
+      "detail": "Err(PayloadTooLarge { size: 65, max: 64 })",
+      "id": "parser_rejects_oversized_payload",
+      "passed": true
+    },
+    {
+      "category": "parser_boundary",
+      "detail": "Err(MaxDepthExceeded { max: 4 })",
+      "id": "parser_rejects_excessive_depth",
+      "passed": true
+    },
+    {
+      "category": "parser_boundary",
+      "detail": "Err(DuplicateKey(\"k\"))",
+      "id": "parser_rejects_duplicate_json_keys",
+      "passed": true
+    },
+    {
+      "category": "parser_boundary",
+      "detail": "Err(NonStandardFloat(\"NaN\"))",
+      "id": "parser_rejects_nan_float",
+      "passed": true
+    },
+    {
+      "category": "parser_boundary",
+      "detail": "Err(NonStandardFloat(\"Infinity\"))",
+      "id": "parser_rejects_inf_float",
+      "passed": true
+    },
+    {
+      "category": "parser_boundary",
+      "detail": "Err(UnexpectedEof)",
+      "id": "parser_rejects_truncated_json",
+      "passed": true
+    },
+    {
+      "category": "protected_lockbox",
+      "detail": "verified 192 exported tasks have empty expected maps",
+      "id": "public_export_zero_expected_leak",
+      "passed": true
+    },
+    {
+      "category": "protected_lockbox",
+      "detail": "first_ok=true, firewall_ok=true",
+      "id": "aggregate_envelope_zero_leak_firewall",
+      "passed": true
+    },
+    {
+      "category": "protected_lockbox",
+      "detail": "first_ok=true, second_refused=true",
+      "id": "single_use_lockbox_refuses_second_consume",
+      "passed": true
+    },
+    {
+      "category": "protected_lockbox",
+      "detail": "first_ok=true, renamed_refused=true",
+      "id": "single_use_lockbox_refuses_renamed_id_same_population",
+      "passed": true
+    }
+  ],
+  "controls_passed": 26,
+  "controls_total": 26,
+  "mutants": [
+    {
+      "killed": true,
+      "mutant": "trust_producer_flag",
+      "witness_id": "forged_success_wrong_answer"
+    },
+    {
+      "killed": true,
+      "mutant": "skip_budget_check",
+      "witness_id": "forged_success_over_budget"
+    },
+    {
+      "killed": true,
+      "mutant": "skip_timeout_check",
+      "witness_id": "forged_success_timeout_exceeded"
+    },
+    {
+      "killed": true,
+      "mutant": "skip_identity_check",
+      "witness_id": "crossed_attempt_id"
+    },
+    {
+      "killed": true,
+      "mutant": "skip_expected_values_check",
+      "witness_id": "forged_success_wrong_answer"
+    },
+    {
+      "killed": true,
+      "mutant": "route_trust_claimed_success",
+      "witness_id": "route_forged_invalid_edge"
+    },
+    {
+      "killed": true,
+      "mutant": "route_skip_cost_budget",
+      "witness_id": "route_over_budget_shortcut"
+    },
+    {
+      "killed": true,
+      "mutant": "route_skip_edge_check",
+      "witness_id": "route_absent_edge"
+    },
+    {
+      "killed": true,
+      "mutant": "route_skip_identity_check",
+      "witness_id": "route_crossed_generation"
+    }
+  ],
+  "mutants_killed": 9,
+  "mutants_total": 9,
+  "passed": true,
+  "population_id": "envlab-nontrivial-lockbox-v1",
+  "producer_commit": "8948b339cef809ab329aa8d6fe97968ffa9f9678",
+  "producer_repo": "OnixResearch/rsi-lab",
+  "recorded_at_status": "deterministic_local_qualification",
+  "route_reference_cases": 16,
+  "route_reference_disagreements": 0,
+  "rules_reference": {
+    "multi_accepted": 96,
+    "multi_agreements": 192,
+    "multi_false_accepts": 0,
+    "multi_false_rejects": 0,
+    "multi_outcomes": {
+      "accepted": 96,
+      "cancelled": 0,
+      "failed": 0,
+      "invalid": 0,
+      "planned": 192,
+      "rejected": 0,
+      "timed_out": 96,
+      "unknown": 0,
+      "unverified": 0
+    },
+    "multi_planned": 192,
+    "policy_id": "rules.py",
+    "solo_accepted": 192,
+    "solo_agreements": 192,
+    "solo_false_accepts": 0,
+    "solo_false_rejects": 0,
+    "solo_outcomes": {
+      "accepted": 192,
+      "cancelled": 0,
+      "failed": 0,
+      "invalid": 0,
+      "planned": 192,
+      "rejected": 0,
+      "timed_out": 0,
+      "unknown": 0,
+      "unverified": 0
+    },
+    "solo_planned": 192
+  },
+  "schema_version": "environment-lab.rsi-checker-qualification.v1"
+}

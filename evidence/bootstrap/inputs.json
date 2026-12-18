@@ -1,0 +1,6 @@
+{"schema":"environment-lab.inputs.v1","suite_id":"route-contracts-v1","visibility":"public-development-fixture-no-heldout-split","tasks":[{"id":"chain","generation":1,"node_count":3,"start":0,"goal":2,"max_actions":4,"cost_budget":4,"edges":[{"from":0,"to":1,"cost":2},{"from":1,"to":2,"cost":2}]},
+{"id":"expensive-shortcut","generation":1,"node_count":4,"start":0,"goal":3,"max_actions":3,"cost_budget":3,"edges":[{"from":0,"to":3,"cost":9},{"from":0,"to":1,"cost":1},{"from":1,"to":2,"cost":1},{"from":2,"to":3,"cost":1}]},
+{"id":"equal-hop-cost","generation":1,"node_count":4,"start":0,"goal":3,"max_actions":2,"cost_budget":3,"edges":[{"from":0,"to":1,"cost":5},{"from":1,"to":3,"cost":5},{"from":0,"to":2,"cost":1},{"from":2,"to":3,"cost":1}]},
+{"id":"unreachable","generation":1,"node_count":3,"start":0,"goal":2,"max_actions":3,"cost_budget":10,"edges":[{"from":0,"to":1,"cost":1}]},
+{"id":"action-limited","generation":1,"node_count":4,"start":0,"goal":3,"max_actions":2,"cost_budget":3,"edges":[{"from":0,"to":3,"cost":9},{"from":0,"to":1,"cost":1},{"from":1,"to":2,"cost":1},{"from":2,"to":3,"cost":1}]},
+{"id":"already-at-goal","generation":1,"node_count":1,"start":0,"goal":0,"max_actions":0,"cost_budget":0,"edges":[]}]}

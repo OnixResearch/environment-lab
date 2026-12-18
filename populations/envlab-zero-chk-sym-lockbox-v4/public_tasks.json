@@ -1,0 +1,234 @@
+{
+  "cohort_count": 4,
+  "episodes_per_cohort": 8,
+  "lockbox_id": "envlab-zero-chk-sym-lockbox-v4",
+  "public_checks_per_prompt": 0,
+  "schema_version": "environment-lab.zero-chk-sym-public-tasks.v1",
+  "tasks": [
+    {
+      "cohort_index": 0,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer geothermal steam manifold score using exact integer division.\nGiven integer inputs: steam0, load0, steps, min_psi, peak_psi, vent_in, unit_cost, fault_pen, max_psi.\nRule:\nStart with st = steam0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = vent_in + (i % 5) * 9\n- If st >= peak_psi and inflow >= ld:\n  - margin = inflow - ld\n  - st = min(max_psi, st + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if st < min_psi or ld > inflow + st:\n  - deficit = max(0, ld - inflow)\n  - cost = cost + (deficit * unit_cost) / 8 + fault_pen\n  - st = min(max_psi, st + min_psi / 3 + 6)\n- Else:\n  - If inflow >= ld:\n    - st = min(max_psi, st + inflow - ld)\n    - cost = max(0, cost - (inflow - ld) / 6)\n  - Else:\n    - draw = min(st, ld - inflow)\n    - st = st - draw\n    - cost = cost + ((ld - inflow - draw) * unit_cost) / 8\n- ld = max(18, ld + (st % 13) - 6)\nAfter all steps finish:\n- If st >= min_psi and cost <= fault_pen * 3: return st * 2 + fault_pen * 2 - min(st, cost / 2).\n- Else if st < min_psi and cost > fault_pen * 3: return st + cost / 3 + min_psi.\n- Else: return st + max_psi / 4 + cost / 5.\nTarget query: steam0 = 449, load0 = 318, steps = 10, min_psi = 108, peak_psi = 361, vent_in = 180, unit_cost = 31, fault_pen = 38, max_psi = 715.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c0_e00"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer geothermal steam manifold score using exact integer division.\nGiven integer inputs: steam0, load0, steps, min_psi, peak_psi, vent_in, unit_cost, fault_pen, max_psi.\nRule:\nStart with st = steam0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = vent_in + (i % 5) * 9\n- If st >= peak_psi and inflow >= ld:\n  - margin = inflow - ld\n  - st = min(max_psi, st + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if st < min_psi or ld > inflow + st:\n  - deficit = max(0, ld - inflow)\n  - cost = cost + (deficit * unit_cost) / 8 + fault_pen\n  - st = min(max_psi, st + min_psi / 3 + 6)\n- Else:\n  - If inflow >= ld:\n    - st = min(max_psi, st + inflow - ld)\n    - cost = max(0, cost - (inflow - ld) / 6)\n  - Else:\n    - draw = min(st, ld - inflow)\n    - st = st - draw\n    - cost = cost + ((ld - inflow - draw) * unit_cost) / 8\n- ld = max(18, ld + (st % 13) - 6)\nAfter all steps finish:\n- If st >= min_psi and cost <= fault_pen * 3: return st * 2 + fault_pen * 2 - min(st, cost / 2).\n- Else if st < min_psi and cost > fault_pen * 3: return st + cost / 3 + min_psi.\n- Else: return st + max_psi / 4 + cost / 5.\nTarget query: steam0 = 380, load0 = 184, steps = 9, min_psi = 101, peak_psi = 391, vent_in = 231, unit_cost = 30, fault_pen = 85, max_psi = 609.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c0_e01"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer lunar cryogenic bus dispatch score using exact integer division.\nGiven integer inputs: tank0, draw0, steps, low_mark, high_mark, boil_in, rate_k, alarm_fee, tank_cap.\nRule:\nStart with tk = tank0, dr = draw0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- boil = boil_in + (i % 4) * 12\n- If tk >= high_mark and boil >= dr:\n  - extra = boil - dr\n  - tk = min(tank_cap, tk + extra / 4)\n  - pen = max(0, pen - extra / 3)\n- Else if tk < low_mark or dr > boil + tk:\n  - gap = max(0, dr - boil)\n  - pen = pen + (gap * rate_k) / 10 + alarm_fee\n  - tk = min(tank_cap, tk + low_mark / 2 + 5)\n- Else:\n  - If boil >= dr:\n    - tk = min(tank_cap, tk + boil - dr)\n    - pen = max(0, pen - (boil - dr) / 5)\n  - Else:\n    - tap = min(tk, dr - boil)\n    - tk = tk - tap\n    - pen = pen + ((dr - boil - tap) * rate_k) / 10\n- dr = max(16, dr + (tk % 11) - 5)\nAfter all steps finish:\n- If tk >= low_mark and pen <= alarm_fee * 2: return tk * 2 + alarm_fee * 3 - min(tk, pen / 2).\n- Else if tk < low_mark and pen > alarm_fee * 2: return tk + pen / 2 + low_mark.\n- Else: return tk + tank_cap / 5 + pen / 4.\nTarget query: tank0 = 238, draw0 = 286, steps = 9, low_mark = 129, high_mark = 419, boil_in = 96, rate_k = 29, alarm_fee = 43, tank_cap = 845.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c0_e02"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer lunar cryogenic bus dispatch score using exact integer division.\nGiven integer inputs: tank0, draw0, steps, low_mark, high_mark, boil_in, rate_k, alarm_fee, tank_cap.\nRule:\nStart with tk = tank0, dr = draw0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- boil = boil_in + (i % 4) * 12\n- If tk >= high_mark and boil >= dr:\n  - extra = boil - dr\n  - tk = min(tank_cap, tk + extra / 4)\n  - pen = max(0, pen - extra / 3)\n- Else if tk < low_mark or dr > boil + tk:\n  - gap = max(0, dr - boil)\n  - pen = pen + (gap * rate_k) / 10 + alarm_fee\n  - tk = min(tank_cap, tk + low_mark / 2 + 5)\n- Else:\n  - If boil >= dr:\n    - tk = min(tank_cap, tk + boil - dr)\n    - pen = max(0, pen - (boil - dr) / 5)\n  - Else:\n    - tap = min(tk, dr - boil)\n    - tk = tk - tap\n    - pen = pen + ((dr - boil - tap) * rate_k) / 10\n- dr = max(16, dr + (tk % 11) - 5)\nAfter all steps finish:\n- If tk >= low_mark and pen <= alarm_fee * 2: return tk * 2 + alarm_fee * 3 - min(tk, pen / 2).\n- Else if tk < low_mark and pen > alarm_fee * 2: return tk + pen / 2 + low_mark.\n- Else: return tk + tank_cap / 5 + pen / 4.\nTarget query: tank0 = 345, draw0 = 228, steps = 10, low_mark = 174, high_mark = 524, boil_in = 223, rate_k = 22, alarm_fee = 77, tank_cap = 819.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c0_e03"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer fusion magnet balancer score using exact integer division.\nGiven integer inputs: flux0, coil0, steps, min_flux, pulse_lim, feed, cycle_mod, ring_cap.\nRule:\nStart with fl = flux0, cl = coil0, synced = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- cl = min(ring_cap * 3, cl + feed + (i % 6) * 5)\n- phase = (i + fl) % cycle_mod\n- If (phase == 0 or streak >= 2) and fl >= min_flux:\n  - tx = min(cl, pulse_lim + streak * 7)\n  - cl = cl - tx\n  - synced = synced + tx\n  - fl = max(0, fl - min_flux / 2 - 4)\n  - streak = streak + 1\n- Else if fl < min_flux and not (cl == 0):\n  - fl = min(ring_cap, fl + min_flux + 9)\n  - drip = min(cl, pulse_lim / 4)\n  - cl = cl - drip\n  - synced = synced + drip\n  - streak = 0\n- Else:\n  - fl = min(ring_cap, fl + min_flux / 3 + 5)\n  - streak = 0\nAfter all steps finish:\n- If fl >= min_flux and cl <= pulse_lim: return synced * 2 + fl + streak * 9.\n- Else if synced >= ring_cap or streak >= 2: return synced + fl / 3 + cl / 4.\n- Else: return synced + fl + cl / 5.\nTarget query: flux0 = 163, coil0 = 212, steps = 10, min_flux = 90, pulse_lim = 106, feed = 102, cycle_mod = 3, ring_cap = 637.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c0_e04"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer fusion magnet balancer score using exact integer division.\nGiven integer inputs: flux0, coil0, steps, min_flux, pulse_lim, feed, cycle_mod, ring_cap.\nRule:\nStart with fl = flux0, cl = coil0, synced = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- cl = min(ring_cap * 3, cl + feed + (i % 6) * 5)\n- phase = (i + fl) % cycle_mod\n- If (phase == 0 or streak >= 2) and fl >= min_flux:\n  - tx = min(cl, pulse_lim + streak * 7)\n  - cl = cl - tx\n  - synced = synced + tx\n  - fl = max(0, fl - min_flux / 2 - 4)\n  - streak = streak + 1\n- Else if fl < min_flux and not (cl == 0):\n  - fl = min(ring_cap, fl + min_flux + 9)\n  - drip = min(cl, pulse_lim / 4)\n  - cl = cl - drip\n  - synced = synced + drip\n  - streak = 0\n- Else:\n  - fl = min(ring_cap, fl + min_flux / 3 + 5)\n  - streak = 0\nAfter all steps finish:\n- If fl >= min_flux and cl <= pulse_lim: return synced * 2 + fl + streak * 9.\n- Else if synced >= ring_cap or streak >= 2: return synced + fl / 3 + cl / 4.\n- Else: return synced + fl + cl / 5.\nTarget query: flux0 = 178, coil0 = 313, steps = 13, min_flux = 109, pulse_lim = 80, feed = 53, cycle_mod = 7, ring_cap = 482.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c0_e05"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer satellite band scheduler score using exact integer division.\nGiven integer inputs: quota0, backlog0, steps, band_cap, grant, min_quota, drop_ceil, lag_wt, bonus.\nRule:\nStart with qt = quota0, bg = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 11 + bg) % 23 + 12\n- qt = min(band_cap, qt + grant)\n- bg = bg + arr\n- If qt >= min_quota and not (bg < min_quota):\n  - tx = min(qt, min(bg, band_cap / 3))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\n- Else if bg > drop_ceil or qt == 0:\n  - shed = bg / 4 + 6\n  - bg = max(0, bg - shed)\n- Else:\n  - tx = min(qt, min(bg, grant / 2))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\nAfter all steps finish:\n- If bg <= drop_ceil and sent >= band_cap: return sent + qt * 2 + bonus.\n- Else if bg > drop_ceil or sent == 0: return sent + (bg * lag_wt) / 10 + qt / 2.\n- Else: return sent + qt / 3 + bonus / 2.\nTarget query: quota0 = 239, backlog0 = 231, steps = 10, band_cap = 474, grant = 43, min_quota = 143, drop_ceil = 285, lag_wt = 18, bonus = 62.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c0_e06"
+    },
+    {
+      "cohort_index": 0,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer satellite band scheduler score using exact integer division.\nGiven integer inputs: quota0, backlog0, steps, band_cap, grant, min_quota, drop_ceil, lag_wt, bonus.\nRule:\nStart with qt = quota0, bg = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 11 + bg) % 23 + 12\n- qt = min(band_cap, qt + grant)\n- bg = bg + arr\n- If qt >= min_quota and not (bg < min_quota):\n  - tx = min(qt, min(bg, band_cap / 3))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\n- Else if bg > drop_ceil or qt == 0:\n  - shed = bg / 4 + 6\n  - bg = max(0, bg - shed)\n- Else:\n  - tx = min(qt, min(bg, grant / 2))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\nAfter all steps finish:\n- If bg <= drop_ceil and sent >= band_cap: return sent + qt * 2 + bonus.\n- Else if bg > drop_ceil or sent == 0: return sent + (bg * lag_wt) / 10 + qt / 2.\n- Else: return sent + qt / 3 + bonus / 2.\nTarget query: quota0 = 215, backlog0 = 371, steps = 12, band_cap = 489, grant = 57, min_quota = 131, drop_ceil = 386, lag_wt = 11, bonus = 80.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c0_e07"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer lunar cryogenic bus dispatch score using exact integer division.\nGiven integer inputs: tank0, draw0, steps, low_mark, high_mark, boil_in, rate_k, alarm_fee, tank_cap.\nRule:\nStart with tk = tank0, dr = draw0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- boil = boil_in + (i % 4) * 12\n- If tk >= high_mark and boil >= dr:\n  - extra = boil - dr\n  - tk = min(tank_cap, tk + extra / 4)\n  - pen = max(0, pen - extra / 3)\n- Else if tk < low_mark or dr > boil + tk:\n  - gap = max(0, dr - boil)\n  - pen = pen + (gap * rate_k) / 10 + alarm_fee\n  - tk = min(tank_cap, tk + low_mark / 2 + 5)\n- Else:\n  - If boil >= dr:\n    - tk = min(tank_cap, tk + boil - dr)\n    - pen = max(0, pen - (boil - dr) / 5)\n  - Else:\n    - tap = min(tk, dr - boil)\n    - tk = tk - tap\n    - pen = pen + ((dr - boil - tap) * rate_k) / 10\n- dr = max(16, dr + (tk % 11) - 5)\nAfter all steps finish:\n- If tk >= low_mark and pen <= alarm_fee * 2: return tk * 2 + alarm_fee * 3 - min(tk, pen / 2).\n- Else if tk < low_mark and pen > alarm_fee * 2: return tk + pen / 2 + low_mark.\n- Else: return tk + tank_cap / 5 + pen / 4.\nTarget query: tank0 = 193, draw0 = 216, steps = 10, low_mark = 194, high_mark = 472, boil_in = 117, rate_k = 34, alarm_fee = 55, tank_cap = 727.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c1_e00"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer fusion magnet balancer score using exact integer division.\nGiven integer inputs: flux0, coil0, steps, min_flux, pulse_lim, feed, cycle_mod, ring_cap.\nRule:\nStart with fl = flux0, cl = coil0, synced = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- cl = min(ring_cap * 3, cl + feed + (i % 6) * 5)\n- phase = (i + fl) % cycle_mod\n- If (phase == 0 or streak >= 2) and fl >= min_flux:\n  - tx = min(cl, pulse_lim + streak * 7)\n  - cl = cl - tx\n  - synced = synced + tx\n  - fl = max(0, fl - min_flux / 2 - 4)\n  - streak = streak + 1\n- Else if fl < min_flux and not (cl == 0):\n  - fl = min(ring_cap, fl + min_flux + 9)\n  - drip = min(cl, pulse_lim / 4)\n  - cl = cl - drip\n  - synced = synced + drip\n  - streak = 0\n- Else:\n  - fl = min(ring_cap, fl + min_flux / 3 + 5)\n  - streak = 0\nAfter all steps finish:\n- If fl >= min_flux and cl <= pulse_lim: return synced * 2 + fl + streak * 9.\n- Else if synced >= ring_cap or streak >= 2: return synced + fl / 3 + cl / 4.\n- Else: return synced + fl + cl / 5.\nTarget query: flux0 = 248, coil0 = 267, steps = 8, min_flux = 76, pulse_lim = 110, feed = 88, cycle_mod = 3, ring_cap = 429.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c1_e01"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer fusion magnet balancer score using exact integer division.\nGiven integer inputs: flux0, coil0, steps, min_flux, pulse_lim, feed, cycle_mod, ring_cap.\nRule:\nStart with fl = flux0, cl = coil0, synced = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- cl = min(ring_cap * 3, cl + feed + (i % 6) * 5)\n- phase = (i + fl) % cycle_mod\n- If (phase == 0 or streak >= 2) and fl >= min_flux:\n  - tx = min(cl, pulse_lim + streak * 7)\n  - cl = cl - tx\n  - synced = synced + tx\n  - fl = max(0, fl - min_flux / 2 - 4)\n  - streak = streak + 1\n- Else if fl < min_flux and not (cl == 0):\n  - fl = min(ring_cap, fl + min_flux + 9)\n  - drip = min(cl, pulse_lim / 4)\n  - cl = cl - drip\n  - synced = synced + drip\n  - streak = 0\n- Else:\n  - fl = min(ring_cap, fl + min_flux / 3 + 5)\n  - streak = 0\nAfter all steps finish:\n- If fl >= min_flux and cl <= pulse_lim: return synced * 2 + fl + streak * 9.\n- Else if synced >= ring_cap or streak >= 2: return synced + fl / 3 + cl / 4.\n- Else: return synced + fl + cl / 5.\nTarget query: flux0 = 194, coil0 = 406, steps = 11, min_flux = 62, pulse_lim = 144, feed = 96, cycle_mod = 8, ring_cap = 356.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c1_e02"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer geothermal steam manifold score using exact integer division.\nGiven integer inputs: steam0, load0, steps, min_psi, peak_psi, vent_in, unit_cost, fault_pen, max_psi.\nRule:\nStart with st = steam0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = vent_in + (i % 5) * 9\n- If st >= peak_psi and inflow >= ld:\n  - margin = inflow - ld\n  - st = min(max_psi, st + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if st < min_psi or ld > inflow + st:\n  - deficit = max(0, ld - inflow)\n  - cost = cost + (deficit * unit_cost) / 8 + fault_pen\n  - st = min(max_psi, st + min_psi / 3 + 6)\n- Else:\n  - If inflow >= ld:\n    - st = min(max_psi, st + inflow - ld)\n    - cost = max(0, cost - (inflow - ld) / 6)\n  - Else:\n    - draw = min(st, ld - inflow)\n    - st = st - draw\n    - cost = cost + ((ld - inflow - draw) * unit_cost) / 8\n- ld = max(18, ld + (st % 13) - 6)\nAfter all steps finish:\n- If st >= min_psi and cost <= fault_pen * 3: return st * 2 + fault_pen * 2 - min(st, cost / 2).\n- Else if st < min_psi and cost > fault_pen * 3: return st + cost / 3 + min_psi.\n- Else: return st + max_psi / 4 + cost / 5.\nTarget query: steam0 = 160, load0 = 289, steps = 9, min_psi = 143, peak_psi = 396, vent_in = 238, unit_cost = 32, fault_pen = 56, max_psi = 633.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c1_e03"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer satellite band scheduler score using exact integer division.\nGiven integer inputs: quota0, backlog0, steps, band_cap, grant, min_quota, drop_ceil, lag_wt, bonus.\nRule:\nStart with qt = quota0, bg = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 11 + bg) % 23 + 12\n- qt = min(band_cap, qt + grant)\n- bg = bg + arr\n- If qt >= min_quota and not (bg < min_quota):\n  - tx = min(qt, min(bg, band_cap / 3))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\n- Else if bg > drop_ceil or qt == 0:\n  - shed = bg / 4 + 6\n  - bg = max(0, bg - shed)\n- Else:\n  - tx = min(qt, min(bg, grant / 2))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\nAfter all steps finish:\n- If bg <= drop_ceil and sent >= band_cap: return sent + qt * 2 + bonus.\n- Else if bg > drop_ceil or sent == 0: return sent + (bg * lag_wt) / 10 + qt / 2.\n- Else: return sent + qt / 3 + bonus / 2.\nTarget query: quota0 = 221, backlog0 = 186, steps = 12, band_cap = 528, grant = 107, min_quota = 140, drop_ceil = 318, lag_wt = 9, bonus = 67.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c1_e04"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer geothermal steam manifold score using exact integer division.\nGiven integer inputs: steam0, load0, steps, min_psi, peak_psi, vent_in, unit_cost, fault_pen, max_psi.\nRule:\nStart with st = steam0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = vent_in + (i % 5) * 9\n- If st >= peak_psi and inflow >= ld:\n  - margin = inflow - ld\n  - st = min(max_psi, st + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if st < min_psi or ld > inflow + st:\n  - deficit = max(0, ld - inflow)\n  - cost = cost + (deficit * unit_cost) / 8 + fault_pen\n  - st = min(max_psi, st + min_psi / 3 + 6)\n- Else:\n  - If inflow >= ld:\n    - st = min(max_psi, st + inflow - ld)\n    - cost = max(0, cost - (inflow - ld) / 6)\n  - Else:\n    - draw = min(st, ld - inflow)\n    - st = st - draw\n    - cost = cost + ((ld - inflow - draw) * unit_cost) / 8\n- ld = max(18, ld + (st % 13) - 6)\nAfter all steps finish:\n- If st >= min_psi and cost <= fault_pen * 3: return st * 2 + fault_pen * 2 - min(st, cost / 2).\n- Else if st < min_psi and cost > fault_pen * 3: return st + cost / 3 + min_psi.\n- Else: return st + max_psi / 4 + cost / 5.\nTarget query: steam0 = 182, load0 = 197, steps = 7, min_psi = 149, peak_psi = 468, vent_in = 265, unit_cost = 25, fault_pen = 54, max_psi = 886.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c1_e05"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer satellite band scheduler score using exact integer division.\nGiven integer inputs: quota0, backlog0, steps, band_cap, grant, min_quota, drop_ceil, lag_wt, bonus.\nRule:\nStart with qt = quota0, bg = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 11 + bg) % 23 + 12\n- qt = min(band_cap, qt + grant)\n- bg = bg + arr\n- If qt >= min_quota and not (bg < min_quota):\n  - tx = min(qt, min(bg, band_cap / 3))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\n- Else if bg > drop_ceil or qt == 0:\n  - shed = bg / 4 + 6\n  - bg = max(0, bg - shed)\n- Else:\n  - tx = min(qt, min(bg, grant / 2))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\nAfter all steps finish:\n- If bg <= drop_ceil and sent >= band_cap: return sent + qt * 2 + bonus.\n- Else if bg > drop_ceil or sent == 0: return sent + (bg * lag_wt) / 10 + qt / 2.\n- Else: return sent + qt / 3 + bonus / 2.\nTarget query: quota0 = 272, backlog0 = 118, steps = 8, band_cap = 345, grant = 80, min_quota = 146, drop_ceil = 522, lag_wt = 12, bonus = 95.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c1_e06"
+    },
+    {
+      "cohort_index": 1,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer lunar cryogenic bus dispatch score using exact integer division.\nGiven integer inputs: tank0, draw0, steps, low_mark, high_mark, boil_in, rate_k, alarm_fee, tank_cap.\nRule:\nStart with tk = tank0, dr = draw0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- boil = boil_in + (i % 4) * 12\n- If tk >= high_mark and boil >= dr:\n  - extra = boil - dr\n  - tk = min(tank_cap, tk + extra / 4)\n  - pen = max(0, pen - extra / 3)\n- Else if tk < low_mark or dr > boil + tk:\n  - gap = max(0, dr - boil)\n  - pen = pen + (gap * rate_k) / 10 + alarm_fee\n  - tk = min(tank_cap, tk + low_mark / 2 + 5)\n- Else:\n  - If boil >= dr:\n    - tk = min(tank_cap, tk + boil - dr)\n    - pen = max(0, pen - (boil - dr) / 5)\n  - Else:\n    - tap = min(tk, dr - boil)\n    - tk = tk - tap\n    - pen = pen + ((dr - boil - tap) * rate_k) / 10\n- dr = max(16, dr + (tk % 11) - 5)\nAfter all steps finish:\n- If tk >= low_mark and pen <= alarm_fee * 2: return tk * 2 + alarm_fee * 3 - min(tk, pen / 2).\n- Else if tk < low_mark and pen > alarm_fee * 2: return tk + pen / 2 + low_mark.\n- Else: return tk + tank_cap / 5 + pen / 4.\nTarget query: tank0 = 309, draw0 = 274, steps = 9, low_mark = 148, high_mark = 384, boil_in = 250, rate_k = 30, alarm_fee = 48, tank_cap = 640.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c1_e07"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer geothermal steam manifold score using exact integer division.\nGiven integer inputs: steam0, load0, steps, min_psi, peak_psi, vent_in, unit_cost, fault_pen, max_psi.\nRule:\nStart with st = steam0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = vent_in + (i % 5) * 9\n- If st >= peak_psi and inflow >= ld:\n  - margin = inflow - ld\n  - st = min(max_psi, st + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if st < min_psi or ld > inflow + st:\n  - deficit = max(0, ld - inflow)\n  - cost = cost + (deficit * unit_cost) / 8 + fault_pen\n  - st = min(max_psi, st + min_psi / 3 + 6)\n- Else:\n  - If inflow >= ld:\n    - st = min(max_psi, st + inflow - ld)\n    - cost = max(0, cost - (inflow - ld) / 6)\n  - Else:\n    - draw = min(st, ld - inflow)\n    - st = st - draw\n    - cost = cost + ((ld - inflow - draw) * unit_cost) / 8\n- ld = max(18, ld + (st % 13) - 6)\nAfter all steps finish:\n- If st >= min_psi and cost <= fault_pen * 3: return st * 2 + fault_pen * 2 - min(st, cost / 2).\n- Else if st < min_psi and cost > fault_pen * 3: return st + cost / 3 + min_psi.\n- Else: return st + max_psi / 4 + cost / 5.\nTarget query: steam0 = 261, load0 = 204, steps = 10, min_psi = 153, peak_psi = 473, vent_in = 163, unit_cost = 11, fault_pen = 32, max_psi = 768.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c2_e00"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer lunar cryogenic bus dispatch score using exact integer division.\nGiven integer inputs: tank0, draw0, steps, low_mark, high_mark, boil_in, rate_k, alarm_fee, tank_cap.\nRule:\nStart with tk = tank0, dr = draw0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- boil = boil_in + (i % 4) * 12\n- If tk >= high_mark and boil >= dr:\n  - extra = boil - dr\n  - tk = min(tank_cap, tk + extra / 4)\n  - pen = max(0, pen - extra / 3)\n- Else if tk < low_mark or dr > boil + tk:\n  - gap = max(0, dr - boil)\n  - pen = pen + (gap * rate_k) / 10 + alarm_fee\n  - tk = min(tank_cap, tk + low_mark / 2 + 5)\n- Else:\n  - If boil >= dr:\n    - tk = min(tank_cap, tk + boil - dr)\n    - pen = max(0, pen - (boil - dr) / 5)\n  - Else:\n    - tap = min(tk, dr - boil)\n    - tk = tk - tap\n    - pen = pen + ((dr - boil - tap) * rate_k) / 10\n- dr = max(16, dr + (tk % 11) - 5)\nAfter all steps finish:\n- If tk >= low_mark and pen <= alarm_fee * 2: return tk * 2 + alarm_fee * 3 - min(tk, pen / 2).\n- Else if tk < low_mark and pen > alarm_fee * 2: return tk + pen / 2 + low_mark.\n- Else: return tk + tank_cap / 5 + pen / 4.\nTarget query: tank0 = 367, draw0 = 236, steps = 10, low_mark = 101, high_mark = 308, boil_in = 277, rate_k = 13, alarm_fee = 46, tank_cap = 619.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c2_e01"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer fusion magnet balancer score using exact integer division.\nGiven integer inputs: flux0, coil0, steps, min_flux, pulse_lim, feed, cycle_mod, ring_cap.\nRule:\nStart with fl = flux0, cl = coil0, synced = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- cl = min(ring_cap * 3, cl + feed + (i % 6) * 5)\n- phase = (i + fl) % cycle_mod\n- If (phase == 0 or streak >= 2) and fl >= min_flux:\n  - tx = min(cl, pulse_lim + streak * 7)\n  - cl = cl - tx\n  - synced = synced + tx\n  - fl = max(0, fl - min_flux / 2 - 4)\n  - streak = streak + 1\n- Else if fl < min_flux and not (cl == 0):\n  - fl = min(ring_cap, fl + min_flux + 9)\n  - drip = min(cl, pulse_lim / 4)\n  - cl = cl - drip\n  - synced = synced + drip\n  - streak = 0\n- Else:\n  - fl = min(ring_cap, fl + min_flux / 3 + 5)\n  - streak = 0\nAfter all steps finish:\n- If fl >= min_flux and cl <= pulse_lim: return synced * 2 + fl + streak * 9.\n- Else if synced >= ring_cap or streak >= 2: return synced + fl / 3 + cl / 4.\n- Else: return synced + fl + cl / 5.\nTarget query: flux0 = 178, coil0 = 262, steps = 13, min_flux = 113, pulse_lim = 138, feed = 111, cycle_mod = 3, ring_cap = 602.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c2_e02"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer satellite band scheduler score using exact integer division.\nGiven integer inputs: quota0, backlog0, steps, band_cap, grant, min_quota, drop_ceil, lag_wt, bonus.\nRule:\nStart with qt = quota0, bg = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 11 + bg) % 23 + 12\n- qt = min(band_cap, qt + grant)\n- bg = bg + arr\n- If qt >= min_quota and not (bg < min_quota):\n  - tx = min(qt, min(bg, band_cap / 3))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\n- Else if bg > drop_ceil or qt == 0:\n  - shed = bg / 4 + 6\n  - bg = max(0, bg - shed)\n- Else:\n  - tx = min(qt, min(bg, grant / 2))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\nAfter all steps finish:\n- If bg <= drop_ceil and sent >= band_cap: return sent + qt * 2 + bonus.\n- Else if bg > drop_ceil or sent == 0: return sent + (bg * lag_wt) / 10 + qt / 2.\n- Else: return sent + qt / 3 + bonus / 2.\nTarget query: quota0 = 169, backlog0 = 241, steps = 10, band_cap = 307, grant = 42, min_quota = 137, drop_ceil = 394, lag_wt = 12, bonus = 101.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c2_e03"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer lunar cryogenic bus dispatch score using exact integer division.\nGiven integer inputs: tank0, draw0, steps, low_mark, high_mark, boil_in, rate_k, alarm_fee, tank_cap.\nRule:\nStart with tk = tank0, dr = draw0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- boil = boil_in + (i % 4) * 12\n- If tk >= high_mark and boil >= dr:\n  - extra = boil - dr\n  - tk = min(tank_cap, tk + extra / 4)\n  - pen = max(0, pen - extra / 3)\n- Else if tk < low_mark or dr > boil + tk:\n  - gap = max(0, dr - boil)\n  - pen = pen + (gap * rate_k) / 10 + alarm_fee\n  - tk = min(tank_cap, tk + low_mark / 2 + 5)\n- Else:\n  - If boil >= dr:\n    - tk = min(tank_cap, tk + boil - dr)\n    - pen = max(0, pen - (boil - dr) / 5)\n  - Else:\n    - tap = min(tk, dr - boil)\n    - tk = tk - tap\n    - pen = pen + ((dr - boil - tap) * rate_k) / 10\n- dr = max(16, dr + (tk % 11) - 5)\nAfter all steps finish:\n- If tk >= low_mark and pen <= alarm_fee * 2: return tk * 2 + alarm_fee * 3 - min(tk, pen / 2).\n- Else if tk < low_mark and pen > alarm_fee * 2: return tk + pen / 2 + low_mark.\n- Else: return tk + tank_cap / 5 + pen / 4.\nTarget query: tank0 = 225, draw0 = 328, steps = 7, low_mark = 157, high_mark = 499, boil_in = 217, rate_k = 34, alarm_fee = 52, tank_cap = 896.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c2_e04"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer geothermal steam manifold score using exact integer division.\nGiven integer inputs: steam0, load0, steps, min_psi, peak_psi, vent_in, unit_cost, fault_pen, max_psi.\nRule:\nStart with st = steam0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = vent_in + (i % 5) * 9\n- If st >= peak_psi and inflow >= ld:\n  - margin = inflow - ld\n  - st = min(max_psi, st + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if st < min_psi or ld > inflow + st:\n  - deficit = max(0, ld - inflow)\n  - cost = cost + (deficit * unit_cost) / 8 + fault_pen\n  - st = min(max_psi, st + min_psi / 3 + 6)\n- Else:\n  - If inflow >= ld:\n    - st = min(max_psi, st + inflow - ld)\n    - cost = max(0, cost - (inflow - ld) / 6)\n  - Else:\n    - draw = min(st, ld - inflow)\n    - st = st - draw\n    - cost = cost + ((ld - inflow - draw) * unit_cost) / 8\n- ld = max(18, ld + (st % 13) - 6)\nAfter all steps finish:\n- If st >= min_psi and cost <= fault_pen * 3: return st * 2 + fault_pen * 2 - min(st, cost / 2).\n- Else if st < min_psi and cost > fault_pen * 3: return st + cost / 3 + min_psi.\n- Else: return st + max_psi / 4 + cost / 5.\nTarget query: steam0 = 358, load0 = 277, steps = 9, min_psi = 125, peak_psi = 305, vent_in = 242, unit_cost = 18, fault_pen = 43, max_psi = 585.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c2_e05"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer satellite band scheduler score using exact integer division.\nGiven integer inputs: quota0, backlog0, steps, band_cap, grant, min_quota, drop_ceil, lag_wt, bonus.\nRule:\nStart with qt = quota0, bg = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 11 + bg) % 23 + 12\n- qt = min(band_cap, qt + grant)\n- bg = bg + arr\n- If qt >= min_quota and not (bg < min_quota):\n  - tx = min(qt, min(bg, band_cap / 3))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\n- Else if bg > drop_ceil or qt == 0:\n  - shed = bg / 4 + 6\n  - bg = max(0, bg - shed)\n- Else:\n  - tx = min(qt, min(bg, grant / 2))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\nAfter all steps finish:\n- If bg <= drop_ceil and sent >= band_cap: return sent + qt * 2 + bonus.\n- Else if bg > drop_ceil or sent == 0: return sent + (bg * lag_wt) / 10 + qt / 2.\n- Else: return sent + qt / 3 + bonus / 2.\nTarget query: quota0 = 156, backlog0 = 149, steps = 9, band_cap = 532, grant = 107, min_quota = 138, drop_ceil = 319, lag_wt = 20, bonus = 68.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c2_e06"
+    },
+    {
+      "cohort_index": 2,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer fusion magnet balancer score using exact integer division.\nGiven integer inputs: flux0, coil0, steps, min_flux, pulse_lim, feed, cycle_mod, ring_cap.\nRule:\nStart with fl = flux0, cl = coil0, synced = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- cl = min(ring_cap * 3, cl + feed + (i % 6) * 5)\n- phase = (i + fl) % cycle_mod\n- If (phase == 0 or streak >= 2) and fl >= min_flux:\n  - tx = min(cl, pulse_lim + streak * 7)\n  - cl = cl - tx\n  - synced = synced + tx\n  - fl = max(0, fl - min_flux / 2 - 4)\n  - streak = streak + 1\n- Else if fl < min_flux and not (cl == 0):\n  - fl = min(ring_cap, fl + min_flux + 9)\n  - drip = min(cl, pulse_lim / 4)\n  - cl = cl - drip\n  - synced = synced + drip\n  - streak = 0\n- Else:\n  - fl = min(ring_cap, fl + min_flux / 3 + 5)\n  - streak = 0\nAfter all steps finish:\n- If fl >= min_flux and cl <= pulse_lim: return synced * 2 + fl + streak * 9.\n- Else if synced >= ring_cap or streak >= 2: return synced + fl / 3 + cl / 4.\n- Else: return synced + fl + cl / 5.\nTarget query: flux0 = 89, coil0 = 341, steps = 8, min_flux = 149, pulse_lim = 178, feed = 118, cycle_mod = 3, ring_cap = 435.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c2_e07"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 0,
+      "expected": {},
+      "prompt": "Compute the final integer satellite band scheduler score using exact integer division.\nGiven integer inputs: quota0, backlog0, steps, band_cap, grant, min_quota, drop_ceil, lag_wt, bonus.\nRule:\nStart with qt = quota0, bg = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 11 + bg) % 23 + 12\n- qt = min(band_cap, qt + grant)\n- bg = bg + arr\n- If qt >= min_quota and not (bg < min_quota):\n  - tx = min(qt, min(bg, band_cap / 3))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\n- Else if bg > drop_ceil or qt == 0:\n  - shed = bg / 4 + 6\n  - bg = max(0, bg - shed)\n- Else:\n  - tx = min(qt, min(bg, grant / 2))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\nAfter all steps finish:\n- If bg <= drop_ceil and sent >= band_cap: return sent + qt * 2 + bonus.\n- Else if bg > drop_ceil or sent == 0: return sent + (bg * lag_wt) / 10 + qt / 2.\n- Else: return sent + qt / 3 + bonus / 2.\nTarget query: quota0 = 209, backlog0 = 385, steps = 9, band_cap = 314, grant = 46, min_quota = 132, drop_ceil = 461, lag_wt = 20, bonus = 84.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c3_e00"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 1,
+      "expected": {},
+      "prompt": "Compute the final integer geothermal steam manifold score using exact integer division.\nGiven integer inputs: steam0, load0, steps, min_psi, peak_psi, vent_in, unit_cost, fault_pen, max_psi.\nRule:\nStart with st = steam0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = vent_in + (i % 5) * 9\n- If st >= peak_psi and inflow >= ld:\n  - margin = inflow - ld\n  - st = min(max_psi, st + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if st < min_psi or ld > inflow + st:\n  - deficit = max(0, ld - inflow)\n  - cost = cost + (deficit * unit_cost) / 8 + fault_pen\n  - st = min(max_psi, st + min_psi / 3 + 6)\n- Else:\n  - If inflow >= ld:\n    - st = min(max_psi, st + inflow - ld)\n    - cost = max(0, cost - (inflow - ld) / 6)\n  - Else:\n    - draw = min(st, ld - inflow)\n    - st = st - draw\n    - cost = cost + ((ld - inflow - draw) * unit_cost) / 8\n- ld = max(18, ld + (st % 13) - 6)\nAfter all steps finish:\n- If st >= min_psi and cost <= fault_pen * 3: return st * 2 + fault_pen * 2 - min(st, cost / 2).\n- Else if st < min_psi and cost > fault_pen * 3: return st + cost / 3 + min_psi.\n- Else: return st + max_psi / 4 + cost / 5.\nTarget query: steam0 = 411, load0 = 162, steps = 7, min_psi = 194, peak_psi = 375, vent_in = 144, unit_cost = 24, fault_pen = 43, max_psi = 741.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c3_e01"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 2,
+      "expected": {},
+      "prompt": "Compute the final integer fusion magnet balancer score using exact integer division.\nGiven integer inputs: flux0, coil0, steps, min_flux, pulse_lim, feed, cycle_mod, ring_cap.\nRule:\nStart with fl = flux0, cl = coil0, synced = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- cl = min(ring_cap * 3, cl + feed + (i % 6) * 5)\n- phase = (i + fl) % cycle_mod\n- If (phase == 0 or streak >= 2) and fl >= min_flux:\n  - tx = min(cl, pulse_lim + streak * 7)\n  - cl = cl - tx\n  - synced = synced + tx\n  - fl = max(0, fl - min_flux / 2 - 4)\n  - streak = streak + 1\n- Else if fl < min_flux and not (cl == 0):\n  - fl = min(ring_cap, fl + min_flux + 9)\n  - drip = min(cl, pulse_lim / 4)\n  - cl = cl - drip\n  - synced = synced + drip\n  - streak = 0\n- Else:\n  - fl = min(ring_cap, fl + min_flux / 3 + 5)\n  - streak = 0\nAfter all steps finish:\n- If fl >= min_flux and cl <= pulse_lim: return synced * 2 + fl + streak * 9.\n- Else if synced >= ring_cap or streak >= 2: return synced + fl / 3 + cl / 4.\n- Else: return synced + fl + cl / 5.\nTarget query: flux0 = 156, coil0 = 171, steps = 9, min_flux = 76, pulse_lim = 83, feed = 116, cycle_mod = 5, ring_cap = 439.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c3_e02"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 3,
+      "expected": {},
+      "prompt": "Compute the final integer geothermal steam manifold score using exact integer division.\nGiven integer inputs: steam0, load0, steps, min_psi, peak_psi, vent_in, unit_cost, fault_pen, max_psi.\nRule:\nStart with st = steam0, ld = load0, and cost = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- inflow = vent_in + (i % 5) * 9\n- If st >= peak_psi and inflow >= ld:\n  - margin = inflow - ld\n  - st = min(max_psi, st + margin / 5)\n  - cost = max(0, cost - margin / 4)\n- Else if st < min_psi or ld > inflow + st:\n  - deficit = max(0, ld - inflow)\n  - cost = cost + (deficit * unit_cost) / 8 + fault_pen\n  - st = min(max_psi, st + min_psi / 3 + 6)\n- Else:\n  - If inflow >= ld:\n    - st = min(max_psi, st + inflow - ld)\n    - cost = max(0, cost - (inflow - ld) / 6)\n  - Else:\n    - draw = min(st, ld - inflow)\n    - st = st - draw\n    - cost = cost + ((ld - inflow - draw) * unit_cost) / 8\n- ld = max(18, ld + (st % 13) - 6)\nAfter all steps finish:\n- If st >= min_psi and cost <= fault_pen * 3: return st * 2 + fault_pen * 2 - min(st, cost / 2).\n- Else if st < min_psi and cost > fault_pen * 3: return st + cost / 3 + min_psi.\n- Else: return st + max_psi / 4 + cost / 5.\nTarget query: steam0 = 224, load0 = 285, steps = 8, min_psi = 200, peak_psi = 541, vent_in = 102, unit_cost = 31, fault_pen = 86, max_psi = 743.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c3_e03"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 4,
+      "expected": {},
+      "prompt": "Compute the final integer lunar cryogenic bus dispatch score using exact integer division.\nGiven integer inputs: tank0, draw0, steps, low_mark, high_mark, boil_in, rate_k, alarm_fee, tank_cap.\nRule:\nStart with tk = tank0, dr = draw0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- boil = boil_in + (i % 4) * 12\n- If tk >= high_mark and boil >= dr:\n  - extra = boil - dr\n  - tk = min(tank_cap, tk + extra / 4)\n  - pen = max(0, pen - extra / 3)\n- Else if tk < low_mark or dr > boil + tk:\n  - gap = max(0, dr - boil)\n  - pen = pen + (gap * rate_k) / 10 + alarm_fee\n  - tk = min(tank_cap, tk + low_mark / 2 + 5)\n- Else:\n  - If boil >= dr:\n    - tk = min(tank_cap, tk + boil - dr)\n    - pen = max(0, pen - (boil - dr) / 5)\n  - Else:\n    - tap = min(tk, dr - boil)\n    - tk = tk - tap\n    - pen = pen + ((dr - boil - tap) * rate_k) / 10\n- dr = max(16, dr + (tk % 11) - 5)\nAfter all steps finish:\n- If tk >= low_mark and pen <= alarm_fee * 2: return tk * 2 + alarm_fee * 3 - min(tk, pen / 2).\n- Else if tk < low_mark and pen > alarm_fee * 2: return tk + pen / 2 + low_mark.\n- Else: return tk + tank_cap / 5 + pen / 4.\nTarget query: tank0 = 255, draw0 = 246, steps = 7, low_mark = 173, high_mark = 486, boil_in = 275, rate_k = 15, alarm_fee = 85, tank_cap = 713.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c3_e04"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 5,
+      "expected": {},
+      "prompt": "Compute the final integer fusion magnet balancer score using exact integer division.\nGiven integer inputs: flux0, coil0, steps, min_flux, pulse_lim, feed, cycle_mod, ring_cap.\nRule:\nStart with fl = flux0, cl = coil0, synced = 0, and streak = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- cl = min(ring_cap * 3, cl + feed + (i % 6) * 5)\n- phase = (i + fl) % cycle_mod\n- If (phase == 0 or streak >= 2) and fl >= min_flux:\n  - tx = min(cl, pulse_lim + streak * 7)\n  - cl = cl - tx\n  - synced = synced + tx\n  - fl = max(0, fl - min_flux / 2 - 4)\n  - streak = streak + 1\n- Else if fl < min_flux and not (cl == 0):\n  - fl = min(ring_cap, fl + min_flux + 9)\n  - drip = min(cl, pulse_lim / 4)\n  - cl = cl - drip\n  - synced = synced + drip\n  - streak = 0\n- Else:\n  - fl = min(ring_cap, fl + min_flux / 3 + 5)\n  - streak = 0\nAfter all steps finish:\n- If fl >= min_flux and cl <= pulse_lim: return synced * 2 + fl + streak * 9.\n- Else if synced >= ring_cap or streak >= 2: return synced + fl / 3 + cl / 4.\n- Else: return synced + fl + cl / 5.\nTarget query: flux0 = 129, coil0 = 421, steps = 10, min_flux = 121, pulse_lim = 132, feed = 49, cycle_mod = 8, ring_cap = 396.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c3_e05"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 6,
+      "expected": {},
+      "prompt": "Compute the final integer lunar cryogenic bus dispatch score using exact integer division.\nGiven integer inputs: tank0, draw0, steps, low_mark, high_mark, boil_in, rate_k, alarm_fee, tank_cap.\nRule:\nStart with tk = tank0, dr = draw0, and pen = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- boil = boil_in + (i % 4) * 12\n- If tk >= high_mark and boil >= dr:\n  - extra = boil - dr\n  - tk = min(tank_cap, tk + extra / 4)\n  - pen = max(0, pen - extra / 3)\n- Else if tk < low_mark or dr > boil + tk:\n  - gap = max(0, dr - boil)\n  - pen = pen + (gap * rate_k) / 10 + alarm_fee\n  - tk = min(tank_cap, tk + low_mark / 2 + 5)\n- Else:\n  - If boil >= dr:\n    - tk = min(tank_cap, tk + boil - dr)\n    - pen = max(0, pen - (boil - dr) / 5)\n  - Else:\n    - tap = min(tk, dr - boil)\n    - tk = tk - tap\n    - pen = pen + ((dr - boil - tap) * rate_k) / 10\n- dr = max(16, dr + (tk % 11) - 5)\nAfter all steps finish:\n- If tk >= low_mark and pen <= alarm_fee * 2: return tk * 2 + alarm_fee * 3 - min(tk, pen / 2).\n- Else if tk < low_mark and pen > alarm_fee * 2: return tk + pen / 2 + low_mark.\n- Else: return tk + tank_cap / 5 + pen / 4.\nTarget query: tank0 = 186, draw0 = 239, steps = 11, low_mark = 123, high_mark = 321, boil_in = 249, rate_k = 35, alarm_fee = 60, tank_cap = 718.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c3_e06"
+    },
+    {
+      "cohort_index": 3,
+      "episode_index": 7,
+      "expected": {},
+      "prompt": "Compute the final integer satellite band scheduler score using exact integer division.\nGiven integer inputs: quota0, backlog0, steps, band_cap, grant, min_quota, drop_ceil, lag_wt, bonus.\nRule:\nStart with qt = quota0, bg = backlog0, and sent = 0.\nRepeat for i = 0, 1, ..., steps - 1:\n- arr = (i * 11 + bg) % 23 + 12\n- qt = min(band_cap, qt + grant)\n- bg = bg + arr\n- If qt >= min_quota and not (bg < min_quota):\n  - tx = min(qt, min(bg, band_cap / 3))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\n- Else if bg > drop_ceil or qt == 0:\n  - shed = bg / 4 + 6\n  - bg = max(0, bg - shed)\n- Else:\n  - tx = min(qt, min(bg, grant / 2))\n  - qt = qt - tx\n  - bg = bg - tx\n  - sent = sent + tx\nAfter all steps finish:\n- If bg <= drop_ceil and sent >= band_cap: return sent + qt * 2 + bonus.\n- Else if bg > drop_ceil or sent == 0: return sent + (bg * lag_wt) / 10 + qt / 2.\n- Else: return sent + qt / 3 + bonus / 2.\nTarget query: quota0 = 143, backlog0 = 289, steps = 11, band_cap = 283, grant = 44, min_quota = 62, drop_ceil = 490, lag_wt = 8, bonus = 149.\nReturn the exact integer answer for the target query.",
+      "task_id": "zchk_sym_v4_c3_e07"
+    }
+  ],
+  "total_episodes": 32
+}

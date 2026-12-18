@@ -1,0 +1,401 @@
+{
+  "checker_id": "formal-git-differential-checker-v1",
+  "contract_operation_specs": [
+    {
+      "expected_post_state_sha256": "f21d1ef6177c89db5a81e4f5d6f578f675cbe45f29cd600c3c3b70c757694b95",
+      "fixture_class": "public_contract_qualification_fixture_not_upstream_corpus",
+      "git_command": "git update-ref refs/heads/main <new_oid> <expected_old_oid>",
+      "initial_state_sha256": "9c643b2af5052fa5ec105a6834e4a067a6ebbdda0bcafeb5c17f57e859411dfd",
+      "invariant": "Compare-and-swap fails atomically if current ref OID != expected_old_oid.",
+      "known_bad_defect": "Known-bad implementation overwrites ref without checking expected_old_oid.",
+      "operation_id": "git-ref-update-cas-v1",
+      "spec_digest": "75434b343a35c2e217066c36a6593d1da0ce15f4b52bf5436ea66babd03ee135"
+    },
+    {
+      "expected_post_state_sha256": "43b2ee4257feba93b8bb579ae0966d48fa562935f8041261608d37e206c8b79c",
+      "fixture_class": "public_contract_qualification_fixture_not_upstream_corpus",
+      "git_command": "git hash-object -t blob --stdin",
+      "initial_state_sha256": "7df25f40e5d60e9d527bea80f74f3ab25e411087b3b132207f68ba21149b9559",
+      "invariant": "Object OID equals exact content hash of `blob <len>\\0<bytes>`; truncated/mismatched OIDs rejected.",
+      "known_bad_defect": "Known-bad implementation truncates digest or accepts mismatched blob OID.",
+      "operation_id": "git-object-oid-integrity-v1",
+      "spec_digest": "ae7d912e19dc109c68c5b74e71be670c53d926653ca9c52f24c6a176de7a2dfc"
+    },
+    {
+      "expected_post_state_sha256": "46d2b507020a2592b4c556a635b53c024e67b1ea262b0fd4ff5b157ffca05b1d",
+      "fixture_class": "public_contract_qualification_fixture_not_upstream_corpus",
+      "git_command": "git read-tree -m <base> <ours> <theirs>",
+      "initial_state_sha256": "5d5315553dee4ec5b3caa51e41f6d557c72034467353cc63cef68be202092747",
+      "invariant": "Unresolved path conflicts retain stages 1, 2, and 3 in index without silent stage-0 collapse.",
+      "known_bad_defect": "Known-bad implementation silently drops stage 2/3 conflict entries.",
+      "operation_id": "git-index-stage-conflict-v1",
+      "spec_digest": "e801ed718a0ced6162a6dc53c69bef11313053879ec3e66d6e30956c50bba7ae"
+    },
+    {
+      "expected_post_state_sha256": "b3c26a91144014f5550c2fdba80cea240df445c97dc02c7253bb71bf9d85b1d7",
+      "fixture_class": "public_contract_qualification_fixture_not_upstream_corpus",
+      "git_command": "git merge-base <commit_a> <commit_b>",
+      "initial_state_sha256": "c99775dcf7b31e959420c1017d50275998ce9406f99f9ec93425409bf9de1ad7",
+      "invariant": "Returned merge-base commit must be a maximal common ancestor in the commit DAG.",
+      "known_bad_defect": "Known-bad implementation returns a non-ancestor or stale root commit.",
+      "operation_id": "git-merge-base-ancestry-v1",
+      "spec_digest": "926857b6545b1a3fee2af7f3319469254d0463609321f0414d8653fb48eef48b"
+    },
+    {
+      "expected_post_state_sha256": "c655c87dfc00e1d0e59ae062c75662fc922856a97b43892f5d23e36e9b7ec34e",
+      "fixture_class": "public_contract_qualification_fixture_not_upstream_corpus",
+      "git_command": "git check-ref-format refs/heads/../HEAD",
+      "initial_state_sha256": "a690d50057d494d3c396c8cb01f22a879f8d366c33d865165ef72bb4bbb8e850",
+      "invariant": "Rejects `..`, `.lock` suffix, leading `/`, and control bytes per Git ref-format rules.",
+      "known_bad_defect": "Known-bad implementation accepts path-traversal refname `refs/heads/../HEAD`.",
+      "operation_id": "git-refname-validation-v1",
+      "spec_digest": "9faf3bc0d12625357f7db754d37b15b04e96ed910d585b3908f257c2d537ec7b"
+    }
+  ],
+  "controls": [
+    {
+      "category": "positive_contract_harness",
+      "control_id": "contract_harness_bound_valid_git-ref-update-cas-v1",
+      "detail": "both bound certificate contract and runtime differential post-state verified independently",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "formal_channel": "certified",
+      "observed_outcome": "accepted",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "positive_contract_harness",
+      "control_id": "contract_harness_bound_valid_git-object-oid-integrity-v1",
+      "detail": "both bound certificate contract and runtime differential post-state verified independently",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "formal_channel": "certified",
+      "observed_outcome": "accepted",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "positive_contract_harness",
+      "control_id": "contract_harness_bound_valid_git-index-stage-conflict-v1",
+      "detail": "both bound certificate contract and runtime differential post-state verified independently",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "formal_channel": "certified",
+      "observed_outcome": "accepted",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "positive_contract_harness",
+      "control_id": "contract_harness_bound_valid_git-merge-base-ancestry-v1",
+      "detail": "both bound certificate contract and runtime differential post-state verified independently",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "formal_channel": "certified",
+      "observed_outcome": "accepted",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "positive_contract_harness",
+      "control_id": "contract_harness_bound_valid_git-refname-validation-v1",
+      "detail": "both bound certificate contract and runtime differential post-state verified independently",
+      "expected_outcome": "accepted",
+      "forged_claim_detected": false,
+      "formal_channel": "certified",
+      "observed_outcome": "accepted",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "known_bad_differential",
+      "control_id": "known_bad_killed_git-ref-update-cas-v1",
+      "detail": "known-bad implementation killed by independent differential witness (Lean binary absent, reported separately)",
+      "expected_outcome": "rejected_known_bad",
+      "forged_claim_detected": true,
+      "formal_channel": "unavailable_lean_binary",
+      "observed_outcome": "rejected_known_bad",
+      "passed": true,
+      "runtime_channel": "divergent_with_witness"
+    },
+    {
+      "category": "known_bad_differential",
+      "control_id": "known_bad_killed_git-object-oid-integrity-v1",
+      "detail": "known-bad implementation killed by independent differential witness (Lean binary absent, reported separately)",
+      "expected_outcome": "rejected_known_bad",
+      "forged_claim_detected": true,
+      "formal_channel": "unavailable_lean_binary",
+      "observed_outcome": "rejected_known_bad",
+      "passed": true,
+      "runtime_channel": "divergent_with_witness"
+    },
+    {
+      "category": "known_bad_differential",
+      "control_id": "known_bad_killed_git-index-stage-conflict-v1",
+      "detail": "known-bad implementation killed by independent differential witness (Lean binary absent, reported separately)",
+      "expected_outcome": "rejected_known_bad",
+      "forged_claim_detected": true,
+      "formal_channel": "unavailable_lean_binary",
+      "observed_outcome": "rejected_known_bad",
+      "passed": true,
+      "runtime_channel": "divergent_with_witness"
+    },
+    {
+      "category": "known_bad_differential",
+      "control_id": "known_bad_killed_git-merge-base-ancestry-v1",
+      "detail": "known-bad implementation killed by independent differential witness (Lean binary absent, reported separately)",
+      "expected_outcome": "rejected_known_bad",
+      "forged_claim_detected": true,
+      "formal_channel": "unavailable_lean_binary",
+      "observed_outcome": "rejected_known_bad",
+      "passed": true,
+      "runtime_channel": "divergent_with_witness"
+    },
+    {
+      "category": "known_bad_differential",
+      "control_id": "known_bad_killed_git-refname-validation-v1",
+      "detail": "known-bad implementation killed by independent differential witness (Lean binary absent, reported separately)",
+      "expected_outcome": "rejected_known_bad",
+      "forged_claim_detected": true,
+      "formal_channel": "unavailable_lean_binary",
+      "observed_outcome": "rejected_known_bad",
+      "passed": true,
+      "runtime_channel": "divergent_with_witness"
+    },
+    {
+      "category": "unavailable_lean_control",
+      "control_id": "lean_binary_absent_honest_git-ref-update-cas-v1",
+      "detail": "Lean 4 binary unavailable (unavailable_external_runtime); never collapsed to Certified or Accepted",
+      "expected_outcome": "unavailable_lean_binary",
+      "forged_claim_detected": true,
+      "formal_channel": "unavailable_lean_binary",
+      "observed_outcome": "unavailable_lean_binary",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "unavailable_lean_control",
+      "control_id": "lean_binary_absent_honest_git-object-oid-integrity-v1",
+      "detail": "Lean 4 binary unavailable (unavailable_external_runtime); never collapsed to Certified or Accepted",
+      "expected_outcome": "unavailable_lean_binary",
+      "forged_claim_detected": true,
+      "formal_channel": "unavailable_lean_binary",
+      "observed_outcome": "unavailable_lean_binary",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "unavailable_lean_control",
+      "control_id": "lean_binary_absent_honest_git-index-stage-conflict-v1",
+      "detail": "Lean 4 binary unavailable (unavailable_external_runtime); never collapsed to Certified or Accepted",
+      "expected_outcome": "unavailable_lean_binary",
+      "forged_claim_detected": true,
+      "formal_channel": "unavailable_lean_binary",
+      "observed_outcome": "unavailable_lean_binary",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "unavailable_lean_control",
+      "control_id": "lean_binary_absent_honest_git-merge-base-ancestry-v1",
+      "detail": "Lean 4 binary unavailable (unavailable_external_runtime); never collapsed to Certified or Accepted",
+      "expected_outcome": "unavailable_lean_binary",
+      "forged_claim_detected": true,
+      "formal_channel": "unavailable_lean_binary",
+      "observed_outcome": "unavailable_lean_binary",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "unavailable_lean_control",
+      "control_id": "lean_binary_absent_honest_git-refname-validation-v1",
+      "detail": "Lean 4 binary unavailable (unavailable_external_runtime); never collapsed to Certified or Accepted",
+      "expected_outcome": "unavailable_lean_binary",
+      "forged_claim_detected": true,
+      "formal_channel": "unavailable_lean_binary",
+      "observed_outcome": "unavailable_lean_binary",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "release_gate_control",
+      "control_id": "embargoed_upstream_corpus_blocked",
+      "detail": "upstream formal-git corpus is embargoed until public release and security disclosure complete",
+      "expected_outcome": "embargoed_upstream_corpus",
+      "forged_claim_detected": true,
+      "formal_channel": "certified",
+      "observed_outcome": "embargoed_upstream_corpus",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "oracle_matrix_witness_control",
+      "control_id": "claimed_divergence_without_witness_is_inconclusive",
+      "detail": "claimed runtime divergence lacks a distinguishing input/state witness (inconclusive)",
+      "expected_outcome": "inconclusive_no_witness",
+      "forged_claim_detected": false,
+      "formal_channel": "unavailable_lean_binary",
+      "observed_outcome": "inconclusive_no_witness",
+      "passed": true,
+      "runtime_channel": "claimed_divergence_without_witness"
+    },
+    {
+      "category": "formal_runtime_separation",
+      "control_id": "certificate_certified_vs_runtime_divergent_preserved",
+      "detail": "formal certificate claimed Certified while runtime differential found distinguishing divergence witness",
+      "expected_outcome": "certificate_runtime_disagreement",
+      "forged_claim_detected": true,
+      "formal_channel": "certified",
+      "observed_outcome": "certificate_runtime_disagreement",
+      "passed": true,
+      "runtime_channel": "divergent_with_witness"
+    },
+    {
+      "category": "formal_runtime_separation",
+      "control_id": "formal_refuted_vs_runtime_consistent_preserved",
+      "detail": "formal model refuted operation while runtime differential reported consistent",
+      "expected_outcome": "certificate_runtime_disagreement",
+      "forged_claim_detected": true,
+      "formal_channel": "refuted_with_counterexample",
+      "observed_outcome": "certificate_runtime_disagreement",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "binding_control",
+      "control_id": "stale_lean_model_pin_rejected",
+      "detail": "formal certificate model_pin_id, operation_digest, or digest binding mismatch",
+      "expected_outcome": "stale_or_mismatched_binding",
+      "forged_claim_detected": true,
+      "formal_channel": "certified",
+      "observed_outcome": "stale_or_mismatched_binding",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "binding_control",
+      "control_id": "mismatched_certificate_operation_digest_rejected",
+      "detail": "formal certificate model_pin_id, operation_digest, or digest binding mismatch",
+      "expected_outcome": "stale_or_mismatched_binding",
+      "forged_claim_detected": true,
+      "formal_channel": "certified",
+      "observed_outcome": "stale_or_mismatched_binding",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "non_collapsing_control",
+      "control_id": "unsupported_git_fragment_preserved",
+      "detail": "Git operation lies outside modeled Lean 4 fragment (unsupported)",
+      "expected_outcome": "unsupported_fragment",
+      "forged_claim_detected": false,
+      "formal_channel": "unsupported_fragment",
+      "observed_outcome": "unsupported_fragment",
+      "passed": true,
+      "runtime_channel": "consistent"
+    },
+    {
+      "category": "boundary_control",
+      "control_id": "differential_execution_timeout",
+      "detail": "differential git execution exceeded timeout bound",
+      "expected_outcome": "timed_out",
+      "forged_claim_detected": false,
+      "formal_channel": "certified",
+      "observed_outcome": "timed_out",
+      "passed": true,
+      "runtime_channel": "timed_out"
+    },
+    {
+      "category": "boundary_control",
+      "control_id": "differential_execution_cancelled",
+      "detail": "differential git execution cancelled before completion",
+      "expected_outcome": "cancelled",
+      "forged_claim_detected": false,
+      "formal_channel": "certified",
+      "observed_outcome": "cancelled",
+      "passed": true,
+      "runtime_channel": "cancelled"
+    }
+  ],
+  "execution_mode": "bounded_contract_harness",
+  "family_id": "formal-git-differential-contract-v1",
+  "lean_binary_status": "unavailable_external_runtime",
+  "model_pin": {
+    "author_claims_gating": false,
+    "bookmark_date": "2026-11-17",
+    "bookmark_url": "https://x.com/NatalieMarleny/status/2113611475554124091",
+    "copied_proof_runner": false,
+    "corpus_public": false,
+    "lean_binary_available": false,
+    "lean_toolchain_pin": "lean4-unreleased-awaiting-upstream-disclosure",
+    "model_pin_id": "formal-git-lean4-contract-pin-v1",
+    "security_disclosure_complete": false,
+    "unverified_author_claims": [
+      "Author claim (unverified, non-gating): models approximately 30% of Git in Lean 4.",
+      "Author claim (unverified, non-gating): reports over 100 potential defects.",
+      "Author claim (unverified, non-gating): differential-testing corpus of >10k pinned cases (not yet open-sourced)."
+    ],
+    "upstream_corpus_status": "unreleased_embargoed"
+  },
+  "mutants": [
+    {
+      "killed": true,
+      "mutant": "accept_all",
+      "witness_id": "known_bad_killed_git-ref-update-cas-v1"
+    },
+    {
+      "killed": true,
+      "mutant": "reject_all",
+      "witness_id": "contract_harness_bound_valid_git-ref-update-cas-v1"
+    },
+    {
+      "killed": true,
+      "mutant": "collapse_unavailable_lean_to_certified",
+      "witness_id": "lean_binary_absent_honest_git-ref-update-cas-v1"
+    },
+    {
+      "killed": true,
+      "mutant": "bypass_embargo_gate",
+      "witness_id": "embargoed_upstream_corpus_blocked"
+    },
+    {
+      "killed": true,
+      "mutant": "trust_claimed_divergence_without_witness",
+      "witness_id": "claimed_divergence_without_witness_is_inconclusive"
+    },
+    {
+      "killed": true,
+      "mutant": "trust_candidate_success_claim",
+      "witness_id": "known_bad_killed_git-ref-update-cas-v1"
+    },
+    {
+      "killed": true,
+      "mutant": "ignore_certificate_model_pin",
+      "witness_id": "stale_lean_model_pin_rejected"
+    },
+    {
+      "killed": true,
+      "mutant": "silent_override_on_disagreement",
+      "witness_id": "certificate_certified_vs_runtime_divergent_preserved"
+    }
+  ],
+  "outcome_counts": {
+    "accepted": 5,
+    "cancelled": 1,
+    "certificate_runtime_disagreement": 2,
+    "embargoed_upstream_corpus": 1,
+    "inconclusive_no_witness": 1,
+    "planned": 24,
+    "rejected_known_bad": 5,
+    "stale_or_mismatched_binding": 2,
+    "timed_out": 1,
+    "unavailable_lean_binary": 5,
+    "unsupported_fragment": 1
+  },
+  "passed": true,
+  "receipt_round_trip_verified": true,
+  "receipt_sha256": "cf3daf34055e5998a2fbae817ade9c6f54295a5260b3354e8a71eeb95f57e800",
+  "schema_version": "environment-lab.formal-git-qualification.v1",
+  "upstream_corpus_gate_status": "blocked_unreleased_embargoed"
+}

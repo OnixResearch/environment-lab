@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "envlab-latent-multihop-lockbox-v1": {
+      "attempt_id": "wave-z7-blind-latent-lockbox-v1",
+      "candidate_sha256": "7176a61c09c2672e5c9f467dd01b4d7eebb928adc494bc9bc1b5b35094288322",
+      "consumed_at": "2026-11-28T21:10:36Z",
+      "lockbox_id": "envlab-latent-multihop-lockbox-v1",
+      "population_id": "envlab-latent-multihop-lockbox-v1",
+      "root_sha256": "7a7656037247956160030d2706c84eb869337befd5e9fddf554a898f34d83021",
+      "status": "consumed",
+      "verdict_receipt_sha256": "376082eeecddf4775fa5da660b8d867589408499223b2400bf50e6ed792d0142"
+    }
+  },
+  "schema_version": "environment-lab.lockbox-ledger.v1"
+}

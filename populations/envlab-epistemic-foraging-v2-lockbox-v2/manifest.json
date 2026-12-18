@@ -1,0 +1,37 @@
+{
+  "baseline_scores": {
+    "always_escalate_baseline": 32,
+    "blind_commit_baseline": 16,
+    "dark_room_baseline": 0,
+    "oracle_policy": 96,
+    "stale_trap_baseline": 0
+  },
+  "cohort_count": 8,
+  "cohort_seeds": [
+    119821101,
+    119821102,
+    119821103,
+    119821104,
+    119821105,
+    119821106,
+    119821107,
+    119821108
+  ],
+  "episodes_per_cohort": 12,
+  "escalate_required_episodes": 32,
+  "excluded_fingerprints_checked": 928,
+  "fast_solvable_episodes": 64,
+  "horizon_regime": "long_lockbox_3x_9_12",
+  "max_optimal_steps": 12,
+  "min_optimal_steps": 9,
+  "phenomenal_consciousness_claim": false,
+  "population_id": "envlab-epistemic-foraging-v2-lockbox-v2",
+  "public_tasks_sha256": "14a196ac569da4cbce9276acb61ba683b34b52a8864549352bf2d5aa81aa8943",
+  "schema": "environment-lab.epistemic-v2-population-manifest.v1",
+  "sealed_contracts_sha256": "f0c97ec9b8bc7bf07b460de9a5756fd52b7981ad6717c715f4bf4e2e228a6517",
+  "split_class": "single_use_blind_lockbox",
+  "task_family": "epistemic-foraging-v2",
+  "task_generation": 2,
+  "template_family": "lockbox_v2_b",
+  "total_episodes": 96
+}

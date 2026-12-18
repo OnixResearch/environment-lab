@@ -1,0 +1,12 @@
+{
+  "aggregate_verdict_sha256": "9e785a5a4692521a8a9c47b2e8be3e0d2a71988df2779b846848c133962f9868",
+  "attempt_id": "wave-x5-zero-chk-sym-lockbox-v1",
+  "consumed_at": "2026-11-28T17:53:38Z",
+  "decision": "NO_ADVANCE",
+  "lockbox_id": "envlab-zero-chk-sym-lockbox-v1",
+  "public_checks_per_prompt": 0,
+  "public_tasks_sha256": "a0aab338dfb6deaadc13fd0355ec70a26f6cf2a971eea9791079e3aaa23e236c",
+  "schema_version": "environment-lab.zero-chk-sym-receipt.v1",
+  "sealed_contracts_sha256": "e5f0ad24bc08f21f85770381cc2b6039e4af53499a31ca472d63e2dd3b0709f4",
+  "submission_sha256": "bdb9004e19eecb8ef2f2fc0963be432acb547cbcbf771cd4c0abf137a64fc8d4"
+}
