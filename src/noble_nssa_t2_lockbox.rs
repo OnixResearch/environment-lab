@@ -752,12 +752,10 @@ fn build_slab_batch(rng: &mut Rng64, task_id: &str) -> BuiltTask {
         let mut bals = [
             read_u64_le(&slab, 0),
             read_u64_le(&slab, 8),
-            read_u64_le(&slab, 16),
-            read_u64_le(&slab, 24),
         ];
-        let seq = read_u64_le(&slab, 32);
-        let mut fee_pool = read_u64_le(&slab, 40);
-        let applied = read_u64_le(&slab, 48);
+        let seq = read_u64_le(&slab, 16);
+        let mut fee_pool = read_u64_le(&slab, 24);
+        let applied = read_u64_le(&slab, 32);
         for i in 0..(n_ops as usize) {
             let base = (i * 4) & 63;
             let opc = u64::from(ops[base]);
@@ -766,7 +764,7 @@ fn build_slab_batch(rng: &mut Rng64, task_id: &str) -> BuiltTask {
             let amt = u64::from(ops[(base + 3) & 63]);
             match opc {
                 1 => {
-                    if sa >= 4 {
+                    if sa >= 2 {
                         return (-2, slab);
                     }
                     if bals[sa].wrapping_add(amt) > max_bal {
@@ -775,7 +773,7 @@ fn build_slab_batch(rng: &mut Rng64, task_id: &str) -> BuiltTask {
                     bals[sa] = bals[sa].wrapping_add(amt);
                 }
                 2 => {
-                    if sa >= 4 {
+                    if sa >= 2 {
                         return (-2, slab);
                     }
                     if bals[sa] < amt.wrapping_add(fee) {
@@ -785,7 +783,7 @@ fn build_slab_batch(rng: &mut Rng64, task_id: &str) -> BuiltTask {
                     fee_pool = fee_pool.wrapping_add(fee);
                 }
                 3 => {
-                    if sa >= 4 || sb >= 4 || sa == sb {
+                    if sa >= 2 || sb >= 2 || sa == sb {
                         return (-2, slab);
                     }
                     if bals[sa] < amt.wrapping_add(fee) {
@@ -801,25 +799,23 @@ fn build_slab_batch(rng: &mut Rng64, task_id: &str) -> BuiltTask {
                 _ => return (-5, slab),
             }
         }
-        for (idx, &b) in bals.iter().enumerate() {
-            write_u64_le(&mut slab, idx * 8, b);
-        }
-        write_u64_le(&mut slab, 32, seq.wrapping_add(n_ops));
-        write_u64_le(&mut slab, 40, fee_pool);
-        write_u64_le(&mut slab, 48, applied.wrapping_add(n_ops));
-        let chk = bals[0] ^ bals[1] ^ bals[2] ^ bals[3] ^ fee_pool ^ chk_salt;
-        write_u64_le(&mut slab, 56, chk);
+        write_u64_le(&mut slab, 0, bals[0]);
+        write_u64_le(&mut slab, 8, bals[1]);
+        write_u64_le(&mut slab, 16, seq.wrapping_add(n_ops));
+        write_u64_le(&mut slab, 24, fee_pool);
+        write_u64_le(&mut slab, 32, applied.wrapping_add(n_ops));
+        let chk = bals[0] ^ bals[1] ^ fee_pool ^ chk_salt;
+        write_u64_le(&mut slab, 40, chk);
         (fee_pool as i64, slab)
     };
 
-    let mk_slab = |bals: [u64; 4], seq: u64, fp: u64, app: u64| -> Vec<u8> {
-        let mut s = vec![0u8; 64];
-        for (i, &b) in bals.iter().enumerate() {
-            write_u64_le(&mut s, i * 8, b);
-        }
-        write_u64_le(&mut s, 32, seq);
-        write_u64_le(&mut s, 40, fp);
-        write_u64_le(&mut s, 48, app);
+    let mk_slab = |bals: [u64; 2], seq: u64, fp: u64, app: u64| -> Vec<u8> {
+        let mut s = vec![0u8; 48];
+        write_u64_le(&mut s, 0, bals[0]);
+        write_u64_le(&mut s, 8, bals[1]);
+        write_u64_le(&mut s, 16, seq);
+        write_u64_le(&mut s, 24, fp);
+        write_u64_le(&mut s, 32, app);
         s
     };
 
@@ -834,27 +830,27 @@ fn build_slab_batch(rng: &mut Rng64, task_id: &str) -> BuiltTask {
     let mut raw_cases: Vec<(Vec<u8>, Vec<u8>, u64)> = vec![
         {
             let (o, n) = pad_ops(&[(1, 0, 0, 50), (2, 1, 0, 200)]);
-            (mk_slab([100, 100, 100, 100], 1, 0, 0), o, n)
+            (mk_slab([100, 100], 1, 0, 0), o, n)
         },
         {
             let (o, n) = pad_ops(&[(1, 0, 0, 10), (9, 0, 0, 1)]);
-            (mk_slab([100, 100, 100, 100], 1, 0, 0), o, n)
+            (mk_slab([100, 100], 1, 0, 0), o, n)
         },
         {
-            let (o, n) = pad_ops(&[(3, 2, 2, 10)]);
-            (mk_slab([100, 100, 100, 100], 1, 0, 0), o, n)
+            let (o, n) = pad_ops(&[(3, 1, 1, 10)]);
+            (mk_slab([100, 100], 1, 0, 0), o, n)
         },
         {
             let (o, n) = pad_ops(&[(1, 0, 0, 10)]);
-            (mk_slab([max_bal - 5, 100, 100, 100], 1, 0, 0), o, n)
+            (mk_slab([max_bal - 5, 100], 1, 0, 0), o, n)
         },
         {
-            let (o, n) = pad_ops(&[(1, 3, 0, 40), (2, 0, 0, 20), (3, 1, 2, 30)]);
-            (mk_slab([200, 150, 100, 50], 3, 7, 2), o, n)
+            let (o, n) = pad_ops(&[(1, 1, 0, 40), (2, 0, 0, 20), (3, 1, 0, 30)]);
+            (mk_slab([200, 150], 3, 7, 2), o, n)
         },
         {
             let (o, n) = pad_ops(&[]);
-            (mk_slab([10, 20, 30, 40], 5, 9, 4), o, n)
+            (mk_slab([10, 20], 5, 9, 4), o, n)
         },
     ];
 
@@ -862,15 +858,13 @@ fn build_slab_batch(rng: &mut Rng64, task_id: &str) -> BuiltTask {
         let bals = [
             rng_range(rng, 80, max_bal / 2),
             rng_range(rng, 80, max_bal / 2),
-            rng_range(rng, 80, max_bal / 2),
-            rng_range(rng, 80, max_bal / 2),
         ];
         let n_op = rng_range(rng, 1, 6) as usize;
         let mut rows = Vec::with_capacity(n_op);
         for _ in 0..n_op {
             let opc = rng_range(rng, 1, 3) as u8;
-            let sa = rng_range(rng, 0, 3) as u8;
-            let sb = ((u64::from(sa) + rng_range(rng, 1, 3)) % 4) as u8;
+            let sa = rng_range(rng, 0, 1) as u8;
+            let sb = 1 - sa;
             let amt = rng_range(rng, 1, 40) as u8;
             rows.push((opc, sa, sb, amt));
         }
@@ -911,24 +905,24 @@ fn build_slab_batch(rng: &mut Rng64, task_id: &str) -> BuiltTask {
     }
 
     let spec = format!(
-        "Implement an ATOMIC StoreWorld mutable ledger state-buffer batch commit kernel \
+        "Implement an ATOMIC StoreWorld 2-vault mutable ledger batch commit kernel \
 `noble_slab_batch(state: &mut [u8], ops: &[u8], n_ops: u64) -> i64`.\n\
 Required contracts:\n\
-  `/// @pre writable_const 0 64`\n\
+  `/// @pre writable_const 0 48`\n\
   `/// @pre readable_const 1 64`\n\
   `/// @pre arg_bounds 2 0 16`\n\
-State buffer layout (`state[0..64]`, little-endian `u64`s via `read_u64_le` / `write_u64_le`): \
-`b0@0, b1@8, b2@16, b3@24, seq@32, fee_pool@40, applied@48, checksum@56`.\n\
-Each op `i in 0..n_ops` is 4 bytes in `ops` at `base = (i * 4) & 63`: `[opcode, sa, sb, amt]`.\n\
-Rules (operate on local register copies `b0..b3, fee_pool` so ANY error leaves `state` 100% UNMODIFIED!):\n\
+State buffer layout (`state[0..48]`, little-endian `u64`s via `read_u64_le` / `write_u64_le`): \
+`b0@0, b1@8, seq@16, fee_pool@24, applied@32, checksum@40`.\n\
+Loop `for i in 0..n_ops` (NEVER `while`/`loop`): each op is 4 bytes in `ops` at `base = (i << 2u64) & 63u64`: `[opcode, sa, sb, amt]`.\n\
+Rules (operate on local register copies `b0, b1, fee_pool` so ANY error returns immediately leaving `state` 100% UNMODIFIED!):\n\
 1. If `n_ops > 16u64`, return `-1i64`.\n\
-2. `opcode == 1` (credit): require `sa < 4` (else `-2`), `b[sa] + amt <= {max_bal}` (else `-3`), then `b[sa] += amt`.\n\
-3. `opcode == 2` (debit): require `sa < 4` (else `-2`), `b[sa] >= amt + {fee}` (else `-4`), then `b[sa] -= amt + {fee}`, `fee_pool += {fee}`.\n\
-4. `opcode == 3` (transfer): require `sa < 4 && sb < 4 && sa != sb` (else `-2`), `b[sa] >= amt + {fee}` (else `-4`), \
-`b[sb] + amt <= {max_bal}` (else `-3`), then `b[sa] -= amt + {fee}`, `b[sb] += amt`, `fee_pool += {fee}`.\n\
+2. `opcode == 1` (credit): require `sa < 2` (else `-2`), `va + amt <= {max_bal}` (else `-3`), then update selected vault (`sa == 0` -> `b0`, `sa == 1` -> `b1`).\n\
+3. `opcode == 2` (debit): require `sa < 2` (else `-2`), `va >= amt + {fee}` (else `-4`), then subtract `amt + {fee}` from selected vault and add `{fee}` to `fee_pool`.\n\
+4. `opcode == 3` (transfer): require `sa < 2 && sb < 2 && sa != sb` (else `-2`), `va >= amt + {fee}` (else `-4`), \
+`vb + amt <= {max_bal}` (else `-3`), then subtract `amt + {fee}` from `sa`, add `amt` to `sb`, and add `{fee}` to `fee_pool`.\n\
 5. Any other opcode returns `-5`.\n\
-6. If ALL ops succeed, write `b0..b3` to `0..24`, `seq + n_ops` to `32`, `fee_pool` to `40`, `applied + n_ops` to `48`, \
-`b0 ^ b1 ^ b2 ^ b3 ^ fee_pool ^ {chk_salt}u64` to `56`, and return `fee_pool as i64`."
+6. If ALL ops succeed, write `b0` to `0`, `b1` to `8`, `seq + n_ops` to `16`, `fee_pool` to `24`, `applied + n_ops` to `32`, \
+`b0 ^ b1 ^ fee_pool ^ {chk_salt}u64` to `40`, and return `fee_pool as i64`."
     );
 
     let prompt = format!(
