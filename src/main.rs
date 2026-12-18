@@ -85,6 +85,12 @@ use environment_lab::python_algo_tiered::{
     verify_tiered_public_zero_leak, CohortCount, GeneratedTieredPyAlgoLockbox, GradeAttempt,
     TieredPyAlgoManifest, TieredSchemas,
 };
+use environment_lab::noble_nssa_t2_lockbox::{
+    build_noble_nssa_t2_export_receipt, generate_noble_nssa_t2_lockbox_with_cohorts,
+    grade_noble_nssa_t2_outcomes, parse_noble_nssa_t2_sealed_contracts_bytes,
+    verify_noble_nssa_t2_public_zero_leak, GeneratedNobleNssaT2Lockbox, NobleNssaT2Manifest,
+    SealedNobleNssaContract, NOBLE_NSSA_T2_LOCKBOX_ID,
+};
 use environment_lab::python_repo_t2_lockbox::{
     build_python_repo_t2_export_receipt, generate_python_repo_t2_lockbox_with_cohorts,
     grade_python_repo_t2_outcomes, parse_python_repo_t2_sealed_contracts_bytes,
@@ -471,6 +477,24 @@ enum Command {
         out: PathBuf,
     },
     GradePythonRepoT2Submission {
+        submission: PathBuf,
+        lockbox_ledger: PathBuf,
+        population_dir: PathBuf,
+        sealed_dir: PathBuf,
+        timestamp: Option<String>,
+        out: PathBuf,
+    },
+    SealNobleNssaT2Lockbox {
+        lockbox_id: String,
+        cohorts: CohortCount,
+        population_dir: PathBuf,
+        sealed_dir: PathBuf,
+    },
+    ExportNobleNssaT2Tasks {
+        population_dir: PathBuf,
+        out: PathBuf,
+    },
+    GradeNobleNssaT2Submission {
         submission: PathBuf,
         lockbox_ledger: PathBuf,
         population_dir: PathBuf,
@@ -1523,6 +1547,47 @@ fn parse(args: &[String]) -> Result<Command, String> {
                 out: parsed.out,
             })
         }
+        "seal-noble-nssa-t2-lockbox" => {
+            let (lockbox_id, cohorts, population_dir, sealed_dir) =
+                parse_seal_cohort_lockbox_args(args, NOBLE_NSSA_T2_LOCKBOX_ID)?;
+            Ok(Command::SealNobleNssaT2Lockbox {
+                lockbox_id,
+                cohorts,
+                population_dir,
+                sealed_dir,
+            })
+        }
+        "export-noble-nssa-t2-tasks" => {
+            let (population_dir, out) = parse_export_tasks_args(
+                args,
+                "export-noble-nssa-t2-tasks",
+                PathBuf::from(format!("populations/{NOBLE_NSSA_T2_LOCKBOX_ID}")),
+                true,
+                "--out|--out-dir NEW_DIR",
+            )?;
+            Ok(Command::ExportNobleNssaT2Tasks {
+                population_dir,
+                out,
+            })
+        }
+        "grade-noble-nssa-t2-submission" => {
+            let parsed = parse_grade_submission_args(
+                args,
+                "grade-noble-nssa-t2-submission",
+                PathBuf::from(format!("populations/{NOBLE_NSSA_T2_LOCKBOX_ID}")),
+                PathBuf::from(format!("protected/{NOBLE_NSSA_T2_LOCKBOX_ID}")),
+                true,
+                "--out|--out-dir NEW_DIR",
+            )?;
+            Ok(Command::GradeNobleNssaT2Submission {
+                submission: parsed.submission,
+                lockbox_ledger: parsed.lockbox_ledger,
+                population_dir: parsed.population_dir,
+                sealed_dir: parsed.sealed_dir,
+                timestamp: parsed.timestamp,
+                out: parsed.out,
+            })
+        }
         "lint-prompts" => {
             let mut population_dir: Option<PathBuf> = None;
             let mut out: Option<PathBuf> = None;
@@ -2198,6 +2263,33 @@ fn main() -> ExitCode {
             timestamp,
             out,
         } => run_grade_python_repo_t2_submission(&GradeSubmissionArgs {
+            submission,
+            lockbox_ledger,
+            population_dir,
+            sealed_dir,
+            timestamp,
+            out,
+        }),
+        Command::SealNobleNssaT2Lockbox {
+            lockbox_id,
+            cohorts,
+            population_dir,
+            sealed_dir,
+        } => generate_noble_nssa_t2_lockbox_with_cohorts(&lockbox_id, cohorts).and_then(|gen| {
+            run_seal_noble_nssa_t2_lockbox(&gen, &population_dir, &sealed_dir)
+        }),
+        Command::ExportNobleNssaT2Tasks {
+            population_dir,
+            out,
+        } => run_export_noble_nssa_t2_tasks(&population_dir, &out),
+        Command::GradeNobleNssaT2Submission {
+            submission,
+            lockbox_ledger,
+            population_dir,
+            sealed_dir,
+            timestamp,
+            out,
+        } => run_grade_noble_nssa_t2_submission(&GradeSubmissionArgs {
             submission,
             lockbox_ledger,
             population_dir,
@@ -7538,6 +7630,376 @@ fn run_grade_python_repo_t2_submission(args: &GradeSubmissionArgs) -> Result<Str
     let ledger_str = to_pretty_string(&bundle.updated_ledger.to_json());
     let summary_md = format!(
         "# Blind Single-Use Python-Repo-T2 Lockbox Verdict: `{}`\n\n- **Population:** `{}` (`{}` episodes, `{}` hidden scenarios/arm)\n- **Arms graded:** `{}`\n- **Verdict digest:** `{}`\n- **Single-use ledger:** `consumed` at `{}`\n",
+        manifest.lockbox_id,
+        manifest.population_id,
+        manifest.total_episodes,
+        manifest.total_hidden_tests,
+        submission.arms.len(),
+        bundle.verdict_digest_sha256,
+        consumed_at,
+    );
+
+    fs::create_dir(out).map_err(|e| format!("create new grade dir {}: {e}", out.display()))?;
+    if let Err(err) = write_ledger_atomic(lockbox_ledger_path, ledger_str.as_bytes()) {
+        let _ = fs::remove_dir(out);
+        return Err(err);
+    }
+    for (name, bytes) in [
+        ("aggregate_verdict.json", verdict_str.as_bytes()),
+        ("receipt.json", receipt_str.as_bytes()),
+        ("summary.md", summary_md.as_bytes()),
+    ] {
+        let mut f = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(out.join(name))
+            .map_err(|e| format!("create {name}: {e}"))?;
+        f.write_all(bytes)
+            .map_err(|e| format!("write {name}: {e}"))?;
+    }
+    OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(out.join("COMPLETE"))
+        .map_err(|e| format!("create COMPLETE: {e}"))?;
+
+    Ok(summary_md)
+}
+
+fn extract_noble_rust_code_for_lockbox(raw: &str) -> String {
+    let trimmed = raw.trim();
+    if let Some(pos) = trimmed.find("```") {
+        let after = &trimmed[pos + 3..];
+        let body_start = after.find('\n').map(|i| i + 1).unwrap_or(0);
+        let rest = &after[body_start..];
+        if let Some(end) = rest.find("```") {
+            return rest[..end].trim().to_string();
+        }
+    }
+    if let Some(pos) = trimmed.find("/// @") {
+        return trimmed[pos..].trim().to_string();
+    }
+    if let Some(pos) = trimmed.find("pub fn ") {
+        return trimmed[pos..].trim().to_string();
+    }
+    trimmed.to_string()
+}
+
+fn resolve_noble_rust_to_nssa_bin() -> PathBuf {
+    if let Ok(custom) = env::var("NOBLE_RUST_TO_NSSA_BIN") {
+        if !custom.trim().is_empty() {
+            return PathBuf::from(custom);
+        }
+    }
+    if let Ok(home) = env::var("HOME") {
+        let candidate = PathBuf::from(home).join(".local/bin/noble-rust-to-nssa");
+        if candidate.is_file() {
+            return candidate;
+        }
+    }
+    PathBuf::from("noble-rust-to-nssa")
+}
+
+fn eval_single_noble_contract(
+    bin: &Path,
+    contract: &SealedNobleNssaContract,
+    raw_code: &str,
+) -> Result<SinglePyEvalOutcome, String> {
+    let src = extract_noble_rust_code_for_lockbox(raw_code);
+    if src.is_empty() {
+        return Ok(SinglePyEvalOutcome {
+            passed: false,
+            public_passed: false,
+            err_code: PyAlgoErrorCode::EPyEmpty,
+            hidden_passed_count: 0,
+        });
+    }
+    if !src.contains("pub fn ") && !src.contains("fn ") {
+        return Ok(SinglePyEvalOutcome {
+            passed: false,
+            public_passed: false,
+            err_code: PyAlgoErrorCode::EPyMissingSolve,
+            hidden_passed_count: 0,
+        });
+    }
+
+    let run_eval = |cases: &JsonValue| -> Result<(bool, usize, Option<String>), String> {
+        let mut req = std::collections::BTreeMap::new();
+        req.insert("source".into(), JsonValue::String(src.clone()));
+        req.insert(
+            "expected_fn".into(),
+            JsonValue::String(contract.fn_name.clone()),
+        );
+        req.insert("require_ct".into(), JsonValue::Bool(contract.require_ct));
+        req.insert(
+            "require_pre_count".into(),
+            JsonValue::Uint(contract.require_pre_count as u64),
+        );
+        req.insert(
+            "require_post_count".into(),
+            JsonValue::Uint(contract.require_post_count as u64),
+        );
+        if let Some(s) = contract.max_nssa_stmts {
+            req.insert("max_nssa_stmts".into(), JsonValue::Uint(s as u64));
+        }
+        if let Some(b) = contract.max_nssa_branches {
+            req.insert("max_nssa_branches".into(), JsonValue::Uint(b as u64));
+        }
+        req.insert("cases".into(), cases.clone());
+        let payload = to_pretty_string(&JsonValue::Object(req));
+
+        let mut child = std::process::Command::new(bin)
+            .arg("eval-json")
+            .stdin(std::process::Stdio::piped())
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped())
+            .spawn()
+            .map_err(|e| format!("spawn {} eval-json: {e}", bin.display()))?;
+        if let Some(mut stdin) = child.stdin.take() {
+            let _ = stdin.write_all(payload.as_bytes());
+        }
+        let output = child
+            .wait_with_output()
+            .map_err(|e| format!("wait noble-rust-to-nssa: {e}"))?;
+        if !output.status.success() {
+            return Ok((false, 0, Some("E_NOBLE_CLI".into())));
+        }
+        let limits = ParseLimits {
+            max_bytes: 2 * 1024 * 1024,
+            max_depth: 16,
+            max_total_nodes: 200_000,
+            ..ParseLimits::default()
+        };
+        let parsed = parse_bounded_bytes(&output.stdout, limits)
+            .map_err(|e| format!("parse noble-rust-to-nssa eval-json stdout: {e}"))?;
+        let obj = parsed.as_object().ok_or("eval-json output must be object")?;
+        let ok = obj.get("ok").and_then(JsonValue::as_bool).unwrap_or(false);
+        let passed = obj
+            .get("cases_passed")
+            .and_then(JsonValue::as_u64)
+            .unwrap_or(0) as usize;
+        let code = obj
+            .get("error_code")
+            .and_then(JsonValue::as_str)
+            .map(str::to_string);
+        Ok((ok, passed, code))
+    };
+
+    let (hidden_ok, hidden_passed, err_code_opt) = run_eval(&contract.hidden_cases_json)?;
+    if hidden_ok {
+        return Ok(SinglePyEvalOutcome {
+            passed: true,
+            public_passed: true,
+            err_code: PyAlgoErrorCode::ENone,
+            hidden_passed_count: hidden_passed,
+        });
+    }
+    let (public_ok, _, _) = run_eval(&contract.public_cases_json)?;
+    let mapped = match err_code_opt.as_deref() {
+        Some(c) if c.contains("CT") || c.contains("RAW_POINTER") || c.contains("BRANCH_BUDGET") => {
+            PyAlgoErrorCode::EPyUnsafeAst
+        }
+        Some(c) if c.contains("FN_NAME") => PyAlgoErrorCode::EPyMissingSolve,
+        Some(c) if c.contains("PARSE") || c.contains("SIGNED") || c.contains("PRE_") || c.contains("POST_") || c.contains("UNSUPPORTED") || c.contains("NON_TOPLEVEL") => {
+            PyAlgoErrorCode::EPySyntax
+        }
+        Some(c) if c.contains("RUNTIME") => PyAlgoErrorCode::EPyRuntimeError,
+        _ => {
+            if public_ok {
+                PyAlgoErrorCode::EPyHiddenFail
+            } else {
+                PyAlgoErrorCode::EPyPublicFail
+            }
+        }
+    };
+    Ok(SinglePyEvalOutcome {
+        passed: false,
+        public_passed: public_ok,
+        err_code: mapped,
+        hidden_passed_count: hidden_passed,
+    })
+}
+
+fn eval_noble_nssa_arm_sandboxed(
+    contracts: &[SealedNobleNssaContract],
+    code_map: &std::collections::BTreeMap<&str, &str>,
+) -> Result<Vec<SinglePyEvalOutcome>, String> {
+    let bin = resolve_noble_rust_to_nssa_bin();
+    let mut outcomes = Vec::with_capacity(contracts.len());
+    for contract in contracts {
+        let code = code_map.get(contract.task_id.as_str()).copied().unwrap_or("");
+        outcomes.push(eval_single_noble_contract(&bin, contract, code)?);
+    }
+    Ok(outcomes)
+}
+
+fn run_seal_noble_nssa_t2_lockbox(
+    gen: &GeneratedNobleNssaT2Lockbox,
+    population_dir: &Path,
+    sealed_dir: &Path,
+) -> Result<String, String> {
+    fs::create_dir_all(population_dir)
+        .map_err(|e| format!("create {}: {e}", population_dir.display()))?;
+    fs::create_dir_all(sealed_dir).map_err(|e| format!("create {}: {e}", sealed_dir.display()))?;
+
+    let pub_str = to_pretty_string(&gen.public_tasks_json);
+    let sealed_str = to_pretty_string(&gen.sealed_contracts_json);
+    let manifest_str = to_pretty_string(&gen.manifest.to_json());
+    let ledger_str = to_pretty_string(&gen.initial_ledger.to_json());
+
+    let limits = ParseLimits {
+        max_bytes: 64 * 1024 * 1024,
+        max_depth: 32,
+        max_total_nodes: 4_000_000,
+        ..ParseLimits::default()
+    };
+    verify_noble_nssa_t2_public_zero_leak(pub_str.as_bytes(), Some(&gen.manifest), limits)?;
+
+    write_sealed_lockbox_files(
+        population_dir,
+        sealed_dir,
+        &population_dir.join("lockbox_ledger.json"),
+        &pub_str,
+        &manifest_str,
+        &ledger_str,
+        &sealed_str,
+    )?;
+
+    Ok(format!(
+        "Sealed `{}` (seed_domain={}, {} cohorts x {} = {} episodes, {} hidden Noble SSA vectors/arm, public_sha256={}, sealed_sha256={})\n",
+        gen.manifest.lockbox_id,
+        gen.manifest.seed_domain,
+        gen.manifest.cohort_count,
+        gen.manifest.episodes_per_cohort,
+        gen.manifest.total_episodes,
+        gen.manifest.total_hidden_tests,
+        gen.manifest.public_tasks_sha256,
+        gen.manifest.sealed_contracts_sha256,
+    ))
+}
+
+fn run_export_noble_nssa_t2_tasks(population_dir: &Path, out: &Path) -> Result<String, String> {
+    let limits = ParseLimits {
+        max_bytes: 64 * 1024 * 1024,
+        max_depth: 32,
+        max_total_nodes: 4_000_000,
+        ..ParseLimits::default()
+    };
+    let manifest_bytes =
+        read_file_bounded(&population_dir.join("manifest.json"), limits.max_bytes)?;
+    let manifest = NobleNssaT2Manifest::from_bytes(&manifest_bytes, limits)?;
+    let public_bytes =
+        read_file_bounded(&population_dir.join("public_tasks.json"), limits.max_bytes)?;
+    let pub_sha = sha256_hex(&public_bytes);
+    if pub_sha != manifest.public_tasks_sha256 {
+        return Err(format!(
+            "public_tasks.json sha256 mismatch: {pub_sha} != {}",
+            manifest.public_tasks_sha256
+        ));
+    }
+    verify_noble_nssa_t2_public_zero_leak(&public_bytes, Some(&manifest), limits)?;
+    let export_receipt_str = to_pretty_string(&build_noble_nssa_t2_export_receipt(&manifest));
+
+    fs::create_dir(out).map_err(|e| format!("create new export dir {}: {e}", out.display()))?;
+    for (name, bytes) in [
+        ("manifest.json", manifest_bytes.as_slice()),
+        ("public_tasks.json", public_bytes.as_slice()),
+        ("export_receipt.json", export_receipt_str.as_bytes()),
+    ] {
+        let mut f = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(out.join(name))
+            .map_err(|e| format!("create {name}: {e}"))?;
+        f.write_all(bytes)
+            .map_err(|e| format!("write {name}: {e}"))?;
+    }
+    OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(out.join("COMPLETE"))
+        .map_err(|e| format!("create COMPLETE: {e}"))?;
+    Ok(format!(
+        "Exported stripped blind noble-nssa-t2 tasks for `{}` ({} episodes, expected={{}}, hidden_tests=[], sha256={pub_sha})\n",
+        manifest.lockbox_id, manifest.total_episodes
+    ))
+}
+
+fn run_grade_noble_nssa_t2_submission(args: &GradeSubmissionArgs) -> Result<String, String> {
+    let limits = ParseLimits {
+        max_bytes: 64 * 1024 * 1024,
+        max_depth: 32,
+        max_total_nodes: 4_000_000,
+        ..ParseLimits::default()
+    };
+    let population_dir = args.population_dir.as_path();
+    let sealed_dir = args.sealed_dir.as_path();
+    let lockbox_ledger_path = args.lockbox_ledger.as_path();
+    let out = args.out.as_path();
+
+    let manifest_bytes =
+        read_file_bounded(&population_dir.join("manifest.json"), limits.max_bytes)?;
+    let manifest = NobleNssaT2Manifest::from_bytes(&manifest_bytes, limits)?;
+    let public_bytes =
+        read_file_bounded(&population_dir.join("public_tasks.json"), limits.max_bytes)?;
+    if sha256_hex(&public_bytes) != manifest.public_tasks_sha256 {
+        return Err("public_tasks.json sha256 mismatch against manifest".into());
+    }
+    verify_noble_nssa_t2_public_zero_leak(&public_bytes, Some(&manifest), limits)?;
+
+    let sealed_bytes =
+        read_file_bounded(&sealed_dir.join("sealed_contracts.json"), limits.max_bytes)?;
+    if sha256_hex(&sealed_bytes) != manifest.sealed_contracts_sha256 {
+        return Err("sealed_contracts.json sha256 mismatch against manifest".into());
+    }
+    let sealed = parse_noble_nssa_t2_sealed_contracts_bytes(&sealed_bytes, limits)?;
+
+    let ledger_bytes = read_file_bounded(lockbox_ledger_path, limits.max_bytes)?;
+    let ledger = LockboxLedger::from_json_bytes(&ledger_bytes, limits)?;
+    if ledger.is_consumed(&manifest.lockbox_id)
+        || ledger
+            .consumed_population(&manifest.population_id)
+            .is_some()
+    {
+        return Err(format!(
+            "E_LOCKBOX_REPLAY_REFUSED: lockbox `{}` (population `{}`) is single-use and already consumed; 2nd replay refused",
+            manifest.lockbox_id, manifest.population_id
+        ));
+    }
+
+    let sub_bytes = read_file_bounded(&args.submission, limits.max_bytes)?;
+    let sub_sha = sha256_hex(&sub_bytes);
+    let submission = PyAlgoSubmission::from_bytes(&sub_bytes, limits)?;
+    let consumed_at = args.timestamp.clone().unwrap_or_else(utc_now_rfc3339);
+
+    let mut outcomes_by_arm = std::collections::BTreeMap::new();
+    for arm in &submission.arms {
+        let code_map: std::collections::BTreeMap<&str, &str> = arm
+            .responses
+            .iter()
+            .map(|r| (r.task_id.as_str(), r.code.as_str()))
+            .collect();
+        let outcomes = eval_noble_nssa_arm_sandboxed(&sealed, &code_map)?;
+        outcomes_by_arm.insert(arm.arm_id.clone(), outcomes);
+    }
+
+    let bundle = grade_noble_nssa_t2_outcomes(
+        &manifest,
+        &sealed,
+        &submission,
+        &outcomes_by_arm,
+        &ledger,
+        GradeAttempt {
+            submission_sha256: &sub_sha,
+            consumed_at: &consumed_at,
+        },
+    )?;
+
+    let verdict_str = to_pretty_string(&bundle.aggregate_verdict_json);
+    let receipt_str = to_pretty_string(&bundle.receipt_json);
+    let ledger_str = to_pretty_string(&bundle.updated_ledger.to_json());
+    let summary_md = format!(
+        "# Blind Single-Use Noble-NSSA-T2 Lockbox Verdict: `{}`\n\n- **Population:** `{}` (`{}` episodes, `{}` hidden Noble SSA vectors/arm)\n- **Arms graded:** `{}`\n- **Verdict digest:** `{}`\n- **Single-use ledger:** `consumed` at `{}`\n",
         manifest.lockbox_id,
         manifest.population_id,
         manifest.total_episodes,

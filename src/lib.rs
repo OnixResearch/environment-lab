@@ -15,6 +15,7 @@ pub mod latent_multihop_lockbox;
 pub mod lockbox_calibration;
 pub mod native_repair;
 pub mod noble_lineage_lockbox_v1;
+pub mod noble_nssa_t2_lockbox;
 pub mod noble_ssa0_lockbox;
 pub mod prompt_lint;
 pub mod python_algo_lockbox;
