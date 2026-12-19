@@ -182,8 +182,8 @@ fn brute_parity_heat_cooldown(
     }
     let mut best = INF;
     for rem in [p.rem_a, p.rem_b] {
-        for c in 0..=1usize {
-            let d = dist[n - 1][rem][c][0];
+        for (c, slot) in dist[n - 1][rem].iter().enumerate() {
+            let d = slot[0];
             if d < INF {
                 best = best.min(d + c as i64 * p.end_heat_pen);
             }

@@ -502,8 +502,7 @@ pub fn ref_parity_heat_dijkstra(
     }
     let mut ans = INF;
     for rem in [p.rem_a, p.rem_b] {
-        for c in 0..=1usize {
-            let d = dist[n - 1][rem][c];
+        for (c, &d) in dist[n - 1][rem].iter().enumerate() {
             if d < INF {
                 ans = ans.min(d + c as i64 * p.end_heat_pen);
             }

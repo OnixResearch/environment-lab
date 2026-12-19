@@ -86,10 +86,11 @@ use environment_lab::python_algo_tiered::{
     TieredPyAlgoManifest, TieredSchemas,
 };
 use environment_lab::noble_nssa_t2_lockbox::{
-    build_noble_nssa_t2_export_receipt, generate_noble_nssa_t2_lockbox_with_cohorts,
-    grade_noble_nssa_t2_outcomes, parse_noble_nssa_t2_sealed_contracts_bytes,
-    verify_noble_nssa_t2_public_zero_leak, GeneratedNobleNssaT2Lockbox, NobleNssaT2Manifest,
-    SealedNobleNssaContract, NOBLE_NSSA_T2_LOCKBOX_ID,
+    build_noble_nssa_t2_export_receipt, classify_noble_nssa_static_or_runtime_error,
+    generate_noble_nssa_t2_lockbox_with_cohorts, grade_noble_nssa_t2_outcomes,
+    parse_noble_nssa_t2_sealed_contracts_bytes, verify_noble_nssa_t2_public_zero_leak,
+    GeneratedNobleNssaT2Lockbox, NobleNssaT2Manifest, SealedNobleNssaContract,
+    NOBLE_NSSA_T2_LOCKBOX_ID,
 };
 use environment_lab::python_repo_t2_lockbox::{
     build_python_repo_t2_export_receipt, generate_python_repo_t2_lockbox_with_cohorts,
@@ -7794,23 +7795,19 @@ fn eval_single_noble_contract(
             hidden_passed_count: hidden_passed,
         });
     }
+    if let Some(mapped) = classify_noble_nssa_static_or_runtime_error(err_code_opt.as_deref()) {
+        return Ok(SinglePyEvalOutcome {
+            passed: false,
+            public_passed: false,
+            err_code: mapped,
+            hidden_passed_count: hidden_passed,
+        });
+    }
     let (public_ok, _, _) = run_eval(&contract.public_cases_json)?;
-    let mapped = match err_code_opt.as_deref() {
-        Some(c) if c.contains("CT") || c.contains("RAW_POINTER") || c.contains("BRANCH_BUDGET") => {
-            PyAlgoErrorCode::EPyUnsafeAst
-        }
-        Some(c) if c.contains("FN_NAME") => PyAlgoErrorCode::EPyMissingSolve,
-        Some(c) if c.contains("PARSE") || c.contains("SIGNED") || c.contains("PRE_") || c.contains("POST_") || c.contains("UNSUPPORTED") || c.contains("NON_TOPLEVEL") => {
-            PyAlgoErrorCode::EPySyntax
-        }
-        Some(c) if c.contains("RUNTIME") => PyAlgoErrorCode::EPyRuntimeError,
-        _ => {
-            if public_ok {
-                PyAlgoErrorCode::EPyHiddenFail
-            } else {
-                PyAlgoErrorCode::EPyPublicFail
-            }
-        }
+    let mapped = if public_ok {
+        PyAlgoErrorCode::EPyHiddenFail
+    } else {
+        PyAlgoErrorCode::EPyPublicFail
     };
     Ok(SinglePyEvalOutcome {
         passed: false,

@@ -125,9 +125,9 @@ fn brute_parity_heat(n: usize, edges: &[(usize, usize, i64)], p: &ParityHeatPara
     }
     let mut best: Option<i64> = None;
     for rem in [p.rem_a, p.rem_b] {
-        for c in 0..2usize {
-            if dist[n - 1][rem][c] < INF {
-                let cand = dist[n - 1][rem][c] + c as i64 * p.end_heat_pen;
+        for (c, &d) in dist[n - 1][rem].iter().enumerate() {
+            if d < INF {
+                let cand = d + c as i64 * p.end_heat_pen;
                 best = Some(best.map_or(cand, |b: i64| b.min(cand)));
             }
         }

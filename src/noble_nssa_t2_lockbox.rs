@@ -29,7 +29,7 @@
 
 use crate::json::{parse_bounded_bytes, to_pretty_string, JsonValue, ParseLimits};
 use crate::python_algo_lockbox::{
-    GradedPyAlgoBundle, PyAlgoSubmission, SinglePyEvalOutcome, MAX_ARMS,
+    GradedPyAlgoBundle, PyAlgoErrorCode, PyAlgoSubmission, SinglePyEvalOutcome, MAX_ARMS,
 };
 use crate::python_algo_tiered::{CohortCount, GradeAttempt, Rng64, EPISODES_PER_COHORT};
 use crate::rsi::{LockboxConsumptionReceipt, LockboxLedger};
@@ -1612,9 +1612,77 @@ pub fn grade_noble_nssa_t2_outcomes(
     })
 }
 
+/// Pure classifier for compile/safety/contract errors returned by `noble-rust-to-nssa eval-json`.
+///
+/// Returns `Some(code)` when the error is independent of which test vectors were supplied
+/// (syntax, missing function, contract mismatch, `@ct` violation, raw pointer, branch budget,
+/// unbounded `while`/`loop` forbidden construct, or runtime trap), allowing the imperative
+/// shell to fail fast without spawning a redundant public-vector evaluation subprocess.
+/// Returns `None` for semantic test-vector mismatches so the shell can distinguish
+/// `EPyPublicFail` from `EPyHiddenFail`.
+#[must_use]
+pub fn classify_noble_nssa_static_or_runtime_error(
+    err_code: Option<&str>,
+) -> Option<PyAlgoErrorCode> {
+    let code = err_code?;
+    if code.contains("CT")
+        || code.contains("RAW_POINTER")
+        || code.contains("BRANCH_BUDGET")
+        || code.contains("UNBOUNDED_LOOP")
+        || code.contains("FORBIDDEN")
+    {
+        return Some(PyAlgoErrorCode::EPyUnsafeAst);
+    }
+    if code.contains("FN_NAME") {
+        return Some(PyAlgoErrorCode::EPyMissingSolve);
+    }
+    if code.contains("PARSE")
+        || code.contains("SIGNED")
+        || code.contains("PRE_")
+        || code.contains("POST_")
+        || code.contains("UNSUPPORTED")
+        || code.contains("NON_TOPLEVEL")
+    {
+        return Some(PyAlgoErrorCode::EPySyntax);
+    }
+    if code.contains("RUNTIME") {
+        return Some(PyAlgoErrorCode::EPyRuntimeError);
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn noble_nssa_t2_error_classifier_maps_unbounded_loop_and_semantic_mismatch() {
+        assert_eq!(
+            classify_noble_nssa_static_or_runtime_error(Some("E_R2N_UNBOUNDED_LOOP_FORBIDDEN")),
+            Some(PyAlgoErrorCode::EPyUnsafeAst)
+        );
+        assert_eq!(
+            classify_noble_nssa_static_or_runtime_error(Some("E_CT_SECRET_BRANCH")),
+            Some(PyAlgoErrorCode::EPyUnsafeAst)
+        );
+        assert_eq!(
+            classify_noble_nssa_static_or_runtime_error(Some("E_R2N_FN_NAME_MISMATCH")),
+            Some(PyAlgoErrorCode::EPyMissingSolve)
+        );
+        assert_eq!(
+            classify_noble_nssa_static_or_runtime_error(Some("E_R2N_PARSE_ERROR")),
+            Some(PyAlgoErrorCode::EPySyntax)
+        );
+        assert_eq!(
+            classify_noble_nssa_static_or_runtime_error(Some("E_R2N_RUNTIME_TRAP")),
+            Some(PyAlgoErrorCode::EPyRuntimeError)
+        );
+        assert_eq!(
+            classify_noble_nssa_static_or_runtime_error(Some("E_EVAL_OUTPUT_MISMATCH")),
+            None
+        );
+        assert_eq!(classify_noble_nssa_static_or_runtime_error(None), None);
+    }
 
     #[test]
     fn noble_nssa_t2_lockbox_zero_leak_and_determinism() {
