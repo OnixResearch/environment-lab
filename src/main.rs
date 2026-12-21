@@ -7701,120 +7701,111 @@ fn resolve_noble_rust_to_nssa_bin() -> PathBuf {
     PathBuf::from("noble-rust-to-nssa")
 }
 
-fn eval_single_noble_contract(
-    bin: &Path,
+fn build_noble_eval_request_json(
     contract: &SealedNobleNssaContract,
-    raw_code: &str,
-) -> Result<SinglePyEvalOutcome, String> {
-    let src = extract_noble_rust_code_for_lockbox(raw_code);
-    if src.is_empty() {
-        return Ok(SinglePyEvalOutcome {
-            passed: false,
-            public_passed: false,
-            err_code: PyAlgoErrorCode::EPyEmpty,
-            hidden_passed_count: 0,
-        });
+    src: &str,
+    cases: &JsonValue,
+) -> JsonValue {
+    let mut req = std::collections::BTreeMap::new();
+    req.insert("source".into(), JsonValue::String(src.to_string()));
+    req.insert(
+        "expected_fn".into(),
+        JsonValue::String(contract.fn_name.clone()),
+    );
+    req.insert("require_ct".into(), JsonValue::Bool(contract.require_ct));
+    req.insert(
+        "require_pre_count".into(),
+        JsonValue::Uint(contract.require_pre_count as u64),
+    );
+    req.insert(
+        "require_post_count".into(),
+        JsonValue::Uint(contract.require_post_count as u64),
+    );
+    if let Some(s) = contract.max_nssa_stmts {
+        req.insert("max_nssa_stmts".into(), JsonValue::Uint(s as u64));
     }
-    if !src.contains("pub fn ") && !src.contains("fn ") {
-        return Ok(SinglePyEvalOutcome {
-            passed: false,
-            public_passed: false,
-            err_code: PyAlgoErrorCode::EPyMissingSolve,
-            hidden_passed_count: 0,
-        });
+    if let Some(b) = contract.max_nssa_branches {
+        req.insert("max_nssa_branches".into(), JsonValue::Uint(b as u64));
     }
+    req.insert("cases".into(), cases.clone());
+    JsonValue::Object(req)
+}
 
-    let run_eval = |cases: &JsonValue| -> Result<(bool, usize, Option<String>), String> {
-        let mut req = std::collections::BTreeMap::new();
-        req.insert("source".into(), JsonValue::String(src.clone()));
-        req.insert(
-            "expected_fn".into(),
-            JsonValue::String(contract.fn_name.clone()),
-        );
-        req.insert("require_ct".into(), JsonValue::Bool(contract.require_ct));
-        req.insert(
-            "require_pre_count".into(),
-            JsonValue::Uint(contract.require_pre_count as u64),
-        );
-        req.insert(
-            "require_post_count".into(),
-            JsonValue::Uint(contract.require_post_count as u64),
-        );
-        if let Some(s) = contract.max_nssa_stmts {
-            req.insert("max_nssa_stmts".into(), JsonValue::Uint(s as u64));
-        }
-        if let Some(b) = contract.max_nssa_branches {
-            req.insert("max_nssa_branches".into(), JsonValue::Uint(b as u64));
-        }
-        req.insert("cases".into(), cases.clone());
-        let payload = to_pretty_string(&JsonValue::Object(req));
-
-        let mut child = std::process::Command::new(bin)
-            .arg("eval-json")
-            .stdin(std::process::Stdio::piped())
-            .stdout(std::process::Stdio::piped())
-            .stderr(std::process::Stdio::piped())
-            .spawn()
-            .map_err(|e| format!("spawn {} eval-json: {e}", bin.display()))?;
-        if let Some(mut stdin) = child.stdin.take() {
-            let _ = stdin.write_all(payload.as_bytes());
-        }
-        let output = child
-            .wait_with_output()
-            .map_err(|e| format!("wait noble-rust-to-nssa: {e}"))?;
-        if !output.status.success() {
-            return Ok((false, 0, Some("E_NOBLE_CLI".into())));
-        }
-        let limits = ParseLimits {
-            max_bytes: 2 * 1024 * 1024,
-            max_depth: 16,
-            max_total_nodes: 200_000,
-            ..ParseLimits::default()
-        };
-        let parsed = parse_bounded_bytes(&output.stdout, limits)
-            .map_err(|e| format!("parse noble-rust-to-nssa eval-json stdout: {e}"))?;
-        let obj = parsed.as_object().ok_or("eval-json output must be object")?;
-        let ok = obj.get("ok").and_then(JsonValue::as_bool).unwrap_or(false);
-        let passed = obj
-            .get("cases_passed")
-            .and_then(JsonValue::as_u64)
-            .unwrap_or(0) as usize;
-        let code = obj
-            .get("error_code")
-            .and_then(JsonValue::as_str)
-            .map(str::to_string);
-        Ok((ok, passed, code))
+fn parse_noble_eval_response_bytes(bytes: &[u8]) -> Result<(bool, usize, Option<String>), String> {
+    let limits = ParseLimits {
+        max_bytes: 2 * 1024 * 1024,
+        max_depth: 16,
+        max_total_nodes: 200_000,
+        ..ParseLimits::default()
     };
+    let parsed = parse_bounded_bytes(bytes, limits)
+        .map_err(|e| format!("parse noble-rust-to-nssa eval stdout: {e}"))?;
+    let obj = parsed.as_object().ok_or("eval output must be object")?;
+    let ok = obj.get("ok").and_then(JsonValue::as_bool).unwrap_or(false);
+    let passed = obj
+        .get("cases_passed")
+        .and_then(JsonValue::as_u64)
+        .unwrap_or(0) as usize;
+    let code = obj
+        .get("error_code")
+        .and_then(JsonValue::as_str)
+        .map(str::to_string);
+    Ok((ok, passed, code))
+}
 
-    let (hidden_ok, hidden_passed, err_code_opt) = run_eval(&contract.hidden_cases_json)?;
-    if hidden_ok {
-        return Ok(SinglePyEvalOutcome {
-            passed: true,
-            public_passed: true,
-            err_code: PyAlgoErrorCode::ENone,
-            hidden_passed_count: hidden_passed,
-        });
+fn run_noble_eval_batch(
+    bin: &Path,
+    requests: &[JsonValue],
+) -> Result<Vec<(bool, usize, Option<String>)>, String> {
+    if requests.is_empty() {
+        return Ok(Vec::new());
     }
-    if let Some(mapped) = classify_noble_nssa_static_or_runtime_error(err_code_opt.as_deref()) {
-        return Ok(SinglePyEvalOutcome {
-            passed: false,
-            public_passed: false,
-            err_code: mapped,
-            hidden_passed_count: hidden_passed,
-        });
+    let mut ndjson = String::with_capacity(requests.len().saturating_mul(256));
+    for req in requests {
+        ndjson.push_str(&to_canonical_string(req));
+        ndjson.push('\n');
     }
-    let (public_ok, _, _) = run_eval(&contract.public_cases_json)?;
-    let mapped = if public_ok {
-        PyAlgoErrorCode::EPyHiddenFail
-    } else {
-        PyAlgoErrorCode::EPyPublicFail
-    };
-    Ok(SinglePyEvalOutcome {
-        passed: false,
-        public_passed: public_ok,
-        err_code: mapped,
-        hidden_passed_count: hidden_passed,
-    })
+    let mut child = std::process::Command::new(bin)
+        .arg("eval-batch")
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("spawn {} eval-batch: {e}", bin.display()))?;
+    if let Some(mut stdin) = child.stdin.take() {
+        stdin
+            .write_all(ndjson.as_bytes())
+            .map_err(|e| format!("write {} eval-batch stdin: {e}", bin.display()))?;
+    }
+    let output = child
+        .wait_with_output()
+        .map_err(|e| format!("wait noble-rust-to-nssa eval-batch: {e}"))?;
+    if !output.status.success() {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        return Err(format!(
+            "noble-rust-to-nssa eval-batch exited {}: {}",
+            output.status,
+            stderr.trim()
+        ));
+    }
+    let stdout_str = std::str::from_utf8(&output.stdout)
+        .map_err(|e| format!("non-utf8 noble-rust-to-nssa eval-batch stdout: {e}"))?;
+    let mut parsed_rows = Vec::with_capacity(requests.len());
+    for line in stdout_str.lines() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        parsed_rows.push(parse_noble_eval_response_bytes(trimmed.as_bytes())?);
+    }
+    if parsed_rows.len() != requests.len() {
+        return Err(format!(
+            "noble-rust-to-nssa eval-batch row count mismatch: expected {}, got {}",
+            requests.len(),
+            parsed_rows.len()
+        ));
+    }
+    Ok(parsed_rows)
 }
 
 fn eval_noble_nssa_arm_sandboxed(
@@ -7822,12 +7813,98 @@ fn eval_noble_nssa_arm_sandboxed(
     code_map: &std::collections::BTreeMap<&str, &str>,
 ) -> Result<Vec<SinglePyEvalOutcome>, String> {
     let bin = resolve_noble_rust_to_nssa_bin();
-    let mut outcomes = Vec::with_capacity(contracts.len());
-    for contract in contracts {
-        let code = code_map.get(contract.task_id.as_str()).copied().unwrap_or("");
-        outcomes.push(eval_single_noble_contract(&bin, contract, code)?);
+    let mut outcomes: Vec<Option<SinglePyEvalOutcome>> = vec![None; contracts.len()];
+    let mut extracted_srcs: Vec<Option<String>> = vec![None; contracts.len()];
+    let mut hidden_indices: Vec<usize> = Vec::with_capacity(contracts.len());
+    let mut hidden_reqs: Vec<JsonValue> = Vec::with_capacity(contracts.len());
+
+    for (idx, contract) in contracts.iter().enumerate() {
+        let raw_code = code_map.get(contract.task_id.as_str()).copied().unwrap_or("");
+        let src = extract_noble_rust_code_for_lockbox(raw_code);
+        if src.is_empty() {
+            outcomes[idx] = Some(SinglePyEvalOutcome {
+                passed: false,
+                public_passed: false,
+                err_code: PyAlgoErrorCode::EPyEmpty,
+                hidden_passed_count: 0,
+            });
+            continue;
+        }
+        if !src.contains("pub fn ") && !src.contains("fn ") {
+            outcomes[idx] = Some(SinglePyEvalOutcome {
+                passed: false,
+                public_passed: false,
+                err_code: PyAlgoErrorCode::EPyMissingSolve,
+                hidden_passed_count: 0,
+            });
+            continue;
+        }
+        hidden_reqs.push(build_noble_eval_request_json(
+            contract,
+            &src,
+            &contract.hidden_cases_json,
+        ));
+        extracted_srcs[idx] = Some(src);
+        hidden_indices.push(idx);
     }
-    Ok(outcomes)
+
+    let hidden_results = run_noble_eval_batch(&bin, &hidden_reqs)?;
+    let mut public_indices: Vec<(usize, usize)> = Vec::new();
+    let mut public_reqs: Vec<JsonValue> = Vec::new();
+
+    for (pos, (hidden_ok, hidden_passed, err_code_opt)) in hidden_results.into_iter().enumerate() {
+        let idx = hidden_indices[pos];
+        if hidden_ok {
+            outcomes[idx] = Some(SinglePyEvalOutcome {
+                passed: true,
+                public_passed: true,
+                err_code: PyAlgoErrorCode::ENone,
+                hidden_passed_count: hidden_passed,
+            });
+            continue;
+        }
+        if let Some(mapped) = classify_noble_nssa_static_or_runtime_error(err_code_opt.as_deref()) {
+            outcomes[idx] = Some(SinglePyEvalOutcome {
+                passed: false,
+                public_passed: false,
+                err_code: mapped,
+                hidden_passed_count: hidden_passed,
+            });
+            continue;
+        }
+        let src = extracted_srcs[idx]
+            .as_deref()
+            .ok_or("missing extracted source for public disambiguation")?;
+        public_reqs.push(build_noble_eval_request_json(
+            &contracts[idx],
+            src,
+            &contracts[idx].public_cases_json,
+        ));
+        public_indices.push((idx, hidden_passed));
+    }
+
+    if !public_reqs.is_empty() {
+        let public_results = run_noble_eval_batch(&bin, &public_reqs)?;
+        for (pos, (public_ok, _, _)) in public_results.into_iter().enumerate() {
+            let (idx, hidden_passed) = public_indices[pos];
+            let mapped = if public_ok {
+                PyAlgoErrorCode::EPyHiddenFail
+            } else {
+                PyAlgoErrorCode::EPyPublicFail
+            };
+            outcomes[idx] = Some(SinglePyEvalOutcome {
+                passed: false,
+                public_passed: public_ok,
+                err_code: mapped,
+                hidden_passed_count: hidden_passed,
+            });
+        }
+    }
+
+    outcomes
+        .into_iter()
+        .map(|opt| opt.ok_or_else(|| "missing outcome slot in eval_noble_nssa_arm_sandboxed".to_string()))
+        .collect()
 }
 
 fn run_seal_noble_nssa_t2_lockbox(
