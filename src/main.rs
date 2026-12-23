@@ -92,6 +92,9 @@ use environment_lab::noble_nssa_t2_lockbox::{
     verify_noble_nssa_t2_public_zero_leak, GeneratedNobleNssaT2Lockbox, NobleNssaT2Manifest,
     SealedNobleNssaContract, NOBLE_NSSA_T2_LOCKBOX_ID, NOBLE_NSSA_T2_OOD_LOCKBOX_ID,
 };
+use environment_lab::noble_nssa_t3_epoch_lockbox::{
+    generate_noble_nssa_t3_epoch_lockbox, EpochIndex, NOBLE_NSSA_T3_EPOCH_LOCKBOX_ID,
+};
 use environment_lab::python_repo_t2_lockbox::{
     build_python_repo_t2_export_receipt, generate_python_repo_t2_lockbox_with_cohorts,
     grade_python_repo_t2_outcomes, parse_python_repo_t2_sealed_contracts_bytes,
@@ -497,6 +500,13 @@ enum Command {
         population_dir: PathBuf,
         sealed_dir: PathBuf,
     },
+    SealNobleNssaT3EpochLockbox {
+        lockbox_id: String,
+        epoch: EpochIndex,
+        cohorts: CohortCount,
+        population_dir: PathBuf,
+        sealed_dir: PathBuf,
+    },
     ExportNobleNssaT2Tasks {
         population_dir: PathBuf,
         out: PathBuf,
@@ -595,6 +605,39 @@ fn parse_seal_cohort_lockbox_args(
     Ok((
         lockbox_id,
         cohorts.unwrap_or(CohortCount::DEFAULT),
+        population_dir,
+        sealed_dir,
+    ))
+}
+
+fn parse_seal_epoch_cohort_lockbox_args(
+    args: &[String],
+    default_id: &str,
+) -> Result<(String, EpochIndex, CohortCount, PathBuf, PathBuf), String> {
+    let mut epoch: Option<EpochIndex> = None;
+    let mut rest: Vec<String> = Vec::with_capacity(args.len());
+    let mut i = 0;
+    while i < args.len() {
+        if i > 0 && args[i] == "--epoch" {
+            if epoch.is_some() {
+                return Err("duplicate `--epoch`".into());
+            }
+            epoch = Some(EpochIndex::parse(&require_arg_value(
+                "--epoch",
+                args.get(i + 1),
+            )?)?);
+            i += 2;
+        } else {
+            rest.push(args[i].clone());
+            i += 1;
+        }
+    }
+    let (lockbox_id, cohorts, population_dir, sealed_dir) =
+        parse_seal_cohort_lockbox_args(&rest, default_id)?;
+    Ok((
+        lockbox_id,
+        epoch.unwrap_or(EpochIndex::new(0)?),
+        cohorts,
         population_dir,
         sealed_dir,
     ))
@@ -1574,8 +1617,23 @@ fn parse(args: &[String]) -> Result<Command, String> {
                 sealed_dir,
             })
         }
-        cmd @ ("export-noble-nssa-t2-tasks" | "export-noble-nssa-t2-ood-tasks") => {
-            let default_id = if cmd == "export-noble-nssa-t2-ood-tasks" {
+        "seal-noble-nssa-t3-epoch-lockbox" => {
+            let (lockbox_id, epoch, cohorts, population_dir, sealed_dir) =
+                parse_seal_epoch_cohort_lockbox_args(args, NOBLE_NSSA_T3_EPOCH_LOCKBOX_ID)?;
+            Ok(Command::SealNobleNssaT3EpochLockbox {
+                lockbox_id,
+                epoch,
+                cohorts,
+                population_dir,
+                sealed_dir,
+            })
+        }
+        cmd @ ("export-noble-nssa-t2-tasks"
+        | "export-noble-nssa-t2-ood-tasks"
+        | "export-noble-nssa-t3-epoch-tasks") => {
+            let default_id = if cmd == "export-noble-nssa-t3-epoch-tasks" {
+                NOBLE_NSSA_T3_EPOCH_LOCKBOX_ID
+            } else if cmd == "export-noble-nssa-t2-ood-tasks" {
                 NOBLE_NSSA_T2_OOD_LOCKBOX_ID
             } else {
                 NOBLE_NSSA_T2_LOCKBOX_ID
@@ -1592,8 +1650,12 @@ fn parse(args: &[String]) -> Result<Command, String> {
                 out,
             })
         }
-        cmd @ ("grade-noble-nssa-t2-submission" | "grade-noble-nssa-t2-ood-submission") => {
-            let default_id = if cmd == "grade-noble-nssa-t2-ood-submission" {
+        cmd @ ("grade-noble-nssa-t2-submission"
+        | "grade-noble-nssa-t2-ood-submission"
+        | "grade-noble-nssa-t3-epoch-submission") => {
+            let default_id = if cmd == "grade-noble-nssa-t3-epoch-submission" {
+                NOBLE_NSSA_T3_EPOCH_LOCKBOX_ID
+            } else if cmd == "grade-noble-nssa-t2-ood-submission" {
                 NOBLE_NSSA_T2_OOD_LOCKBOX_ID
             } else {
                 NOBLE_NSSA_T2_LOCKBOX_ID
@@ -2311,6 +2373,15 @@ fn main() -> ExitCode {
             population_dir,
             sealed_dir,
         } => generate_noble_nssa_t2_ood_lockbox_with_cohorts(&lockbox_id, cohorts).and_then(|gen| {
+            run_seal_noble_nssa_t2_lockbox(&gen, &population_dir, &sealed_dir)
+        }),
+        Command::SealNobleNssaT3EpochLockbox {
+            lockbox_id,
+            epoch,
+            cohorts,
+            population_dir,
+            sealed_dir,
+        } => generate_noble_nssa_t3_epoch_lockbox(&lockbox_id, epoch, cohorts).and_then(|gen| {
             run_seal_noble_nssa_t2_lockbox(&gen, &population_dir, &sealed_dir)
         }),
         Command::ExportNobleNssaT2Tasks {

@@ -77,6 +77,7 @@ pub const ALL_NOBLE_T2_OOD_FAMILIES: [&str; 5] = [
 #[must_use]
 pub fn is_ood_noble_nssa_family(family_id: &str) -> bool {
     family_id == FAMILY_NOBLE_T2_OOD_RING
+        || family_id == crate::noble_nssa_t3_epoch_lockbox::FAMILY_NOBLE_T3_OOD_MERKLE
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
