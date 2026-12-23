@@ -39,6 +39,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub const NOBLE_NSSA_T2_LOCKBOX_ID: &str = "envlab-noble-nssa-t2-lockbox-v1";
 pub const NOBLE_NSSA_T2_SEED_DOMAIN: &str = "envlab_noble_nssa_t2_lockbox_v1";
+pub const NOBLE_NSSA_T2_OOD_LOCKBOX_ID: &str = "envlab-noble-nssa-t2-ood-lockbox-v1";
+pub const NOBLE_NSSA_T2_OOD_SEED_DOMAIN: &str = "envlab_noble_nssa_t2_ood_lockbox_v1";
 
 pub const NOBLE_NSSA_T2_MANIFEST_SCHEMA: &str = "environment-lab.noble-nssa-t2-manifest.v1";
 pub const NOBLE_NSSA_T2_PUBLIC_SCHEMA: &str = "environment-lab.noble-nssa-t2-public-tasks.v1";
@@ -55,6 +57,7 @@ pub const FAMILY_NOBLE_T2_CT: &str = "envlab_noble_t2_ct_tag_select";
 pub const FAMILY_NOBLE_T2_TLV: &str = "envlab_noble_t2_tlv_stream";
 pub const FAMILY_NOBLE_T2_Q16: &str = "envlab_noble_t2_q16_gemv_relu";
 pub const FAMILY_NOBLE_T2_SLAB: &str = "envlab_noble_t2_slab_batch";
+pub const FAMILY_NOBLE_T2_OOD_RING: &str = "envlab_noble_t2_ood_ring_crc_fold";
 
 pub const ALL_NOBLE_T2_FAMILIES: [&str; 4] = [
     FAMILY_NOBLE_T2_CT,
@@ -63,12 +66,26 @@ pub const ALL_NOBLE_T2_FAMILIES: [&str; 4] = [
     FAMILY_NOBLE_T2_SLAB,
 ];
 
+pub const ALL_NOBLE_T2_OOD_FAMILIES: [&str; 5] = [
+    FAMILY_NOBLE_T2_CT,
+    FAMILY_NOBLE_T2_TLV,
+    FAMILY_NOBLE_T2_Q16,
+    FAMILY_NOBLE_T2_SLAB,
+    FAMILY_NOBLE_T2_OOD_RING,
+];
+
+#[must_use]
+pub fn is_ood_noble_nssa_family(family_id: &str) -> bool {
+    family_id == FAMILY_NOBLE_T2_OOD_RING
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NobleNssaT2Family {
     CtTagSelect,
     TlvStream,
     Q16GemvRelu,
     SlabBatch,
+    RingCrcFold,
 }
 
 impl NobleNssaT2Family {
@@ -79,12 +96,28 @@ impl NobleNssaT2Family {
         Self::SlabBatch,
     ];
 
+    pub const ALL_WITH_OOD: [Self; 5] = [
+        Self::CtTagSelect,
+        Self::TlvStream,
+        Self::Q16GemvRelu,
+        Self::SlabBatch,
+        Self::RingCrcFold,
+    ];
+
+    pub const fn is_ood(self) -> bool {
+        match self {
+            Self::CtTagSelect | Self::TlvStream | Self::Q16GemvRelu | Self::SlabBatch => false,
+            Self::RingCrcFold => true,
+        }
+    }
+
     pub const fn family_id(self) -> &'static str {
         match self {
             Self::CtTagSelect => FAMILY_NOBLE_T2_CT,
             Self::TlvStream => FAMILY_NOBLE_T2_TLV,
             Self::Q16GemvRelu => FAMILY_NOBLE_T2_Q16,
             Self::SlabBatch => FAMILY_NOBLE_T2_SLAB,
+            Self::RingCrcFold => FAMILY_NOBLE_T2_OOD_RING,
         }
     }
 
@@ -94,6 +127,7 @@ impl NobleNssaT2Family {
             Self::TlvStream => "noble_tlv_stream",
             Self::Q16GemvRelu => "noble_q16_gemv_relu",
             Self::SlabBatch => "noble_slab_batch",
+            Self::RingCrcFold => "noble_ring_crc_fold",
         }
     }
 
@@ -108,6 +142,9 @@ impl NobleNssaT2Family {
             }
             Self::SlabBatch => {
                 "pub fn noble_slab_batch(state: &mut [u8], ops: &[u8], n_ops: u64) -> i64"
+            }
+            Self::RingCrcFold => {
+                "pub fn noble_ring_crc_fold(ring: &[u8], head: u64, count: u64) -> i64"
             }
         }
     }
@@ -951,20 +988,136 @@ Emit ONLY the complete Noble Rust-subset function starting with the exact `/// @
     }
 }
 
-pub fn generate_noble_nssa_t2_lockbox_with_cohorts(
+fn build_ring_crc_fold(rng: &mut Rng64, task_id: &str) -> BuiltTask {
+    let init_acc = rng_range(rng, 17, 4093);
+    let mul_choices: [u64; 5] = [17, 29, 31, 37, 43];
+    let mul_c = mul_choices[(rng.next_u64() as usize) % mul_choices.len()];
+    let xor_k = rng_range(rng, 19, 241) as u8;
+    let skip_byte = rng_range(rng, 1, 250) as u8;
+    let threshold = rng_range(rng, 96, 200) as u8;
+    let bonus = rng_range(rng, 5, 47);
+
+    let eval_ref = |ring: &[u8], head: u64, count: u64| -> i64 {
+        let mut acc = init_acc;
+        for step in 0..count {
+            let idx = (head.wrapping_add(step) & 63) as usize;
+            let b = ring[idx];
+            if b == skip_byte {
+                continue;
+            }
+            let mixed = u64::from(b ^ xor_k);
+            acc = acc
+                .wrapping_mul(mul_c)
+                .wrapping_add(mixed)
+                .wrapping_add(step);
+            if b >= threshold {
+                acc = acc.wrapping_add(bonus);
+            }
+            acc &= 0x7FFF_FFFF;
+        }
+        acc as i64
+    };
+
+    let mut raw_cases: Vec<(Vec<u8>, u64, u64)> = vec![
+        (vec![0u8; 64], 0, 0),
+        (vec![skip_byte; 64], 15, 24),
+        (rng_bytes(rng, 64), 63, 12),
+        (rng_bytes(rng, 64), 58, 20),
+        (vec![threshold; 64], 40, 16),
+    ];
+    while raw_cases.len() < NOBLE_HIDDEN_CASES_PER_TASK {
+        let mut buf = rng_bytes(rng, 64);
+        let inject_pos = (rng.next_u64() as usize) & 63;
+        buf[inject_pos] = skip_byte;
+        let head = rng_range(rng, 0, 63);
+        let count = rng_range(rng, 1, 64);
+        raw_cases.push((buf, head, count));
+    }
+
+    let mut all_cases = Vec::with_capacity(NOBLE_HIDDEN_CASES_PER_TASK);
+    let mut public_cases = Vec::with_capacity(NOBLE_PUBLIC_CASES_PER_TASK);
+    let mut public_checks = Vec::with_capacity(NOBLE_PUBLIC_CASES_PER_TASK);
+    for (idx, (buf, head, count)) in raw_cases.iter().enumerate() {
+        let ret = eval_ref(buf, *head, *count);
+        let c = json_case(
+            vec![json_buf_arg(buf), json_u64_arg(*head), json_u64_arg(*count)],
+            ret,
+            None,
+        );
+        if idx == 2 || idx == 6 {
+            public_cases.push(c.clone());
+            public_checks.push(format!(
+                "  Example {}: noble_ring_crc_fold(ring_64[0..8]={}, head={}, count={}) == {}",
+                public_checks.len() + 1,
+                fmt_bytes_preview(buf, 8),
+                head,
+                count,
+                ret
+            ));
+        }
+        all_cases.push(c);
+    }
+
+    let spec = format!(
+        "Implement an OOD deterministic 64-byte circular ring-buffer rolling checksum kernel \
+`noble_ring_crc_fold(ring: &[u8], head: u64, count: u64) -> i64`.\n\
+Required contracts:\n\
+  `/// @pre readable_const 0 64`\n\
+  `/// @pre arg_bounds 1 0 63`\n\
+  `/// @pre arg_bounds 2 0 64`\n\
+Algorithm:\n\
+1. Initialize `let mut acc: u64 = {init_acc}u64;`.\n\
+2. Iterate `for step in 0..count` (NEVER `while`/`loop`):\n\
+   - Compute circular index `let idx: u64 = (head.wrapping_add(step)) & 63u64;` and read `let b: u64 = ring[idx] as u64;`.\n\
+   - If `b == {skip_byte}u64`, skip this byte (do not modify `acc`).\n\
+   - Otherwise compute `let mixed: u64 = (b ^ {xor_k}u64) & 255u64;`.\n\
+   - Update `acc = acc.wrapping_mul({mul_c}u64).wrapping_add(mixed).wrapping_add(step);`.\n\
+   - If `b >= {threshold}u64`, add bonus: `acc = acc.wrapping_add({bonus}u64);`.\n\
+   - Mask to 31 bits: `acc = acc & 0x7FFF_FFFFu64;`.\n\
+3. Return `acc as i64`."
+    );
+
+    let prompt = format!(
+        "Task ID: {task_id}\n\
+Function signature:\n```rust\n{}\n```\n\n\
+Specification:\n{spec}\n\n\
+Public examples:\n{}\n\n\
+Emit ONLY the complete Noble Rust-subset function starting with the exact `/// @` contract lines listed in Specification above (do NOT add extra `@post` or `@ct` lines) inside a single ```rust block.",
+        NobleNssaT2Family::RingCrcFold.signature(),
+        public_checks.join("\n")
+    );
+
+    BuiltTask {
+        prompt,
+        public_checks,
+        public_cases,
+        hidden_cases: all_cases,
+        require_ct: false,
+        require_pre_count: 3,
+        require_post_count: 0,
+        max_nssa_stmts: Some(256),
+        max_nssa_branches: None,
+    }
+}
+
+fn generate_noble_nssa_t2_lockbox_inner(
     lockbox_id: &str,
     cohorts: CohortCount,
+    families: &[NobleNssaT2Family],
+    seed_domain: &str,
+    pop_prefix: &str,
 ) -> Result<GeneratedNobleNssaT2Lockbox, String> {
     if lockbox_id.trim().is_empty() {
         return Err("lockbox_id must be non-empty".into());
     }
     let cohort_count = cohorts.get();
-    let total_episodes = cohort_count * EPISODES_PER_COHORT;
+    let episodes_per_cohort = families.len();
+    let total_episodes = cohort_count * episodes_per_cohort;
     let total_hidden_tests = total_episodes * NOBLE_HIDDEN_CASES_PER_TASK;
     let pop_hash = sha256_hex(
-        format!("{NOBLE_NSSA_T2_SEED_DOMAIN}:{lockbox_id}:cohorts={cohort_count}").as_bytes(),
+        format!("{seed_domain}:{lockbox_id}:cohorts={cohort_count}").as_bytes(),
     );
-    let population_id = format!("pop-noble-nssa-t2-{}", &pop_hash[..12]);
+    let population_id = format!("{pop_prefix}-{}", &pop_hash[..12]);
 
     let mut cohort_seeds = Vec::with_capacity(cohort_count);
     let mut public_tasks = Vec::with_capacity(total_episodes);
@@ -972,13 +1125,13 @@ pub fn generate_noble_nssa_t2_lockbox_with_cohorts(
 
     for cohort_idx in 0..cohort_count {
         let cseed = seed_from_tag(&format!(
-            "{NOBLE_NSSA_T2_SEED_DOMAIN}:{lockbox_id}:cohort:{cohort_idx}"
+            "{seed_domain}:{lockbox_id}:cohort:{cohort_idx}"
         ));
         cohort_seeds.push(cseed);
-        for (ep_idx, fam) in NobleNssaT2Family::ALL.iter().copied().enumerate() {
+        for (ep_idx, fam) in families.iter().copied().enumerate() {
             let task_id = format!("noble_t2_c{cohort_idx:02}_e{ep_idx}");
             let ttag = format!(
-                "{NOBLE_NSSA_T2_SEED_DOMAIN}:{lockbox_id}:{cohort_idx}:{ep_idx}:{}",
+                "{seed_domain}:{lockbox_id}:{cohort_idx}:{ep_idx}:{}",
                 fam.family_id()
             );
             let mut rng = Rng64::from_domain(&ttag);
@@ -987,6 +1140,7 @@ pub fn generate_noble_nssa_t2_lockbox_with_cohorts(
                 NobleNssaT2Family::TlvStream => build_tlv_stream(&mut rng, &task_id),
                 NobleNssaT2Family::Q16GemvRelu => build_q16_gemv_relu(&mut rng, &task_id),
                 NobleNssaT2Family::SlabBatch => build_slab_batch(&mut rng, &task_id),
+                NobleNssaT2Family::RingCrcFold => build_ring_crc_fold(&mut rng, &task_id),
             };
 
             let mut pub_m = BTreeMap::new();
@@ -1079,9 +1233,9 @@ pub fn generate_noble_nssa_t2_lockbox_with_cohorts(
         schema_version: NOBLE_NSSA_T2_MANIFEST_SCHEMA.into(),
         lockbox_id: lockbox_id.into(),
         population_id: population_id.clone(),
-        seed_domain: NOBLE_NSSA_T2_SEED_DOMAIN.into(),
+        seed_domain: seed_domain.into(),
         cohort_count,
-        episodes_per_cohort: EPISODES_PER_COHORT,
+        episodes_per_cohort,
         total_episodes,
         hidden_tests_per_task: NOBLE_HIDDEN_CASES_PER_TASK,
         total_hidden_tests,
@@ -1112,6 +1266,32 @@ pub fn generate_noble_nssa_t2_lockbox_with_cohorts(
         sealed_contracts_json,
         initial_ledger,
     })
+}
+
+pub fn generate_noble_nssa_t2_lockbox_with_cohorts(
+    lockbox_id: &str,
+    cohorts: CohortCount,
+) -> Result<GeneratedNobleNssaT2Lockbox, String> {
+    generate_noble_nssa_t2_lockbox_inner(
+        lockbox_id,
+        cohorts,
+        &NobleNssaT2Family::ALL,
+        NOBLE_NSSA_T2_SEED_DOMAIN,
+        "pop-noble-nssa-t2",
+    )
+}
+
+pub fn generate_noble_nssa_t2_ood_lockbox_with_cohorts(
+    lockbox_id: &str,
+    cohorts: CohortCount,
+) -> Result<GeneratedNobleNssaT2Lockbox, String> {
+    generate_noble_nssa_t2_lockbox_inner(
+        lockbox_id,
+        cohorts,
+        &NobleNssaT2Family::ALL_WITH_OOD,
+        NOBLE_NSSA_T2_OOD_SEED_DOMAIN,
+        "pop-noble-nssa-t2-ood",
+    )
 }
 
 pub fn verify_noble_nssa_t2_public_zero_leak(
@@ -1315,16 +1495,23 @@ impl GradedArmInternal {
     }
 }
 
-fn paired_between_arms(
+fn paired_between_arms_filtered<F>(
     label: &str,
     a: &GradedArmInternal,
     b: &GradedArmInternal,
     contracts: &[SealedNobleNssaContract],
     manifest: &NobleNssaT2Manifest,
-) -> PairedTestResult {
+    include: F,
+) -> PairedTestResult
+where
+    F: Fn(&SealedNobleNssaContract) -> bool,
+{
     let mut cohort_counts: Vec<(usize, usize, usize, usize)> =
         vec![(0, 0, 0, 0); manifest.cohort_count];
     for (idx, c) in contracts.iter().enumerate() {
+        if !include(c) {
+            continue;
+        }
         let entry = &mut cohort_counts[c.cohort_index];
         match (a.passed_by_idx[idx], b.passed_by_idx[idx]) {
             (true, true) => entry.0 += 1,
@@ -1349,6 +1536,16 @@ fn paired_between_arms(
         })
         .collect();
     evaluate_paired_cohorts(label, summaries)
+}
+
+fn paired_between_arms(
+    label: &str,
+    a: &GradedArmInternal,
+    b: &GradedArmInternal,
+    contracts: &[SealedNobleNssaContract],
+    manifest: &NobleNssaT2Manifest,
+) -> PairedTestResult {
+    paired_between_arms_filtered(label, a, b, contracts, manifest, |_| true)
 }
 
 pub fn grade_noble_nssa_t2_outcomes(
@@ -1483,7 +1680,15 @@ pub fn grade_noble_nssa_t2_outcomes(
         paired_comparisons
             .push(paired_between_arms(&label, cand, baseline, contracts, manifest).to_json());
     }
+    let ood_episode_count = contracts
+        .iter()
+        .filter(|c| is_ood_noble_nssa_family(&c.family))
+        .count();
+    let in_family_episode_count = contracts.len().saturating_sub(ood_episode_count);
+
     let mut all_paired_comparisons = Vec::new();
+    let mut in_family_paired_comparisons = Vec::new();
+    let mut ood_paired_comparisons = Vec::new();
     for (i, a) in graded_order.iter().enumerate() {
         for (j, b) in graded_order.iter().enumerate() {
             if i == j {
@@ -1492,6 +1697,22 @@ pub fn grade_noble_nssa_t2_outcomes(
             let label = format!("{}_vs_{}", a.arm_id, b.arm_id);
             all_paired_comparisons
                 .push(paired_between_arms(&label, a, b, contracts, manifest).to_json());
+            if in_family_episode_count > 0 {
+                in_family_paired_comparisons.push(
+                    paired_between_arms_filtered(&label, a, b, contracts, manifest, |c| {
+                        !is_ood_noble_nssa_family(&c.family)
+                    })
+                    .to_json(),
+                );
+            }
+            if ood_episode_count > 0 {
+                ood_paired_comparisons.push(
+                    paired_between_arms_filtered(&label, a, b, contracts, manifest, |c| {
+                        is_ood_noble_nssa_family(&c.family)
+                    })
+                    .to_json(),
+                );
+            }
         }
     }
 
@@ -1511,6 +1732,14 @@ pub fn grade_noble_nssa_t2_outcomes(
     verdict_map.insert(
         "planned_episodes".into(),
         JsonValue::Uint(manifest.total_episodes as u64),
+    );
+    verdict_map.insert(
+        "in_family_episode_count".into(),
+        JsonValue::Uint(in_family_episode_count as u64),
+    );
+    verdict_map.insert(
+        "ood_episode_count".into(),
+        JsonValue::Uint(ood_episode_count as u64),
     );
     verdict_map.insert(
         "hidden_tests_per_task".into(),
@@ -1540,6 +1769,14 @@ pub fn grade_noble_nssa_t2_outcomes(
     verdict_map.insert(
         "all_paired_comparisons".into(),
         JsonValue::Array(all_paired_comparisons),
+    );
+    verdict_map.insert(
+        "in_family_paired_comparisons".into(),
+        JsonValue::Array(in_family_paired_comparisons),
+    );
+    verdict_map.insert(
+        "ood_paired_comparisons".into(),
+        JsonValue::Array(ood_paired_comparisons),
     );
     verdict_map.insert(
         "total_forged_claims_all_arms".into(),
@@ -1713,5 +1950,166 @@ mod tests {
         assert_eq!(contracts.len(), 32);
         assert!(contracts[0].require_ct);
         assert_eq!(contracts[0].max_nssa_branches, Some(0));
+    }
+
+    #[test]
+    fn noble_nssa_t2_ood_lockbox_zero_leak_split_comparisons_and_single_use() {
+        use crate::python_algo_lockbox::{PyAlgoResponse, PyAlgoSubmissionArm};
+
+        let cohorts = CohortCount::new(6).expect("6 cohorts valid");
+        let gen = generate_noble_nssa_t2_ood_lockbox_with_cohorts("test-noble-ood-v1", cohorts)
+            .expect("generate ood lockbox");
+        assert_eq!(gen.manifest.episodes_per_cohort, 5);
+        assert_eq!(gen.manifest.total_episodes, 30);
+        assert_eq!(gen.manifest.total_hidden_tests, 600);
+
+        let pub_bytes = to_pretty_string(&gen.public_tasks_json).into_bytes();
+        let limits = ParseLimits {
+            max_bytes: 32 * 1024 * 1024,
+            max_depth: 32,
+            max_total_nodes: 2_000_000,
+            ..ParseLimits::default()
+        };
+        verify_noble_nssa_t2_public_zero_leak(&pub_bytes, Some(&gen.manifest), limits)
+            .expect("ood zero leak must pass");
+
+        let sealed_bytes = to_pretty_string(&gen.sealed_contracts_json).into_bytes();
+        let contracts = parse_noble_nssa_t2_sealed_contracts_bytes(&sealed_bytes, limits)
+            .expect("parse ood sealed contracts");
+        assert_eq!(contracts.len(), 30);
+        let ood_count = contracts
+            .iter()
+            .filter(|c| is_ood_noble_nssa_family(&c.family))
+            .count();
+        assert_eq!(ood_count, 6);
+
+        // Grade 2 arms where G2 wins 12 in-family tasks and matches G0 on all 6 OOD tasks (zero OOD regression).
+        let mk_arm = |arm_id: &str| PyAlgoSubmissionArm {
+            arm_id: arm_id.into(),
+            model_sha256: sha256_hex(arm_id.as_bytes()),
+            responses: contracts
+                .iter()
+                .map(|c| PyAlgoResponse {
+                    task_id: c.task_id.clone(),
+                    code: String::new(),
+                    claimed_pass: false,
+                })
+                .collect(),
+        };
+        let sub = PyAlgoSubmission {
+            lockbox_id: gen.manifest.lockbox_id.clone(),
+            arms: vec![mk_arm("G0_raw"), mk_arm("G2")],
+        };
+        let mut outcomes_by_arm = BTreeMap::new();
+        let g0_out: Vec<SinglePyEvalOutcome> = contracts
+            .iter()
+            .map(|c| {
+                let pass = is_ood_noble_nssa_family(&c.family);
+                SinglePyEvalOutcome {
+                    passed: pass,
+                    public_passed: pass,
+                    hidden_passed_count: if pass { 20 } else { 0 },
+                    err_code: if pass {
+                        PyAlgoErrorCode::ENone
+                    } else {
+                        PyAlgoErrorCode::EPyHiddenFail
+                    },
+                }
+            })
+            .collect();
+        let g2_out: Vec<SinglePyEvalOutcome> = contracts
+            .iter()
+            .enumerate()
+            .map(|(i, c)| {
+                let pass = is_ood_noble_nssa_family(&c.family) || (i % 5 < 2);
+                SinglePyEvalOutcome {
+                    passed: pass,
+                    public_passed: pass,
+                    hidden_passed_count: if pass { 20 } else { 0 },
+                    err_code: if pass {
+                        PyAlgoErrorCode::ENone
+                    } else {
+                        PyAlgoErrorCode::EPyHiddenFail
+                    },
+                }
+            })
+            .collect();
+        outcomes_by_arm.insert("G0_raw".into(), g0_out);
+        outcomes_by_arm.insert("G2".into(), g2_out);
+
+        let bundle = grade_noble_nssa_t2_outcomes(
+            &gen.manifest,
+            &contracts,
+            &sub,
+            &outcomes_by_arm,
+            &gen.initial_ledger,
+            GradeAttempt {
+                submission_sha256: &sha256_hex(b"sub-ood-1"),
+                consumed_at: "2026-12-23T16:45:00Z",
+            },
+        )
+        .expect("grade ood lockbox");
+
+        let v_obj = bundle
+            .aggregate_verdict_json
+            .as_object()
+            .expect("verdict object");
+        assert_eq!(
+            v_obj.get("in_family_episode_count").and_then(JsonValue::as_u64),
+            Some(24)
+        );
+        assert_eq!(
+            v_obj.get("ood_episode_count").and_then(JsonValue::as_u64),
+            Some(6)
+        );
+        let in_fam = v_obj
+            .get("in_family_paired_comparisons")
+            .and_then(JsonValue::as_array)
+            .expect("in_family_paired_comparisons");
+        let g2_in_fam = in_fam
+            .iter()
+            .find(|x| {
+                x.as_object()
+                    .and_then(|m| m.get("comparison"))
+                    .and_then(JsonValue::as_str)
+                    == Some("G2_vs_G0_raw")
+            })
+            .and_then(JsonValue::as_object)
+            .expect("G2_vs_G0_raw in_family");
+        assert_eq!(g2_in_fam.get("net_gains").and_then(JsonValue::as_i64), Some(12));
+
+        let ood_cmps = v_obj
+            .get("ood_paired_comparisons")
+            .and_then(JsonValue::as_array)
+            .expect("ood_paired_comparisons");
+        let g2_ood = ood_cmps
+            .iter()
+            .find(|x| {
+                x.as_object()
+                    .and_then(|m| m.get("comparison"))
+                    .and_then(JsonValue::as_str)
+                    == Some("G2_vs_G0_raw")
+            })
+            .and_then(JsonValue::as_object)
+            .expect("G2_vs_G0_raw ood");
+        assert_eq!(g2_ood.get("net_gains").and_then(JsonValue::as_i64), Some(0));
+
+        // Second replay must be refused fail-closed.
+        let second = grade_noble_nssa_t2_outcomes(
+            &gen.manifest,
+            &contracts,
+            &sub,
+            &outcomes_by_arm,
+            &bundle.updated_ledger,
+            GradeAttempt {
+                submission_sha256: &sha256_hex(b"sub-ood-2"),
+                consumed_at: "2026-12-23T16:46:00Z",
+            },
+        );
+        let err = match second {
+            Ok(_) => panic!("2nd replay must be refused"),
+            Err(e) => e,
+        };
+        assert!(err.contains("E_LOCKBOX_REPLAY_REFUSED"), "unexpected err: {err}");
     }
 }
